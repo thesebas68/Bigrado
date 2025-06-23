@@ -1,0 +1,697 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #f4f4f4;
+    color: #333;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+}
+
+.navbar-logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: #0078FF;
+    font-weight: bold;
+    font-size: 24px;
+}
+
+.navbar-logo img {
+    margin-right: 10px;
+}
+
+.navbar-menu {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.navbar-menu a {
+    color: #333;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.btn-login {
+    background-color: #0078FF;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    cursor: pointer;  
+}
+.btn-login:hover {
+    background-color: #005CE6;
+    color: white;
+    transition: background-color 0.3s;
+}
+
+.btn-signup {
+    background: none;
+    border: none;
+    color: #333;
+    cursor: pointer;
+}
+
+.btn-signup:hover {
+    background-color: #005CE6;
+}
+
+/* Hero Section */
+.hero {
+    position: relative;
+    background: linear-gradient(135deg, #0078FF, #00B4FF);
+    color: white;
+    text-align: center;
+    padding: 180px 0;
+    overflow: hidden;
+    background-image: url('../Img/Estudiante.png');
+    background-size: cover;
+    background-position: 50% 0%;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+.hero-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #00B4FF;
+    background-size: 20px 20px;
+    opacity: 0.5;
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-title {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    margin-top: 50px;
+}
+
+.hero-stat {
+    text-align: center;
+}
+
+.hero-stat-number {
+    font-size: 2.5rem;
+    font-weight: bold;
+}
+
+.hero-stat-label {
+    color: rgba(255,255,255,0.7);
+}
+
+.hero-actions {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 50px;
+}
+
+.hero-action-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-color: white;
+    color: #0078FF;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: transform 0.3s;
+}
+
+.hero-action-btn:hover {
+    transform: scale(1.05);
+}
+
+.help-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #0078FF;
+    color: white;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+/* Convocatorias Section */
+.convocatorias {
+    padding: 50px 0;
+    background-color: #f4f4f4;
+}
+
+.convocatorias-title {
+    color: #333;
+    font-size: 2rem;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.search-bar {
+    display: flex;
+    max-width: 1100px;
+    margin: 0 auto 20px;
+    background-color: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.search-input {
+    flex: 1;
+    padding: 15px 20px;
+    border: none;
+    font-size: 16px;
+    outline: none;
+    background-color: #f8f8f8;
+}
+
+.search-button {
+    background: none;
+    border: none;
+    padding: 0 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    color: #666;
+}
+
+.filter-button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #fff;
+    color: #333;
+    border: none;
+    padding: 0 30px;
+    border-left: 1px solid #eee;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.filter-button svg {
+    color: #00B4FF;
+}
+
+.convocatorias-counter {
+    text-align: right;
+    color: #888;
+    padding: 10px 20px;
+    font-size: 14px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.convocatorias-counter span {
+    font-weight: bold;
+    color: #333;
+}
+
+/* Campañas Section */
+.campanas {
+    padding: 50px 0;
+    background-color: #f4f4f4;
+}
+
+.campanas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.campana-card {
+    position: relative;
+    background-color: #fff;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    height: 580px;
+    background-size: cover;
+    background-position: center;
+}
+
+.campana-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.9) 100%);
+    z-index: 1;
+}
+
+/* Primera tarjeta - QUEO */
+.campana-card:nth-child(1) {
+    background-image: url('../Img/tarjetas.png');
+}
+
+/* Segunda tarjeta - EVOLTI */
+.campana-card:nth-child(2) {
+    background-image: url('../Img/tarjetas.png');
+}
+
+/* Tercera tarjeta - SH'MA */
+.campana-card:nth-child(3) {
+    background-image: url('../Img/tarjetas.png');
+}
+
+.campana-logo-circle {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 70px;
+    height: 70px;
+    background-color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 3;
+    font-weight: bold;
+    color: #333;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    overflow: hidden;
+}
+
+.campana-logo-circle img {
+    width: 90%;
+    height: 90%;
+    object-fit: cover; /* Ajusta la imagen dentro del círculo */
+}
+
+.campana-logo-circle.sh-ma {
+    color: #673ab7;
+    font-family: serif;
+    font-weight: bold;
+}
+
+.campana-badge {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background-color: #00BCD4;
+    color: white;
+    border-radius: 20px;
+    padding: 5px 12px;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    z-index: 3;
+}
+
+.campana-badge.proximamente {
+    top: 20px;
+    background-color: #304FFE;
+}
+
+.campana-content {
+    position: relative;
+    z-index: 2;
+    padding: 20px;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    justify-content: flex-end;
+}
+
+.campana-content h3 {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    line-height: 1.3;
+}
+
+.campana-description {
+    font-size: 16px;
+    margin-bottom: 20px;
+    line-height: 1.4;
+}
+
+.campana-buttons {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.campana-buttons.centered {
+    justify-content: center;
+}
+
+.campana-btn {
+    padding: 10px 20px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 500;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.campana-btn.outline {
+    border: 2px solid white;
+    color: white;
+}
+
+.campana-btn.outline:hover {
+    background-color: rgba(255,255,255,0.2);
+}
+
+.campana-btn.outline.blue {
+    border: 2px solid #304FFE;
+    color: white;
+}
+
+.campana-btn.outline.blue:hover {
+    background-color: #304ffe33;
+}
+
+.campana-btn.solid {
+    background-color: #00BCD4;
+    color: white;
+    border: none;
+}
+
+.campana-btn.solid:hover {
+    background-color: #00ACC1;
+}
+
+.campana-divider {
+    height: 1px;
+    background-color: rgba(255,255,255,0.3);
+    margin: 15px 0 20px;
+    width: 100%;
+}
+
+.campana-stats {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.campana-stat {
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-label {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.7);
+}
+
+.stat-value {
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.campana-footer {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.campana-investors, .campana-deadline {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.9);
+}
+
+.campana-progress-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.campana-percentage {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.9rem;
+}
+
+.percentage-value {
+    font-weight: bold;
+}
+
+.campana-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+}
+
+.status-active {
+    width: 12px;
+    height: 12px;
+    background-color: #4CAF50;
+    border-radius: 50%;
+}
+
+.status-inactive {
+    width: 12px;
+    height: 12px;
+    background-color: #dd370d;
+    border-radius: 50%;
+}
+
+.campana-progress-bar {
+    height: 8px;
+    width: 100%;
+    background-color: hsl(187, 100%, 42%);
+    margin-top: auto;
+}
+
+.campana-progress-bar.blue {
+    background-color: #304FFE;
+}
+
+/* Countdown styles for third card */
+.campana-countdown {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 20px 0;
+}
+
+.countdown-header {
+    font-size: 1rem;
+    margin-bottom: 10px;
+}
+
+.countdown-timer {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+.timer-unit {
+    text-align: center;
+}
+
+.timer-value {
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+.timer-label {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.7);
+}
+
+.campana-launch-info {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.campana-launch-info p {
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+}
+
+.launch-date {
+    font-size: 1.3rem;
+    font-weight: bold;
+}
+
+.campanas-counter {
+    text-align: center;
+    color: #555;
+    padding: 20px 0;
+    margin-top: 20px;
+    font-size: 1rem;
+}
+
+.campanas-counter span {
+    font-weight: bold;
+}
+
+/* Opiniones */
+.opiniones {
+    text-align: center;
+}
+
+.opiniones h2 {
+    color: #333;
+    font-size: 2rem;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.opiniones-container {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+}
+
+.opinion {
+    background-color: white;
+    border-radius: 15px;
+    padding: 20px;
+    margin: 15px;
+    width: 300px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    position: relative;
+}
+
+.cita {
+    position: relative;
+    padding: 20px;
+}
+
+.comillas {
+    color: #4c4eaf;
+    font-size: 2em;
+    position: absolute;
+    top: -30px;
+    left: -10px;
+}
+
+.calificacion {
+    display: block;
+    color: #FFD700;
+    font-size: 1.5em;
+    margin-top: 10px;
+}
+
+.usuario {
+    display: flex;
+    align-items: center;
+    margin-top: 15px;
+}
+
+.foto-usuario {
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    margin-right: 10px;
+}
+
+/* Footer */
+
+footer {
+    background-color: #1a1a1a;
+    color: white;
+    padding: 20px;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.footer-section {
+    width: 25%;
+    padding: 10px;
+}
+
+.footer-section h4 {
+    margin-bottom: 10px;
+}
+
+.footer-section ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.footer-section ul li {
+    margin: 5px 0;
+}
+
+.newsletter input {
+    width: calc(50% - 10px);
+    padding: 5px;
+    margin: 5px 0;
+}
+
+.newsletter button {
+    padding: 5px 10px;
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 20px;
+    border-top: 1px solid #333;
+    padding-top: 10px;
+}
+
+.social-icons {
+    display: flex;
+    justify-content: center;
+}
+
+.social-icons a {
+    margin: 0 10px;
+    color: white;
+    text-decoration: none;
+}

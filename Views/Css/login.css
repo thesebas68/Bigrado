@@ -1,0 +1,186 @@
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-image: url(../Img/tarjetas.png);
+            background-size: cover;
+            background-position: center;
+            padding: 20px;
+        }
+
+        .login-container {
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            padding: 40px;
+            width: 100%;
+            max-width: 400px;
+            transition: all 0.3s ease;
+        }
+
+        .login-container h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 15px 15px;
+            border: none;
+            background-color: #f0f0f0;
+            border-radius: 25px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            outline: none;
+            color: #333 solid;
+        }
+
+        .input-group label {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            color: #888;
+            font-size: 16px;
+            pointer-events: none;
+            transition: all 0.3s ease;
+        }
+
+        .input-group input:focus,
+        .input-group input:not(:placeholder-shown) {
+            background-color: #e0e0e0;
+        }
+
+        .input-group input:focus + label,
+        .input-group input:not(:placeholder-shown) + label {
+            top: -15px;
+            left: 15px;
+            font-size: 15px;
+            
+            padding: 0 5px;
+            color: #000000;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 15px;
+            top: 15px;
+            cursor: pointer;
+            color: #888;
+            user-select: none;
+        }
+
+        .login-button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 25px;
+            background: linear-gradient(45deg, #6a11cb, #2575fc);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .login-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(106, 17, 203, 0.4);
+        }
+
+        .extra-options {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+
+        .extra-options a,
+        .politic-data a {
+            color: #6a11cb;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .extra-options a:hover,
+        .politic-data a:hover {
+            text-decoration: underline;
+        }
+        .politic-data{
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+        /* Animación de entrada */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        } 
+
+        .login-container {
+            animation: fadeIn 0.4s ease forwards;
+        }
+
+        /* Estilos responsivos */
+        @media (max-width: 480px) {
+            .login-container {
+                padding: 30px 20px;
+            }
+            
+            .login-container h2 {
+                font-size: 24px;
+                margin-bottom: 20px;
+            }
+            
+            .input-group input {
+                padding: 12px 15px;
+                font-size: 14px;
+            }
+            
+            .input-group label {
+                font-size: 14px;
+            }
+            
+            .login-button {
+                padding: 12px;
+                font-size: 14px;
+            }
+            
+            .extra-options {
+                font-size: 12px;
+                flex-direction: column;
+                align-items: center;
+                gap: 10px;
+            }
+        } 
+
+        .error-message {
+        color: #e74c3c;
+        font-size: 12px;
+        text-align: center;
+        margin-top: 5px;
+        height: 18px;
+        display: none;
+        animation: fadeIn 0.3s ease;
+}

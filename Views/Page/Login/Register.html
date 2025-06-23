@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="../../img/lOGO-BIGRADO_AZUL.png" type="image/x-icon">
+    <link rel="stylesheet" href="../../css/login.css">
+    <title>Registro de Bigrado</title>
+    
+</head>
+<body>
+    <div class="login-container">
+        <h2>Registrarse</h2>
+        <form id="login-form" action="#" method="post" autocomplete="on">
+            <div class="input-group">
+                <input type="text" id="name" name="full_name_User" placeholder=" " required>
+                <label for="name">Nombre completo</label>
+            </div>
+            <div class="input-group">
+                <input type="email" id="email" name="email_User" placeholder=" " required>
+                <label for="email">Correo electrónico</label>
+            </div>
+            <div class="input-group">
+                <input type="password" id="password" name="password_User" placeholder=" " required>
+                <label for="password">Contraseña</label>
+                <span class="password-toggle" id="togglePassword">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                </span>
+            </div>
+            <div class="input-group">
+                <input type="password" id="password" name="password_User_confirm" placeholder=" " required>
+                <label for="password">Confirmar Contraseña</label>
+                <span class="password-toggle" id="togglePassword">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                </span>
+            </div>
+            <button type="submit" class="login-button">REGISTRASE </button>
+        </form>
+    </div>
+
+    <script src="/Frontend/src/js/login.js"></script>
+</body>
+</html>
