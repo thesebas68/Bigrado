@@ -1,16 +1,17 @@
 <?php
 
-require "variablesDB.php";
-
-$conecDB = new PDO('mysql:host=localhost;dbname=login', 'root');
+require "variablesDB.php";// Asegúrate de que define $host, $bd, $usuario, $contrasena
 
 try {
     $conecDB = new PDO("mysql:host=$host;dbname=$bd;charset=utf8", $usuario, $contrasena);
-    echo "Conexión exitosa";
+    // Puedes eliminar esta línea en producción
+    echo "DB conectada correctamente"; 
 } 
 catch (PDOException $e) {
-    echo "Error de conexión: " . $e->getMessage();
+     // Registrar error en un archivo (no mostrar en pantalla)
+    error_log("[" . date("Y-m-d H:i:s") . "] Error de conexión: " . $e->getMessage() . PHP_EOL, 3, __DIR__ . "/../logs/errores_db.log");
+    // Mensaje genérico para el usuario
+    die("Ocurrió un error al conectar con la base de datos.");
 }
-?>
 
 ?>
