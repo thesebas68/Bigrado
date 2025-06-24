@@ -10,6 +10,15 @@ CREATE TABLE Rol (
     Estado_Rol ENUM('A', 'I') DEFAULT 'A',                        -- Estado del rol: A (Activo), I (Inactivo), por defecto Activo
     INDEX idx_estado_rol (Estado_Rol)                            -- Índice para búsquedas por estado del rol
 );
+CREATE TABLE Password_Reset (               -- Crea una nueva tabla llamada 'Password_Reset' para gestionar la recuperación de contraseñas
+    id INT AUTO_INCREMENT PRIMARY KEY,      -- Campo 'id' como clave primaria con incremento automático (identificador único de cada solicitud)
+    email VARCHAR(100) NOT NULL,            -- Campo 'email' para almacenar el correo del usuario que solicita el restablecimiento (obligatorio)
+    token VARCHAR(255) NOT NULL,            -- Campo 'token' para guardar un valor único generado que valida el restablecimiento (obligatorio)
+    expires_at DATETIME NOT NULL,           -- Campo 'expires_at' para guardar la fecha y hora de vencimiento del token (obligatorio)
+    INDEX (email),                          -- Crea un índice sobre el campo 'email' para búsquedas más rápidas por correo
+    INDEX (token)                           -- Crea un índice sobre el campo 'token' para validaciones rápidas durante el restablecimiento
+);
+
 
 -- Tabla de usuarios
 CREATE TABLE Usuario (
