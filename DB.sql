@@ -180,3 +180,24 @@ SELECT * FROM Convocatoria_Intercambio;                           -- Muestra tod
 SELECT * FROM Inscripcion;                                        -- Muestra todas las inscripciones
 SELECT * FROM Aval_Consejo;                                       -- Muestra todos los avales del consejo
 SELECT * FROM Seguimiento_Intercambio;                            -- Muestra todos los seguimientos
+
+-- Insert para las tabals indicadas
+-- Tabla rol 
+INSERT INTO Rol (Nombre_Rol, Descripcion, Estado_Rol) VALUES
+('Administrador', 'Acceso total al sistema', 'A'),
+('Coordinador', 'Encargado de gestionar programas y convocatorias', 'A'),
+('Profesional de apoyo', 'Apoya procesos administrativos y técnicos', 'A'),
+('Estudiante', 'Usuario participante en intercambios académicos', 'A');
+
+-- Tabla Usuarios 
+INSERT INTO Usuario (
+    Tipo_Identificacion, Numero_Identificacion, Nombres, Apellidos,
+    Fecha_Nacimiento, Lugar_Nacimiento, Genero, Nacionalidad, Direccion,
+    Ciudad, Departamento, Telefono, Correo_Electronico, Clave, Estado_usuario,
+    Foto_Perfil, Rol_usuario
+)
+VALUES
+('CC', '1000000001', 'Carlos', 'Pérez', '1990-01-15', 'Bogotá', 'Masculino', 'Colombiana', 'Cra 1 # 23-45', 'Bogotá', 'Cundinamarca', '3001112233', 'carlos.perez@correo.com', 'clave123', 'A', NULL, 1), -- Administrador
+('CC', '1000000002', 'Ana', 'Gómez', '1985-05-10', 'Medellín', 'Femenino', 'Colombiana', 'Calle 50 # 12-30', 'Medellín', 'Antioquia', '3002223344', 'ana.gomez@correo.com', 'clave456', 'A', NULL, 2),    -- Coordinador
+('CC', '1000000003', 'Luis', 'Martínez', '1992-08-25', 'Cali', 'Masculino', 'Colombiana', 'Av 4N # 34-21', 'Cali', 'Valle', '3003334455', 'luis.martinez@correo.com', 'clave789', 'A', NULL, 3),        -- Profesional de apoyo
+('CC', '1000000004', 'María', 'Torres', '2000-03-22', 'Barranquilla', 'Femenino', 'Colombiana', 'Cl 72 # 10-50', 'Barranquilla', 'Atlántico', '3004445566', 'maria.torres@correo.com', 'clave101', 'A', NULL, 4); -- Estudiante
