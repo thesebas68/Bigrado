@@ -105,42 +105,26 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
 
-    function handleSubmit(e) {
-        e.preventDefault();
+    // function handleSubmit(e) {
+    //     e.preventDefault();
         
-        const isEmailValid = validateEmail();
-        const isPasswordValid = validatePassword();
+    //     const isEmailValid = validateEmail();
+    //     const isPasswordValid = validatePassword();
         
-        if (isEmailValid && isPasswordValid) {
-            // Simular envío
-            loginButton.disabled = true;
-            loginButton.innerHTML = '<span class="spinner"></span> Procesando...';
+    //     if (isEmailValid && isPasswordValid) {
+    //         // Simular envío
+    //         loginButton.disabled = true;
+    //         loginButton.innerHTML = '<span class="spinner"></span> Procesando...';
             
-            // Simular retraso de red
-            setTimeout(() => {
-                showFeedback('success', 'Inicio de sesión exitoso. Redirigiendo...');
-                
-                // Aquí iría el envío real del formulario
-                console.log('Datos enviados:', {
-                    email: emailInput.value.trim(),
-                    password: passwordInput.value,
-                    remember: rememberCheckbox.checked
-                });
-                
-                // Limpiar formulario
-                loginForm.reset();
-                loginButton.disabled = false;
-                loginButton.textContent = 'INICIAR SESIÓN';
-                
-                // Redirigir después de 2 segundos
-                setTimeout(() => {
-                    window.location.href = '/dashboard.html';
-                }, 2000);
-            }, 1500);
-        } else {
-            showFeedback('error', 'Por favor corrige los errores en el formulario');
-        }
-    }
+    //         // Simular retraso de red
+    //         setTimeout(() => {
+    //             // Redirigir después de 2 segundos
+    //             setTimeout(() => {
+    //                 window.location.href = '/dashboard.html';
+    //             }, 2000);
+    //         }, 1500);
+    //     } 
+    // }
 
     function showError(element, message) {
         element.textContent = message;
