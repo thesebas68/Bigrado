@@ -10,7 +10,7 @@
 <body>
     <div class="login-container">
         <h2>Iniciar Sesión</h2>
-        <form action="../../../Controllers/Controlador-Usuario.php" method="post" id="login-form" novalidate>
+        <form action="../../../Controllers/contr-reCapcha-login.php" method="post" id="login-form" novalidate>
             <div class="input-group">
                 <input type="email" id="email" name="Correo_Electronico" placeholder=" " required autocomplete="username">
                 <label for="email" name="" >Correo electrónico</label>
@@ -27,7 +27,8 @@
                     </svg>
                 </span>
             </div>
-            <div class="g-recaptcha" data-sitekey="6Lf6VWsrAAAAAHs8YZMxnYZrY-HPyo0bLiVBKm62"></div>
+            <div class="g-recaptcha" data-sitekey="6LdZUmwrAAAAAGR8qHUL0GS7UqUd8fZtdg5HO7Ky"></div>
+
             <br>    
 
             <button type="submit" class="login-button" >INICIAR SESIÓN</button>
@@ -45,7 +46,10 @@
 
     <script src="../../Js/login.js"></script>
     <script src="https://www.google.com/recaptcha/api.js" async defer></script>
-    <script src="https://www.google.com/recaptcha/api.js?render=6Lf6VWsrAAAAAHs8YZMxnYZrY-HPyo0bLiVBKm62"></script>
+    <script src="https://www.google.com/recaptcha/api.js?render=6LdZUmwrAAAAAGR8qHUL0GS7UqUd8fZtdg5HO7Ky"></script>
+    
 
 </body>
+
 </html>
+
