@@ -1,208 +1,182 @@
 -- Crear base de datos y usarla
-CREATE DATABASE IF NOT EXISTS BIGRADO;
-USE BIGRADO;
+CREATE DATABASE IF NOT EXISTS BIGRADO;                             -- Crea la base de datos BIGRADO si no existe
+USE BIGRADO;                                                      -- Selecciona la base de datos BIGRADO para trabajar en ella
 
 -- Tabla de roles
 CREATE TABLE Rol (
-    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,               -- ID del rol
-    Nombre_Rol VARCHAR(250) NOT NULL UNIQUE,                  -- Nombre del rol
-    Descripcion VARCHAR(250),                                 -- Descripción
-    Estado_Rol ENUM('A', 'I') DEFAULT 'A',					-- Estado (Activo/Inactivo)
-    INDEX idx_estado_rol (Estado_Rol)
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,                   -- ID del rol, autoincremental y clave primaria
+    Nombre_Rol VARCHAR(250) NOT NULL UNIQUE,                      -- Nombre del rol, obligatorio y único
+    Descripcion VARCHAR(250),                                     -- Descripción del rol, opcional
+    Estado_Rol ENUM('A', 'I') DEFAULT 'A',                        -- Estado del rol: A (Activo), I (Inactivo), por defecto Activo
+    INDEX idx_estado_rol (Estado_Rol)                            -- Índice para búsquedas por estado del rol
 );
-
 
 -- Tabla de usuarios
 CREATE TABLE Usuario (
-    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,                        -- ID del usuario
-    Tipo_Identificacion VARCHAR(50) NOT NULL,                 -- Tipo de documento
-    Numero_Identificacion VARCHAR(20) NOT NULL UNIQUE,        -- Documento
-    Nombres VARCHAR(100) NOT NULL,
-    Apellidos VARCHAR(100) NOT NULL,
-    Fecha_Nacimiento DATE NOT NULL,
-    Lugar_Nacimiento VARCHAR(100) NOT NULL,
-    Genero ENUM('Masculino', 'Femenino', 'Otro') NOT NULL,
-    Nacionalidad VARCHAR(100) NOT NULL,
-    Direccion VARCHAR(250) NOT NULL,
-    Ciudad VARCHAR(100) NOT NULL,
-    Departamento VARCHAR(100) NOT NULL,
-    Telefono VARCHAR(20) NOT NULL,
-    Correo_Electronico VARCHAR(100) NOT NULL UNIQUE,
-    Clave VARCHAR(255) NOT NULL,
-    Estado_usuario ENUM('A', 'I') DEFAULT 'A',
-    Foto_Perfil VARCHAR(250),
-    Rol_usuario INT UNSIGNED,
-    -- Índices para mejorar búsqueda y rendimiento
-    INDEX idx_estado_usuario (Estado_usuario),
-    INDEX idx_genero_usuario (Genero),
-    INDEX idx_dep_ciudad (Departamento, Ciudad),
-    INDEX idx_rol_usuario (Rol_usuario),
-
-    -- Clave foránea
-    CONSTRAINT FK_Rol_usua FOREIGN KEY (Rol_usuario) REFERENCES Rol(id)
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,                   -- ID del usuario, autoincremental y clave primaria
+    Tipo_Identificacion VARCHAR(50) NOT NULL,                     -- Tipo de documento (CC, TI, etc.)
+    Numero_Identificacion VARCHAR(20) NOT NULL UNIQUE,            -- Número de documento, único
+    Nombres VARCHAR(100) NOT NULL,                                -- Nombres del usuario
+    Apellidos VARCHAR(100) NOT NULL,                              -- Apellidos del usuario
+    Fecha_Nacimiento DATE NOT NULL,                               -- Fecha de nacimiento
+    Lugar_Nacimiento VARCHAR(100) NOT NULL,                       -- Lugar de nacimiento
+    Genero ENUM('Masculino', 'Femenino', 'Otro') NOT NULL,        -- Género del usuario
+    Nacionalidad VARCHAR(100) NOT NULL,                           -- Nacionalidad del usuario
+    Direccion VARCHAR(250) NOT NULL,                              -- Dirección del usuario
+    Ciudad VARCHAR(100) NOT NULL,                                 -- Ciudad de residencia
+    Departamento VARCHAR(100) NOT NULL,                           -- Departamento de residencia
+    Telefono VARCHAR(20) NOT NULL,                                -- Teléfono de contacto
+    Correo_Electronico VARCHAR(100) NOT NULL UNIQUE,              -- Correo electrónico, único
+    Clave VARCHAR(255) NOT NULL,                                  -- Contraseña del usuario (encriptada preferiblemente)
+    Estado_usuario ENUM('A', 'I') DEFAULT 'A',                    -- Estado del usuario: A (Activo), I (Inactivo)
+    Foto_Perfil VARCHAR(250),                                     -- Ruta o nombre del archivo de la foto de perfil
+    Rol_usuario INT UNSIGNED,                                     -- Relación con el rol asignado al usuario
+    INDEX idx_estado_usuario (Estado_usuario),                    -- Índice para búsquedas por estado
+    INDEX idx_genero_usuario (Genero),                            -- Índice para búsquedas por género
+    INDEX idx_dep_ciudad (Departamento, Ciudad),                  -- Índice combinado para búsquedas por ubicación
+    INDEX idx_rol_usuario (Rol_usuario),                          -- Índice para búsquedas por rol
+    CONSTRAINT FK_Rol_usua FOREIGN KEY (Rol_usuario) REFERENCES Rol(id) -- Clave foránea que relaciona con la tabla Rol
 );
 
 -- Tabla Universidad_Convenio
 CREATE TABLE Universidad_Convenio (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    id_Universidad INT,
-    Fecha_Inicio DATE,
-    Fecha_Fin DATE,
-    Nombre_Convenio VARCHAR(150),
-    Nombre_Coordinador_Origen VARCHAR(100),
-    Nombre_Coordinador_Destino VARCHAR(100),
-    Tipo_Convenio VARCHAR(50),
-    Estado_Convenio VARCHAR(50),
-    Pais VARCHAR(100),
-    id_Documentos BLOB,
-    Nombre_Contacto_Universidad_Destino VARCHAR(100),
-    Telefono_Universidad_Convenio VARCHAR(20),
-    Correo_Universidad_Convenio VARCHAR(100),
-     -- Índices para mejorar búsqueda y rendimiento
-	INDEX idx_id_universidad (id_Universidad),
-	INDEX idx_tipo_convenio (Tipo_Convenio),
-	INDEX idx_estado_convenio (Estado_Convenio),
-	INDEX idx_pais_uc (Pais)
-
+    id INT AUTO_INCREMENT PRIMARY KEY,                            -- ID del convenio universidad, autoincremental
+    id_Universidad INT,                                           -- ID de la universidad relacionada
+    Fecha_Inicio DATE,                                            -- Fecha de inicio del convenio
+    Fecha_Fin DATE,                                               -- Fecha de finalización del convenio
+    Nombre_Convenio VARCHAR(150),                                 -- Nombre del convenio
+    Nombre_Coordinador_Origen VARCHAR(100),                       -- Coordinador desde la universidad de origen
+    Nombre_Coordinador_Destino VARCHAR(100),                      -- Coordinador desde la universidad destino
+    Tipo_Convenio VARCHAR(50),                                    -- Tipo de convenio (marco, específico, etc.)
+    Estado_Convenio VARCHAR(50),                                  -- Estado del convenio (activo, vencido, etc.)
+    Pais VARCHAR(100),                                            -- País de la universidad destino
+    id_Documentos BLOB,                                           -- Documentos del convenio (PDFs, etc.)
+    Nombre_Contacto_Universidad_Destino VARCHAR(100),             -- Persona de contacto en la universidad destino
+    Telefono_Universidad_Convenio VARCHAR(20),                    -- Teléfono de contacto
+    Correo_Universidad_Convenio VARCHAR(100),                     -- Correo electrónico del contacto
+    INDEX idx_id_universidad (id_Universidad),                    -- Índice por universidad
+    INDEX idx_tipo_convenio (Tipo_Convenio),                      -- Índice por tipo de convenio
+    INDEX idx_estado_convenio (Estado_Convenio),                  -- Índice por estado del convenio
+    INDEX idx_pais_uc (Pais)                                      -- Índice por país
 );
 
 -- Tabla Programa_Curricular
 CREATE TABLE Programa_Curricular (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    id_Universidad INT,
-    Nombre_Programa_Curricular VARCHAR(150),
-    Nombre_Coordinador_Curricular VARCHAR(100),
-    Telefono_Coordinador_Curricular VARCHAR(20),
-    Correo_Coordinador_Curricular VARCHAR(100),
-     -- Índices para mejorar búsqueda y rendimiento
-    INDEX idx_id_universidad_pc (id_Universidad)
-
+    id INT AUTO_INCREMENT PRIMARY KEY,                            -- ID del programa curricular
+    id_Universidad INT,                                           -- Universidad asociada al programa
+    Nombre_Programa_Curricular VARCHAR(150),                      -- Nombre del programa
+    Nombre_Coordinador_Curricular VARCHAR(100),                   -- Coordinador del programa
+    Telefono_Coordinador_Curricular VARCHAR(20),                  -- Teléfono del coordinador
+    Correo_Coordinador_Curricular VARCHAR(100),                   -- Correo del coordinador
+    INDEX idx_id_universidad_pc (id_Universidad)                  -- Índice por universidad
 );
 
 -- Tabla Convocatoria_Intercambio
 CREATE TABLE Convocatoria_Intercambio (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    id_Convenio INT,
-    id_Programa_Curricular INT,
-    Pais VARCHAR(100),
-    Descripcion_Oferta VARCHAR(200),
-    Fecha_Inicio DATE,
-    Fecha_Fin DATE,
-    Financiacion VARCHAR(150),
-    Duracion_Movilidad VARCHAR(100),
-    Requisitos VARCHAR(200),
-    Documentos_Convocatoria VARCHAR(200),
-    Proceso_Seleccion VARCHAR(200),
-    Cronograma VARCHAR(200),
-    Aclaracion_Reclamacion VARCHAR(200),
-    Fecha_Inicio_Programa DATE,
-    Mayor_Informacion VARCHAR(200),
-    Requisitos_Academicos VARCHAR(200),
-    Carta_Aceptacion_Terminos BLOB,
-     -- Índices para mejorar búsqueda y rendimiento
-    INDEX idx_id_convenio (id_Convenio),
-	INDEX idx_id_programa (id_Programa_Curricular),
-	INDEX idx_pais_ci (Pais)
-
+    id INT AUTO_INCREMENT PRIMARY KEY,                            -- ID de la convocatoria
+    id_Convenio INT,                                              -- Convenio asociado
+    id_Programa_Curricular INT,                                   -- Programa curricular relacionado
+    Pais VARCHAR(100),                                            -- País de destino
+    Descripcion_Oferta VARCHAR(200),                              -- Descripción de la oferta
+    Fecha_Inicio DATE,                                            -- Fecha de inicio de la convocatoria
+    Fecha_Fin DATE,                                               -- Fecha de fin de la convocatoria
+    Financiacion VARCHAR(150),                                    -- Fuente de financiación
+    Duracion_Movilidad VARCHAR(100),                              -- Duración del intercambio
+    Requisitos VARCHAR(200),                                      -- Requisitos generales
+    Documentos_Convocatoria VARCHAR(200),                         -- Documentos requeridos
+    Proceso_Seleccion VARCHAR(200),                               -- Detalles del proceso de selección
+    Cronograma VARCHAR(200),                                      -- Cronograma del proceso
+    Aclaracion_Reclamacion VARCHAR(200),                          -- Información sobre reclamaciones
+    Fecha_Inicio_Programa DATE,                                   -- Fecha de inicio del programa académico
+    Mayor_Informacion VARCHAR(200),                               -- Fuente para obtener más información
+    Requisitos_Academicos VARCHAR(200),                           -- Requisitos académicos
+    Carta_Aceptacion_Terminos BLOB,                               -- Archivo con aceptación de términos
+    INDEX idx_id_convenio (id_Convenio),                          -- Índice por convenio
+    INDEX idx_id_programa (id_Programa_Curricular),               -- Índice por programa
+    INDEX idx_pais_ci (Pais)                                      -- Índice por país
 );
 
 -- Tabla Inscripcion
 CREATE TABLE Inscripcion (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    id_Usuario INT,
-    Nombre_Persona_Emergencia VARCHAR(100),
-    Parentesco VARCHAR(50),
-    Telefono VARCHAR(20),
-    Correo VARCHAR(100),
-    Sede VARCHAR(100),
-    Facultad VARCHAR(100),
-    Nivel_Formacion VARCHAR(50),
-    id_Programa_Curricular INT,
-    Promedio_Academico DOUBLE,
-    id_Universidad_Convenio INT,
-    id_Convocatoria_Intercambio INT,
-    Ciudad VARCHAR(100),
-    Facultad_Universidad_Convenio VARCHAR(100),
-    Programa_Universidad_Convenio VARCHAR(100),
-    Modalidad VARCHAR(50),
-    Prorroga VARCHAR(50),
-    Fecha_Inicio DATE,
-    Fecha_Fin DATE,
-    Duracion_Meses INT,
-    Documentos_Doble_Titulacion BLOB,
-    
-     -- Índices para mejorar búsqueda y rendimiento
-    INDEX idx_id_usuario (id_Usuario),
-	INDEX idx_id_programa (id_Programa_Curricular),
-	INDEX idx_id_universidad_convenio (id_Universidad_Convenio),
-	INDEX idx_id_convocatoria (id_Convocatoria_Intercambio),
-	INDEX idx_ciudad (Ciudad),
-	INDEX idx_modalidad (Modalidad),
-    
-    -- Claves foráneas  
-    FOREIGN KEY (id_Usuario) REFERENCES Usuario(id),
-    FOREIGN KEY (id_Programa_Curricular) REFERENCES Programa_Curricular(id),
-    FOREIGN KEY (id_Universidad_Convenio) REFERENCES Universidad_Convenio(id),
-    FOREIGN KEY (id_Convocatoria_Intercambio) REFERENCES Convocatoria_Intercambio(id)
+    id INT AUTO_INCREMENT PRIMARY KEY,                            -- ID de la inscripción
+    id_Usuario INT,                                               -- ID del usuario que se inscribe
+    Nombre_Persona_Emergencia VARCHAR(100),                       -- Contacto de emergencia
+    Parentesco VARCHAR(50),                                       -- Parentesco del contacto
+    Telefono VARCHAR(20),                                         -- Teléfono del contacto
+    Correo VARCHAR(100),                                          -- Correo del contacto
+    Sede VARCHAR(100),                                            -- Sede donde estudia el estudiante
+    Facultad VARCHAR(100),                                        -- Facultad del estudiante
+    Nivel_Formacion VARCHAR(50),                                  -- Nivel de formación (pregrado, posgrado...)
+    id_Programa_Curricular INT,                                   -- Programa académico actual
+    Promedio_Academico DOUBLE,                                    -- Promedio académico del estudiante
+    id_Universidad_Convenio INT,                                  -- Universidad destino
+    id_Convocatoria_Intercambio INT,                              -- Convocatoria a la que aplica
+    Ciudad VARCHAR(100),                                          -- Ciudad destino
+    Facultad_Universidad_Convenio VARCHAR(100),                   -- Facultad en universidad destino
+    Programa_Universidad_Convenio VARCHAR(100),                   -- Programa en universidad destino
+    Modalidad VARCHAR(50),                                        -- Modalidad de intercambio (virtual/presencial)
+    Prorroga VARCHAR(50),                                         -- Prórroga solicitada (si aplica)
+    Fecha_Inicio DATE,                                            -- Fecha de inicio del intercambio
+    Fecha_Fin DATE,                                               -- Fecha de finalización del intercambio
+    Duracion_Meses INT,                                           -- Duración en meses
+    Documentos_Doble_Titulacion BLOB,                             -- Documentación para doble titulación
+    INDEX idx_id_usuario (id_Usuario),                            -- Índice por usuario
+    INDEX idx_id_programa (id_Programa_Curricular),               -- Índice por programa curricular
+    INDEX idx_id_universidad_convenio (id_Universidad_Convenio), -- Índice por universidad destino
+    INDEX idx_id_convocatoria (id_Convocatoria_Intercambio),     -- Índice por convocatoria
+    INDEX idx_ciudad (Ciudad),                                    -- Índice por ciudad
+    INDEX idx_modalidad (Modalidad),                              -- Índice por modalidad
+    FOREIGN KEY (id_Usuario) REFERENCES Usuario(id),              -- Clave foránea con Usuario
+    FOREIGN KEY (id_Programa_Curricular) REFERENCES Programa_Curricular(id), -- Clave foránea con Programa
+    FOREIGN KEY (id_Universidad_Convenio) REFERENCES Universidad_Convenio(id), -- Clave foránea con Universidad
+    FOREIGN KEY (id_Convocatoria_Intercambio) REFERENCES Convocatoria_Intercambio(id) -- Clave foránea con Convocatoria
 );
 
 -- Tabla Aval_Consejo
 CREATE TABLE Aval_Consejo (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    id_Inscripcion INT,
-    id_Usuario INT,
-    Semestre_Fecha_Inicio DATE,
-    Semestre_Fecha_Fin DATE,
-    id_Universidad_Convenio INT,
-    Fecha_Aval_Consejo DATE,
-    Numero_Acta_Consejo INT,
-    Nombre_Secretaria_Facultad VARCHAR(100),
-    Aval_Consejo BLOB,
-    
-     -- Índices para mejorar búsqueda y rendimiento
-     INDEX idx_id_inscripcion_ac (id_Inscripcion),
-	INDEX idx_id_usuario_ac (id_Usuario),
-	INDEX idx_id_universidad_ac (id_Universidad_Convenio),
-
-     -- Claves foráneas
-    FOREIGN KEY (id_Inscripcion) REFERENCES Inscripcion(id),
-    FOREIGN KEY (id_Usuario) REFERENCES Usuario(id),
-    FOREIGN KEY (id_Universidad_Convenio) REFERENCES Universidad_Convenio(id)
+    id INT AUTO_INCREMENT PRIMARY KEY,                            -- ID del aval
+    id_Inscripcion INT,                                           -- Inscripción relacionada
+    id_Usuario INT,                                               -- Usuario que recibe el aval
+    Semestre_Fecha_Inicio DATE,                                   -- Fecha inicio del semestre
+    Semestre_Fecha_Fin DATE,                                      -- Fecha fin del semestre
+    id_Universidad_Convenio INT,                                  -- Universidad destino
+    Fecha_Aval_Consejo DATE,                                      -- Fecha del aval del consejo
+    Numero_Acta_Consejo INT,                                      -- Número de acta del consejo
+    Nombre_Secretaria_Facultad VARCHAR(100),                      -- Secretaria académica
+    Aval_Consejo BLOB,                                            -- Documento del aval
+    INDEX idx_id_inscripcion_ac (id_Inscripcion),                -- Índice por inscripción
+    INDEX idx_id_usuario_ac (id_Usuario),                         -- Índice por usuario
+    INDEX idx_id_universidad_ac (id_Universidad_Convenio),       -- Índice por universidad
+    FOREIGN KEY (id_Inscripcion) REFERENCES Inscripcion(id),     -- Clave foránea con Inscripción
+    FOREIGN KEY (id_Usuario) REFERENCES Usuario(id),              -- Clave foránea con Usuario
+    FOREIGN KEY (id_Universidad_Convenio) REFERENCES Universidad_Convenio(id) -- Clave foránea con Universidad
 );
 
 -- Tabla Seguimiento_Intercambio
 CREATE TABLE Seguimiento_Intercambio (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    id_Usuario INT,
-    id_Inscripcion INT,
-    Carta_Presentacion BLOB,
-    Carta_Aceptacion BLOB,
-    Peama_Paes BOOLEAN,
-    Apoyo_Externo BOOLEAN,
-    Monto_Pesos INT,
-    Recibo_Pago BLOB,
-    Copia_Seguro_Medico BLOB,
-    Copia_Formato_Llegada BLOB,
-    -- Índices para mejorar búsqueda y rendimiento
-    INDEX idx_id_usuario_si (id_Usuario),
-	INDEX idx_id_inscripcion_si (id_Inscripcion),
-
-    -- Clave foránea
-    FOREIGN KEY (id_Usuario) REFERENCES Usuario(id),
-    FOREIGN KEY (id_Inscripcion) REFERENCES Inscripcion(id)
+    id INT AUTO_INCREMENT PRIMARY KEY,                            -- ID del seguimiento
+    id_Usuario INT,                                               -- Usuario que realiza el intercambio
+    id_Inscripcion INT,                                           -- Inscripción correspondiente
+    Carta_Presentacion BLOB,                                      -- Documento de carta de presentación
+    Carta_Aceptacion BLOB,                                        -- Documento de carta de aceptación
+    Peama_Paes BOOLEAN,                                           -- Indica si es PEAMA/PAES
+    Apoyo_Externo BOOLEAN,                                        -- Si recibe apoyo externo
+    Monto_Pesos INT,                                              -- Monto recibido en pesos
+    Recibo_Pago BLOB,                                             -- Recibo de pago
+    Copia_Seguro_Medico BLOB,                                     -- Copia del seguro médico
+    Copia_Formato_Llegada BLOB,                                   -- Formato de llegada
+    INDEX idx_id_usuario_si (id_Usuario),                         -- Índice por usuario
+    INDEX idx_id_inscripcion_si (id_Inscripcion),                 -- Índice por inscripción
+    FOREIGN KEY (id_Usuario) REFERENCES Usuario(id),              -- Clave foránea con Usuario
+    FOREIGN KEY (id_Inscripcion) REFERENCES Inscripcion(id)       -- Clave foránea con Inscripción
 );
 
-SELECT * FROM Rol; 
-SELECT * FROM Usuario; 
-SELECT * FROM Universidad_Convenio; 
-SELECT * FROM Programa_Curricular; 
-SELECT * FROM Convocatoria_Intercambio; 
-SELECT * FROM Inscripcion; 
-SELECT * FROM Aval_Consejo; 
-SELECT * FROM Seguimiento_Intercambio; 
-
-
-
-
-
-
+-- Consultas para visualizar los datos en las tablas
+SELECT * FROM Rol;                                                -- Muestra todos los roles
+SELECT * FROM Usuario;                                            -- Muestra todos los usuarios
+SELECT * FROM Universidad_Convenio;                               -- Muestra todos los convenios universidad
+SELECT * FROM Programa_Curricular;                                -- Muestra todos los programas curriculares
+SELECT * FROM Convocatoria_Intercambio;                           -- Muestra todas las convocatorias
+SELECT * FROM Inscripcion;                                        -- Muestra todas las inscripciones
+SELECT * FROM Aval_Consejo;                                       -- Muestra todos los avales del consejo
+SELECT * FROM Seguimiento_Intercambio;                            -- Muestra todos los seguimientos
