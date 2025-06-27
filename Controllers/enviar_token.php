@@ -1,5 +1,5 @@
 <?php
-require '../Models/conexion.php'; // tu conexión
+require_once '../Models/conexioDB.php'; // tu conexión
 require '../vendor/autoload.php'; // si usas PHPMailer
 
 use PHPMailer\PHPMailer\PHPMailer;
