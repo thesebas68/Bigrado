@@ -12,17 +12,16 @@
         <h2>Restablecer Contraseña</h2>
         <form method="post" action="../../../Controllers/enviar_token.php" id="login-form">
             <div class="input-group">
-                <input type="email" id="email" placeholder=" " required>
+                <input type="email" id="email" name="email" placeholder=" " required>
                 <label for="email">Correo electrónico</label>
                 <div class="error-message" id="email-error"></div>
             </div>
-            
+        
             <button type="submit" class="login-button">Restablecer Contraseña</button>
-            
         </form>
         
     </div>
 
-    <script src="/Frontend/src/js/login.js"></script>
+    <script src="../../Js/login.js"></script>
 </body>
 </html>
