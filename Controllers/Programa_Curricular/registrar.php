@@ -1,5 +1,7 @@
 <?php
 
+include "../../Models/Programa_curricular.php";
+
 $registrar = new Programa_curricular();
 $respuesta = $registrar->agregar_programa(    $_POST['programa'],    $_POST['coordinador'],    $_POST['telefono'],    $_POST['correo']
 );

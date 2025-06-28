@@ -8,9 +8,9 @@ class Programa_curricular {
     public function agregar_programa($programa, $coordinador, $telefono, $correo) {
         try {
             include "conexioDB.php";
-            $insertar = $conexion->prepare("INSERT INTO programa_curricular (programa, coordinador, telefono, correo) VALUES (?, ?, ?, ?)");
+            $insertar = $conecDB->prepare("INSERT INTO programa_curricular (programa, coordinador, telefono, correo) VALUES (?, ?, ?, ?)");
             $insertar->execute([$programa, $coordinador, $telefono, $correo]);
-            $conexion = null;
+            $conecDB = null;
             return true;
         } catch (Exception $e) {
             return $e;
