@@ -1,123 +1,123 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
-  <link href="https://cdn.jsdelivr.net/npm/daisyui@5/themes.css" rel="stylesheet" type="text/css" />
-  <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/uicons-regular-rounded/css/uicons-regular-rounded.css" />
-  <title>Panel de Administración</title>
-  <style>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5/themes.css" rel="stylesheet" type="text/css" />
+    <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/uicons-regular-rounded/css/uicons-regular-rounded.css" />
+    <title>Panel de Administración</title>
+    <style>
     /* Estilos adicionales si son necesarios */
     .status-active {
-      color: hsl(var(--su));
+        color: hsl(var(--su));
     }
     .status-inactive {
-      color: hsl(var(--er));
-    }
-  </style>
+        color: hsl(var(--er));
+        }
+    </style>
 </head>
 <body>
 
 <div class="drawer lg:drawer-open">
-  <input id="drawer-toggle" type="checkbox" class="drawer-toggle" />
-  
-  <!-- CONTENIDO PRINCIPAL -->
-  <div class="drawer-content flex flex-col bg-base-200 min-h-screen">
+    <input id="drawer-toggle" type="checkbox" class="drawer-toggle" />
+    
+    <!-- CONTENIDO PRINCIPAL -->
+    <div class="drawer-content flex flex-col bg-base-200 min-h-screen">
 
     <!-- HEADER -->
     <header role="banner" aria-label="Encabezado principal" class="w-full">
-      <div class="navbar bg-base-100 shadow-sm">
+        <div class="navbar bg-base-100 shadow-sm">
         <!-- Botón hamburguesa solo en móviles -->
         <div class="lg:hidden">
-          <label for="drawer-toggle" class="btn btn-square btn-ghost">
+            <label for="drawer-toggle" class="btn btn-square btn-ghost">
             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none"
-              viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                 d="M4 6h16M4 12h16M4 18h16" />
             </svg>
-          </label>
+            </label>
         </div>
 
         <!-- Logo y título -->
         <div class="flex-1 flex items-center gap-4">
-          <a href="#" class="w-fit">
+            <a href="#" class="w-fit">
             <img src="https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp" alt="logo" class="w-12 h-12 rounded-full" />
-          </a>
-          <p>
+            </a>
+            <p>
             <span class="text-lg font-bold">Panel de Administración</span><br />
             <span class="text-sm">BIGRADO</span>
-          </p>
+            
         </div>
 
         <!-- Buscador y avatar -->
         <div class="flex gap-2 items-center">
-          <div class="dropdown dropdown-end">
+            <div class="dropdown dropdown-end">
             <div tabindex="0" role="button" class="btn btn-ghost btn-circle avatar">
-              <div class="w-10 rounded-full">
+                <div class="w-10 rounded-full">
                 <img alt="Avatar del usuario" src="https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp" />
-              </div>
+                </div>    
             </div>
             <ul tabindex="0" class="menu menu-sm dropdown-content bg-base-100 rounded-box z-10 mt-3 w-52 p-2 shadow">
-              <li><a class="justify-between">Perfil <span class="badge">Admin</span></a></li>
-              <li><a>Configuración</a></li>
-              <li><a>Cerrar Sesión</a></li>
+                <li><a class="justify-between">Perfil <span class="badge">Admin</span></a></li>
+                <li><a>Configuración</a></li>
+                <li><a>Cerrar Sesión</a></li>
             </ul>
-          </div>
+            </div>
         </div>
-      </div>
+        </div>
     </header>
 
     <!-- CONTENIDO -->
     <main class="flex-1 p-4">
-      <div class="flex flex-col gap-4">
+        <div class="flex flex-col gap-4">
         <!-- Encabezado de la sección -->
         <div class="flex justify-between items-center">
-          <h1 class="text-2xl font-bold">Gestión de Usuarios</h1>
-          <button class="btn btn-primary" onclick="document.getElementById('modal-crear').showModal()">
+            <h1 class="text-2xl font-bold">Gestión de Usuarios</h1>
+            <button class="btn btn-primary" onclick="document.getElementById('modal-crear').showModal()">
             <i class="fi fi-rr-plus"></i>
             Crear Usuario
-          </button>
+            </button>
         </div>
         
         <!-- Filtros y búsqueda -->
         <div class="flex flex-col md:flex-row gap-4 bg-base-100 p-4 rounded-box shadow-sm">
-          <div class="flex-1">
+            <div class="flex-1">
             <label class="input input-bordered flex items-center gap-2">
-              <input type="text" class="grow" placeholder="Buscar..." />
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" class="w-4 h-4 opacity-70">
+                <input type="text" class="grow" placeholder="Buscar..." />
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" class="w-4 h-4 opacity-70">
                 <path fill-rule="evenodd" d="M9.965 11.026a5 5 0 1 1 1.06-1.06l2.755 2.754a.75.75 0 1 1-1.06 1.06l-2.755-2.754ZM10.5 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0Z" clip-rule="evenodd" />
-              </svg>
+                </svg>
             </label>
-          </div>
-          <div class="flex gap-2">
+            </div>
+            <div class="flex gap-2">
             <select class="select select-bordered w-full max-w-xs">
-              <option disabled selected>Filtrar por rol</option>
-              <option>Administrador</option>
-              <option>Profesor</option>
-              <option>Estudiante</option>
+                <option disabled selected>Filtrar por rol</option>
+                <option>Administrador</option>
+                <option>Profesor</option>
+                <option>Estudiante</option>
             </select>
             <select class="select select-bordered w-full max-w-xs">
-              <option disabled selected>Filtrar por estado</option>
-              <option>Activos</option>
-              <option>Inactivos</option>
-              <option>Todos</option>
+                <option disabled selected>Filtrar por estado</option>
+                <option>Activos</option>
+                <option>Inactivos</option>
+                <option>Todos</option>
             </select>
-          </div>
+            </div>
         </div>
         
         <!-- Tabla de usuarios -->
         <div class="overflow-x-auto bg-base-100 rounded-box shadow-sm">
-          <table class="table">
+            <table class="table">
             <thead>
-              <tr>
+                <tr>
                 <th>ID</th>
                 <th>Nombre</th>
                 <th>Email</th>
                 <th>Rol</th>
                 <th>Estado</th>
                 <th>Acciones</th>
-              </tr>
+                </tr>
             </thead>
             <tbody>
               <!-- Ejemplo de fila de usuario -->
@@ -372,72 +372,72 @@
         </div>
         
         <div class="form-control">
-          <label class="label">
+            <label class="label">
             <span class="label-text">Email</span>
-          </label>
-          <input type="email" value="maria@ejemplo.com" class="input input-bordered w-full" required />
+            </label>
+            <input type="email" value="maria@ejemplo.com" class="input input-bordered w-full" required />
         </div>
         
         <div class="form-control">
-          <label class="label">
+            <label class="label">
             <span class="label-text">Rol</span>
-          </label>
-          <select class="select select-bordered w-full" required>
+            </label>
+            <select class="select select-bordered w-full" required>
             <option>Administrador</option>
             <option selected>Profesor</option>
             <option>Estudiante</option>
-          </select>
+            </select>
         </div>
         
         <div class="form-control">
-          <label class="label cursor-pointer justify-start gap-2">
+            <label class="label cursor-pointer justify-start gap-2">
             <input type="checkbox" checked class="checkbox checkbox-primary" />
             <span class="label-text">Usuario activo</span>
-          </label>
+            </label>
         </div>
-      </form>
+        </form>
     </div>
     <div class="modal-action">
-      <form method="dialog">
+        <form method="dialog">
         <button class="btn">Cancelar</button>
-      </form>
-      <button class="btn btn-primary">Guardar Cambios</button>
+        </form>
+        <button class="btn btn-primary">Guardar Cambios</button>
     </div>
-  </div>
+    </div>
 </dialog>
 
 <!-- Modal para desactivar usuario -->
 <dialog id="modal-desactivar" class="modal">
-  <div class="modal-box">
+    <div class="modal-box">
     <h3 class="font-bold text-lg">Desactivar Usuario</h3>
     <div class="py-4">
-      <p>¿Estás seguro que deseas desactivar a <span class="font-semibold">María González</span>?</p>
-      <p class="text-sm text-warning mt-2">El usuario no podrá acceder al sistema pero sus datos se mantendrán.</p>
+        <p>¿Estás seguro que deseas desactivar a <span class="font-semibold">María González</span>?</p>
+        <p class="text-sm text-warning mt-2">El usuario no podrá acceder al sistema pero sus datos se mantendrán.</p>
     </div>
     <div class="modal-action">
-      <form method="dialog">
+        <form method="dialog">
         <button class="btn">Cancelar</button>
-      </form>
-      <button class="btn btn-warning">Desactivar</button>
+        </form>
+        <button class="btn btn-warning">Desactivar</button>
     </div>
-  </div>
+    </div>
 </dialog>
 
 <!-- Modal para eliminar usuario -->
 <dialog id="modal-eliminar" class="modal">
-  <div class="modal-box">
+    <div class="modal-box">
     <h3 class="font-bold text-lg">Eliminar Usuario</h3>
     <div class="py-4">
-      <p>¿Estás seguro que deseas eliminar permanentemente a <span class="font-semibold">María González</span>?</p>
-      <p class="text-sm text-error mt-2">Esta acción no se puede deshacer y todos los datos del usuario serán eliminados.</p>
+        <p>¿Estás seguro que deseas eliminar permanentemente a <span class="font-semibold">María González</span>?</p>
+        <p class="text-sm text-error mt-2">Esta acción no se puede deshacer y todos los datos del usuario serán eliminados.</p>
     </div>
     <div class="modal-action">
-      <form method="dialog">
+        <form method="dialog">
         <button class="btn">Cancelar</button>
-      </form>
-      <button class="btn btn-error">Eliminar</button>
+        </form>
+        <button class="btn btn-error">Eliminar</button>
     </div>
-  </div>
+    </div>
 </dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
