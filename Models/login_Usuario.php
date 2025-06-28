@@ -22,10 +22,10 @@ class LoginUsuario {
         require "conexioDB.php";
         try {
             $register_user = $conecDB->prepare("INSERT INTO Usuario (
-    Nombres, Apellidos,Correo_Electronico, Clave, Estado_usuario,
+    Nombres, Apellidos,Correo_Electronico, Clave,
     Rol_usuario)
-VALUES (?,?,?,?,?,?)");
-            $register_user->execute([$nombres,$apellidos,$Correo_Electronico,$Clave]);	
+VALUES (?,?,?,?,?)");
+            $register_user->execute([$nombres,$apellidos,$Correo_Electronico,$Clave,4]);	
             $lista = $register_user -> fetchAll(PDO::FETCH_NUM); 
             return $lista;
         } catch (PDOException $e) {
