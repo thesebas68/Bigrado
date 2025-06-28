@@ -1,281 +1,139 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Usuarios | Admin EdusyncDT</title>
-    <link rel="stylesheet" href="../../css/style.css">
-    <link rel="stylesheet" href="../../css/admin.css">
-    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@5/themes.css" rel="stylesheet" type="text/css" />
+  <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/uicons-regular-rounded/css/uicons-regular-rounded.css" />
+  <link rel="stylesheet" href="estudiante.css" />
+  <title>Document</title>
 </head>
 <body>
-    <!-- Sidebar (mismo código) -->
-    <!-- sidebar -->
-    <div class="menu-btn sidebar-btn" id="sidebar-btn">
-        <i class='bx bx-menu'></i>
-        <i class='bx bx-x' ></i>
-    </div>
-    <div class="dark-mode-btn" id="dark-mode-btn">
-        <i class='bx bx-moon' ></i>
-        <i class='bx bx-sun' ></i>
 
-    </div>
-    <!-- Sidebar Container -->
-    <div class="sidebar" id="sidebar">
-        <div class="header">
+<div class="drawer lg:drawer-open">
+  <input id="drawer-toggle" type="checkbox" class="drawer-toggle" />
+  
+  <!-- CONTENIDO PRINCIPAL -->
+  <div class="drawer-content flex flex-col bg-base-200 min-h-screen">
 
-            <div class="menu-btn" id="menu-btn">
-                <i class='bx bx-chevron-left'></i>
-            </div>
-            <!-- Logo -->
-            <div class="brand">
-                
-                <img src="../../img/Imagen-perfil.png" alt="Logo oscuro">
-                
-                <span>EdusyncDT</span>
-            </div>
+    <!-- HEADER -->
+    <header role="banner" aria-label="Encabezado principal" class="w-full">
+      <div class="navbar bg-base-100 shadow-sm">
+        <!-- Botón hamburguesa solo en móviles -->
+        <div class="lg:hidden">
+          <label for="drawer-toggle" class="btn btn-square btn-ghost">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none"
+              viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </label>
         </div>
-        
-        <!-- Menu Container search-->
-        <div class="menu-container">
-            <div class="search">
-                <i class='bx bx-search' ></i>
-                <input type="search" placeholder="Buscar...">
-            </div>
-            <!-- menu statico -->
-        <ul class="menu">
-            <!-- Inicio -->
-            <li class="menu-item menu-item-static active">
-                <a href="#" class="menu-link">
-                    <i class='bx bx-home'></i>
-                    <span>Inicio</span>
-                </a>
-            </li>
-            <!-- Dashboard -->
-            <li class="menu-item menu-item-static">
-                <a href="#" class="menu-link">
-                    <i class='bx bx-objects-vertical-bottom'></i>
-                    <span>Grafica</span>
-                </a>
-            </li>
-            <!-- store desplegable -->
-            <li class="menu-item menu-item-dropdown">
-                <a href="#" class="menu-link">
-                    <i class='bx bx-shopping-bag' ></i>
-                    <span>Administracion</span>
-                    <i class='bx bxs-chevron-down' ></i>
-                </a>
-                <ul class="sub-menu">
-                    <li><a href="/Frontend/src/public/admin/dahsboard.html" class="sub-menu-link">dahsboard</a></li>
-                    <li><a href="/Frontend/src/public/admin/roles.html" class="sub-menu-link">Roles y permisos </a></li>
-                    <li><a href="/Frontend/src/public/admin/usuarios.html" class="sub-menu-link">Usuarios </a></li>
-                    <li><a href="/Frontend/src/public/admin/reportes.html" class="sub-menu-link">Reportes </a></li>
-                </ul>
-            </li>
-            <!-- task -->
-            <li class="menu-item menu-item-static">
-                <a href="#" class="menu-link">
-                    <i class='bx bx-task' ></i>
-                    <span>tareas</span>
-                </a>
-            </li>
-            <!-- file desplegable -->
-            <li class="menu-item menu-item-dropdown">
-                <a href="#" class="menu-link">
-                    <i class='bx bx-file'></i>
-                    <span>Universidad</span>
-                    <i class='bx bxs-chevron-down' ></i>
-                </a>
-                <ul class="sub-menu">
-                    <li><a href="#" class="sub-menu-link">Imagens</a></li>
-                    <li><a href="#" class="sub-menu-link">Vacantes</a></li>
-                </ul>
-            </li>
-        </ul>
+
+        <!-- Logo y título -->
+        <div class="flex-1 flex items-center gap-4">
+          <a href="estudiante.html" class="w-fit">
+            <img src="../../Img/lOGO-BIGRADO_AZUL.png" alt="logo" class="w-12 h-12 rounded-full" />
+          </a>
+          <p>
+            <span class="text-lg font-bold">Sistema de Gestión Académica</span><br />
+            <span class="text-sm">BIGRADO</span>
+          </p>
         </div>
-        <!-- footer -->
-        <div class="footer">
-            <ul class="menu">
-                <!-- Notificaciones -->
-                <li class="menu-item menu-item-static">
-                    <a href="#" class="menu-link">
-                        <i class='bx bx-bell'></i>
-                        <span>Notificaciones</span>
-                    </a>
-                </li>
-                <!-- configuracion -->
-                <li class="menu-item menu-item-static">
-                    <a href="#" class="menu-link">
-                        <i class='bx bx-cog' ></i>
-                        <span>Configuraciones</span>
-                    </a>
-                </li>
+
+        <!-- Buscador y avatar -->
+        <div class="flex gap-2 items-center">
+          <div class="dropdown dropdown-end">
+            <div tabindex="0" role="button" class="btn btn-ghost btn-circle avatar">
+              <div class="w-10 rounded-full">
+                <img alt="Avatar del usuario" src="https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp" />
+              </div>
+            </div>
+            <ul tabindex="0" class="menu menu-sm dropdown-content bg-base-100 rounded-box z-10 mt-3 w-52 p-2 shadow">
+              <li><a class="justify-between">Perfil <span class="badge">Nuevo</span></a></li>
+              <li><a>Configuración</a></li>
+              <li><a>Cerrar Sesión</a></li>
             </ul>
-            <!-- usuario -->
-            <div class="user">
-                <div class="user-img">
-                    <img src="/Frontend/img/Imagen-perfil.png" alt="Imagen User">
-                </div>
-                <div class="user-data">
-                    <span class="name">Sebastian Tique</span>
-                    <span class="email">tiquea043@gmail.com</span>
-                </div>
-                <div class="user-icon">
-                    <i class='bx bx-exit' ></i> 
-                </div>
-            </div>
+          </div>
         </div>
-        
-    </div>
-    <!-- fin sidebar -->
-    <!-- ... -->
-    
-    <main class="admin-page">
-        <header class="page-header">
-            <div>
-                <h1>Gestión de Usuarios</h1>
-                <div class="breadcrumbs">
-                    <a href="/Frontend/src/public/index.html">Inicio</a>
-                    <i class='bx bx-chevron-right'></i>
-                    <span class="active">Usuarios</span>
-                </div>
-            </div>
-            <button class="btn btn-primary" id="addUserBtn">
-                <i class='bx bx-plus'></i> Nuevo Usuario
-            </button>
-        </header>
-        
-        <div class="toolbar">
-            <div class="search-box">
-                <i class='bx bx-search'></i>
-                <input type="text" placeholder="Buscar usuarios...">
-            </div>
-            <div class="filters">
-                <select class="filter-select">
-                    <option>Todos los roles</option>
-                    <option>Administrador</option>
-                    <option>Editor</option>
-                    <option>Usuario</option>
-                </select>
-                <select class="filter-select">
-                    <option>Ordenar por</option>
-                    <option>Nombre (A-Z)</option>
-                    <option>Nombre (Z-A)</option>
-                    <option>Fecha (Recientes)</option>
-                    <option>Fecha (Antiguos)</option>
-                </select>
-            </div>
+      </div>
+    </header>
+
+    <!-- CONTENIDO -->
+    <main class="flex-1 flex justify-center items-start p-4">
+      <div class="card w-full max-w-5xl bg-base-100 shadow-sm">
+        <div class="card-body">
+          <h2 class="card-title mb-4">Mi información</h2>
+          <p>Aquí puedes mostrar la información del usuario o cualquier otro contenido principal.</p>
+          <div class="justify-end card-actions">
+            <button class="btn btn-primary">Guardar</button>
+          </div>
         </div>
-        
-        <div class="card">
-            <div class="table-responsive">
-                <table class="data-table">
-                    <thead>
-                        <tr>
-                            <th>
-                                <input type="checkbox" id="selectAll">
-                            </th>
-                            <th>Usuario</th>
-                            <th>Email</th>
-                            <th>Rol</th>
-                            <th>Estado</th>
-                            <th>Última actividad</th>
-                            <th>Acciones</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td><input type="checkbox"></td>
-                            <td>
-                                <div class="user-cell">
-                                    <img src="/Frontend/img/Imagen-perfil.png" alt="Usuario">
-                                    <div>
-                                        <span>Sebastian Tique</span>
-                                        <small>ID: USR-001</small>
-                                    </div>
-                                </div>
-                            </td>
-                            <td>tiquea043@gmail.com</td>
-                            <td><span class="role-badge admin">Administrador</span></td>
-                            <td><span class="status-badge active">Activo</span></td>
-                            <td>Hace 2 horas</td>
-                            <td>
-                                <div class="actions">
-                                    <button class="btn-icon small" title="Editar">
-                                        <i class='bx bx-edit'></i>
-                                    </button>
-                                    <button class="btn-icon small" title="Eliminar">
-                                        <i class='bx bx-trash'></i>
-                                    </button>
-                                </div>
-                            </td>
-                        </tr>
-                        <!-- Más filas de usuarios... -->
-                    </tbody>
-                </table>
-            </div>
-            
-            <div class="table-footer">
-                <div class="table-info">
-                    Mostrando 1 al 10 de 1245 usuarios
-                </div>
-                <div class="pagination">
-                    <button class="btn-icon" disabled>
-                        <i class='bx bx-chevron-left'></i>
-                    </button>
-                    <button class="page-btn active">1</button>
-                    <button class="page-btn">2</button>
-                    <button class="page-btn">3</button>
-                    <span>...</span>
-                    <button class="page-btn">125</button>
-                    <button class="btn-icon">
-                        <i class='bx bx-chevron-right'></i>
-                    </button>
-                </div>
-            </div>
-        </div>
+      </div>
     </main>
+  </div>
 
-    <!-- Modal para nuevo usuario -->
-    <div class="modal" id="userModal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3>Nuevo Usuario</h3>
-                <button class="close-modal">&times;</button>
-            </div>
-            <div class="modal-body">
-                <form id="userForm">
-                    <div class="form-group">
-                        <label for="userName">Nombre completo</label>
-                        <input type="text" id="userName" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="userEmail">Email</label>
-                        <input type="email" id="userEmail" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="userRole">Rol</label>
-                        <select id="userRole" required>
-                            <option value="">Seleccionar rol</option>
-                            <option value="admin">Administrador</option>
-                            <option value="editor">Editor</option>
-                            <option value="user">Usuario</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="userPassword">Contraseña</label>
-                        <input type="password" id="userPassword" required>
-                    </div>
-                </form>
-            </div>
-            <div class="modal-footer">
-                <button class="btn btn-secondary close-modal">Cancelar</button>
-                <button class="btn btn-primary" type="submit" form="userForm">Guardar</button>
-            </div>
+  <!-- SIDEBAR -->
+  <div class="drawer-side z-40">
+      <label for="drawer-toggle" class="drawer-overlay"></label>
+      <aside class="w-64 min-h-full bg-base-100 text-base-content border-r border-base-300">
+        <div class="h-16 flex items-center justify-center border-b border-base-300">
+          <h2 class="text-xl font-bold">Menú de Navegación</h2>
         </div>
-    </div>
+        
+        <ul class="menu p-4 space-y-2">
+          <li>
+            <a href="estudiante.html" class="active">
+              <i class="fi fi-rr-home text-lg"></i>
+              Inicio
+              <span class="badge badge-sm badge-primary">Actual</span>
+            </a>
+          </li>
+          <li>
+            <a href="programas_curriculares.html">
+              <i class="fi fi-rr-calendar text-lg"></i>
+              Programas curriculares
+            </a>
+          </li>
+          <li>
+            <a href="estudiante3.html">
+              <i class="fi fi-rr-edit text-lg"></i>
+              Inscripción
+            </a>
+          </li>
+          <li>
+            <a href="estudiante4.html">
+              <i class="fi fi-rr-calendar-clock text-lg"></i>
+              Calendario
+            </a>
+          </li>
+          <li>
+            <a href="estudiante5.html">
+              <i class="fi fi-rr-badge-check text-lg"></i>
+              Calificaciones
+            </a>
+          </li>
+        </ul>
+        
+        <div class="absolute bottom-0 w-full p-4 border-t border-base-300">
+          <div class="flex items-center gap-3">
+            <div class="avatar">
+              <div class="w-10 rounded-full">
+                <img src="https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp" alt="Usuario" />
+              </div>
+            </div>
+            <div>
+              <p class="font-medium">Juan Pérez</p>
+              <p class="text-xs opacity-70">Estudiante</p>
+            </div>
+          </div>
+        </div>
+      </aside>
+  </div>
+    
+</div>
 
-    <script src="/Frontend/src/js/sidebar.js"></script>
-    <script src="/Frontend/src/js/admin.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </body>
 </html>
