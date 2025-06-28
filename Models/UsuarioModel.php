@@ -2,11 +2,11 @@
 require_once "../Models/conexioDB.php"; // Asegúrate de que este archivo define getDBConnection()
 
 class UserModel {
-    require_once "conexioDB.php";
+    // require_once "conexioDB.php";
 
-    public function __construct() {
-        $this->db = $this.$conecDB;
-    }
+    // public function __construct() {
+    //     $this->db = $this.$conecDB;
+    // }
 
     // Crear un nuevo usuario
     public function createUser($data) {
