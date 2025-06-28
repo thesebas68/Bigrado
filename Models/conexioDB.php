@@ -3,7 +3,7 @@
 require "variablesDB.php";// Asegúrate de que define $host, $bd, $usuario, $contrasena
 
 try {
-    $conecDB = new PDO("mysql:host=$host_Dev;dbname=$bd_Dev;charset=utf8", $usuario_Dev, $contrasena_Dev);
+    $conecDB = new PDO("mysql:host=$host_Prod;dbname=$bd_Prod;charset=utf8", $usuario_Prod, $contrasena_Prod);
     // Puedes eliminar esta línea en producción
     echo "DB conectada correctamente"; 
 } 
