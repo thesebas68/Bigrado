@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@5/themes.css" rel="stylesheet" type="text/css" />
+  <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/uicons-regular-rounded/css/uicons-regular-rounded.css" />
+  <link rel="stylesheet" href="estudiante.css">
+  <title>Gestión Académica</title>
+</head>
+<body>
+
+<div class="drawer lg:drawer-open">
+  <input id="drawer-toggle" type="checkbox" class="drawer-toggle" />
+  
+  <!-- CONTENIDO PRINCIPAL -->
+  <div class="drawer-content flex flex-col bg-base-200 min-h-screen">
+
+    <!-- HEADER -->
+    <header role="banner" aria-label="Encabezado principal" class="w-full">
+      <div class="navbar bg-base-100 shadow-sm">
+        <!-- Botón hamburguesa solo en móviles -->
+        <div class="lg:hidden">
+          <label for="drawer-toggle" class="btn btn-square btn-ghost">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none"
+              viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </label>
+        </div>
+
+        <!-- Logo y título -->
+        <div class="flex-1 flex items-center gap-4">
+          <a href="estudiante.html" class="w-fit">
+            <img src="azul.png" alt="logo" class="w-12 h-12 rounded-full" />
+          </a>
+          <p>
+            <span class="text-lg font-bold">Sistema de Gestión Académica</span><br />
+            <span class="text-sm">BIGRADO</span>
+          </p>
+        </div>
+
+        <!-- Buscador y avatar -->
+        <div class="flex gap-2 items-center">
+          <input type="text" placeholder="Search" class="input input-bordered w-24 md:w-auto" />
+          <div class="dropdown dropdown-end">
+            <div tabindex="0" role="button" class="btn btn-ghost btn-circle avatar">
+              <div class="w-10 rounded-full">
+                <img alt="Avatar del usuario" src="https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp" />
+              </div>
+            </div>
+            <ul tabindex="0" class="menu menu-sm dropdown-content bg-base-100 rounded-box z-10 mt-3 w-52 p-2 shadow">
+              <li><a class="justify-between">Perfil <span class="badge">Nuevo</span></a></li>
+              <li><a>Configuración</a></li>
+              <li><a>Cerrar Sesión</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Contenido principal -->
+    <main class="flex-1 flex flex-col items-center p-2 mt-4">
+      <!-- Tabs -->
+      <div class="tabs tabs-box mb-4 w-full max-w-5xl">
+        <!-- Tab: Mi información -->
+        <input type="radio" name="my_tabs_6" class="tab" aria-label="Personal" checked />
+        <div class="tab-content bg-base-100 border-base-300 p-6">
+          <div class="card w-full max-w-5xl bg-base-100 shadow-sm">
+            <div class="card-body">
+              <h2 class="card-title mb-4">Mi información</h2>
+              <form class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Columna 1 -->
+                <div class="flex flex-col gap-3">
+                  <input type="text" placeholder="Nombre" class="input input-bordered w-full" />
+                  <label class="label"><span class="label-text">Tipo de documento</span></label>
+                  <select class="select select-bordered w-full">
+                    <option disabled selected>Selecciona una opción</option>
+                    <option>Cédula de ciudadanía</option>
+                    <option>Tarjeta de identidad</option>
+                    <option>Cédula de extranjería</option>
+                    <option>Pasaporte</option>
+                  </select>
+                  <input type="number" placeholder="Número de identificación" class="input input-bordered w-full" />
+                  <input type="text" placeholder="Lugar de Nacimiento" class="input input-bordered w-full" />
+                  <label class="label"><span class="label-text">Fecha de Nacimiento</span></label>
+                  <input type="date" class="input input-bordered w-full" />
+                </div>
+                <!-- Columna 2 -->
+                <div class="flex flex-col gap-3">
+                  <input type="text" placeholder="Dirección" class="input input-bordered w-full" />
+                  <input type="text" placeholder="Ciudad" class="input input-bordered w-full" />
+                  <input type="tel" placeholder="Teléfono" class="input input-bordered w-full" />
+                  <input type="email" placeholder="Correo Electrónico" class="input input-bordered w-full" />
+                  <label class="label"><span class="label-text">Género</span></label>
+                  <select class="select select-bordered w-full">
+                    <option disabled selected>Selecciona una opción</option>
+                    <option>Masculino</option>
+                    <option>Femenino</option>
+                    <option>Otro</option>
+                  </select>
+                </div>
+                <!-- Botones al final -->
+                <div class="md:col-span-2 flex justify-end gap-2 mt-4">
+                  <button type="button" class="btn btn-primary">Editar</button>
+                  <button type="submit" class="btn btn-primary">Guardar</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab: Emergencia -->
+        <input type="radio" name="my_tabs_6" class="tab" aria-label="Emergencia" />
+        <div class="tab-content bg-base-100 border-base-300 p-6">
+          <div class="card w-full max-w-5xl bg-base-100 shadow-sm">
+            <div class="card-body">
+              <h2 class="card-title mb-4">Información de Emergencia</h2>
+              <form class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Columna 1 -->
+                <div class="flex flex-col gap-3">
+                  <input type="text" placeholder="Nombre persona de contacto" class="input input-bordered w-full" />
+                  <input type="tel" placeholder="Teléfono del contacto" class="input input-bordered w-full" />
+                  <input type="text" placeholder="Parentesco" class="input input-bordered w-full" />
+                </div>
+                <!-- Columna 2 -->
+                <div class="flex flex-col gap-3">
+                  <input type="text" placeholder="Dirección" class="input input-bordered w-full" />
+                  <input type="email" placeholder="Correo Electrónico" class="input input-bordered w-full" />
+                </div>
+                <!-- Botones al final -->
+                <div class="md:col-span-2 flex justify-end gap-2 mt-4">
+                  <button type="button" class="btn btn-primary">Editar</button>
+                  <button type="submit" class="btn btn-primary">Guardar</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab: Programa Curricular -->
+        <input type="radio" name="my_tabs_6" class="tab" aria-label="Prog. Curricular" />
+        <div class="tab-content bg-base-100 border-base-300 p-6">
+          <div class="card w-full max-w-5xl bg-base-100 shadow-sm">
+            <div class="card-body">
+              <h2 class="card-title mb-4">Programa Curricular</h2>
+              <form class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Columna 1 -->
+                <div class="flex flex-col gap-3">
+                  <input type="text" placeholder="Programa" class="input input-bordered w-full" />
+                  <input type="text" placeholder="Sede" class="input input-bordered w-full" />
+                  <input type="text" placeholder="Facultad" class="input input-bordered w-full" />
+                  <input type="text" placeholder="PAPA" class="input input-bordered w-full" />
+                </div>
+                <!-- Columna 2 -->
+                <div class="flex flex-col gap-3">
+                  <input type="text" placeholder="Coordinador" class="input input-bordered w-full" />
+                  <input type="tel" placeholder="Teléfono" class="input input-bordered w-full" />
+                  <input type="email" placeholder="Correo" class="input input-bordered w-full" />
+                </div>
+                <!-- Botones al final -->
+                <div class="md:col-span-2 flex justify-end gap-2 mt-4">
+                  <button type="button" class="btn btn-primary">Editar</button>
+                  <button type="submit" class="btn btn-primary">Guardar</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab: Universidad Destino -->
+        <input type="radio" name="my_tabs_6" class="tab" aria-label="Uni. Destino" />
+        <div class="tab-content bg-base-100 border-base-300 p-6">
+          <div class="card w-full max-w-5xl bg-base-100 shadow-sm">
+            <div class="card-body">
+              <h2 class="card-title mb-4">Universidad Destino</h2>
+              <form class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Columna 1 -->
+                <div class="flex flex-col gap-3">
+                  <input type="text" placeholder="Nombre de la Universidad" class="input input-bordered w-full" />
+                  <input type="text" placeholder="Nombre de la Convocatoria" class="input input-bordered w-full" />
+                  <input type="text" placeholder="País" class="input input-bordered w-full" />
+                  <input type="text" placeholder="Ciudad" class="input input-bordered w-full" />
+                  <input type="text" placeholder="Facultad" class="input input-bordered w-full" />
+                  <input type="text" placeholder="Programa Curricular" class="input input-bordered w-full" />
+                </div>
+                <!-- Columna 2 -->
+                <div class="flex flex-col gap-3">
+                  <input type="text" placeholder="Contacto" class="input input-bordered w-full" />
+                  <input type="text" placeholder="Cargo del Contacto" class="input input-bordered w-full" />
+                  <input type="tel" placeholder="Teléfono" class="input input-bordered w-full" />
+                  <input type="email" placeholder="Correo Electrónico" class="input input-bordered w-full" />
+                </div>
+                <!-- Botones al final -->
+                <div class="md:col-span-2 flex justify-end gap-2 mt-4">
+                  <button type="button" class="btn btn-primary">Editar</button>
+                  <button type="submit" class="btn btn-primary">Guardar</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab: Modalidad de Intercambio -->
+        <input type="radio" name="my_tabs_6" class="tab" aria-label="Modalidad" />
+        <div class="tab-content bg-base-100 border-base-300 p-6">
+          <div class="card w-full max-w-5xl bg-base-100 shadow-sm">
+            <div class="card-body">
+              <h2 class="card-title mb-4">Modalidad de Intercambio</h2>
+              <form class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Columna 1 -->
+                <div class="flex flex-col gap-3">
+                  <input type="text" placeholder="Tipo de Modalidad" class="input input-bordered w-full" />
+                  <input type="text" placeholder="Prórroga" class="input input-bordered w-full" />
+                  <input type="date" placeholder="Fecha de Inicio" class="input input-bordered w-full" />
+                </div>
+                <!-- Columna 2 -->
+                <div class="flex flex-col gap-3">
+                  <input type="date" placeholder="Fecha de Fin" class="input input-bordered w-full" />
+                  <input type="text" placeholder="Duración (en meses)" class="input input-bordered w-full" />
+                  <input type="text" placeholder="Créditos a cursar" class="input input-bordered w-full" />
+                </div>
+                <!-- Botones al final -->
+                <div class="md:col-span-2 flex justify-end gap-2 mt-4">
+                  <button type="button" class="btn btn-primary">Editar</button>
+                  <button type="submit" class="btn btn-primary">Guardar</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab: Documentos Requeridos -->
+        <input type="radio" name="my_tabs_6" class="tab" aria-label="Documentos" />
+        <div class="tab-content bg-base-100 border-base-300 p-6">
+          <div class="card w-full max-w-5xl bg-base-100 shadow-sm">
+            <div class="card-body">
+              <h2 class="card-title mb-4">Documentos Requeridos</h2>
+              <form class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Columna 1 -->
+                <div class="flex flex-col gap-3">
+                  <fieldset class="fieldset">
+                    <legend class="fieldset-legend">Concepto Favorable Coordinación</legend>
+                       <input type="file" class="file-input" />
+                  </fieldset>
+                  <fieldset>
+                    <legend class="fieldset-legend">Carta de motivación en español</legend>
+                    <input type="file" class="file-input" />
+                  </fieldset>
+                  <fieldset>
+                    <legend class="fieldset-legend">Hoja de Vida</legend>
+                    <input type="file" class="file-input" />
+                  </fieldset>
+                  <fieldset>
+                    <legend class="fieldset-legend">Carta de Soporte Económico</legend>
+                    <input type="file" class="file-input" />
+                  </fieldset>
+                  <fieldset>
+                    <legend class="fieldset-legend">Copia de Documento de Identidad</legend>
+                    <input type="file" class="file-input" />
+                  </fieldset>
+                </div>
+                <!-- Columna 2 -->
+                <div class="flex flex-col gap-3">
+                  <fieldset class="fieldset">
+                    <legend class="fieldset-legend">Copia de Pasaporte</legend>
+                    <input type="file" class="file-input" />
+                  </fieldset>
+                  <fieldset>
+                    <legend class="fieldset-legend">Certificado de Notas</legend>
+                    <input type="file" class="file-input" />
+                  </fieldset>
+                  <fieldset>
+                    <legend class="fieldset-legend">Propuesta academica</legend>
+                    <input type="file" class="file-input" />
+                  </fieldset>
+                  <fieldset>
+                    <legend class="fieldset-legend">Certificado de Idioma</legend>
+                    <input type="file" class="file-input" />
+                  </fieldset>
+                  <fieldset>
+                    <legend class="fieldset-legend">Formato de corresponsabilidad</legend>
+                    <input type="file" class="file-input" />
+                  </fieldset>
+                </div>
+                <!-- Botones al final -->
+                <div class="md:col-span-2 flex justify-end gap-2 mt-4">
+                  <button type="button" class="btn btn-primary">Editar</button>
+                  <button type="submit" class="btn btn-primary">Guardar</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+    </main>
+  </div>
+
+  <!-- SIDEBAR -->
+  <div class="drawer-side z-40">
+    <label for="drawer-toggle" class="drawer-overlay"></label>
+    <aside class="w-64 bg-base-100 border-r border-base-300 p-4 min-h-full">
+      <div class="collapse border border-base-300 bg-base-100">
+        <input type="checkbox" class="peer" />
+        <div class="collapse-title bg-primary text-primary-content peer-checked:bg-secondary peer-checked:text-secondary-content">
+          Menú
+        </div>
+        <div class="collapse-content bg-primary text-primary-content peer-checked:bg-secondary peer-checked:text-secondary-content">
+          <div class="flex flex-col gap-4">
+            <a href="estudiante.html"><i class="fi fi-rr-home text-xl"></i></a>
+            <a href="#"><i class="fi fi-rr-calendar text-xl"></i></a>
+            <a href="estudiante3.html"><i class="fi fi-rr-edit text-xl"></i></a>
+            <a href="estudiante4.html"><i class="fi fi-rr-calendar-clock text-xl"></i></a>
+            <a href="estudiante5.html"><i class="fi fi-rr-badge-check text-xl"></i></a>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+  
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</body>
+</html>
