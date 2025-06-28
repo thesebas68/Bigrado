@@ -66,7 +66,7 @@ else if(!empty($respuesta)){
    // Redirigir según el rol del usuario
    // 0 = Administrador, 1 = Coordinador, 2 = Profesional de Apoyo, 3 = Estudiante
     if($respuesta[0][17]== 1 && $respuesta[0][15]=="A"){
-        header("location:../Views/Page/Admin/dahsboard.html");
+        header("location:../Views/Page/Admin/Admin.html");
     }
     else if($respuesta[0][17]== 2 && $respuesta[0][15]=="A"){
         header("location:../Views/Page/coordinador/coordinador.html");
