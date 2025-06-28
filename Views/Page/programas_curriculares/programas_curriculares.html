@@ -9,7 +9,7 @@
     <link href="https://cdn.jsdelivr.net/npm/daisyui@5/themes.css" rel="stylesheet" type="text/css" />
 </head>
 <body class="bg-base-100 p-10">
-    
+
   <div class="max-w-5xl mx-auto bg-white shadow-lg p-8 rounded-xl border">
     <!-- Encabezado -->
     <div class="text-center mb-6">
@@ -19,8 +19,11 @@
 
     <!-- Botón nuevo programa -->
     <div class="flex justify-end mb-4">
-      <button class="btn btn-outline">Nuevo programa</button>
+            <button>
+                <label for="nuevo-programa-modal" class="btn btn-outline">Nuevo programa</label>
+            </button>
     </div>
+    
 
     <!-- Tabla -->
     <div class="overflow-x-auto">
@@ -72,6 +75,44 @@
         </tbody>
       </table>
     </div>
+
+    <!-- modal para registrar nuevos programas -->
+    <input type="checkbox" id="nuevo-programa-modal" class="modal-toggle" />
+    <div class="modal">
+        <div class="modal-box rounded-xl">
+            <h3 class="font-bold text-lg mb-4">Nuevo programa</h3>
+            
+            <!-- Formulario -->
+            <form class="flex flex-col gap-4">
+            <label class="form-control">
+                <span class="label-text">Nombre del programa curricular</span>
+                <input type="text" class="input input-bordered" />
+            </label>
+
+            <label class="form-control">
+                <span class="label-text">Nombre del coordinador curricular</span>
+                <input type="text" class="input input-bordered" />
+            </label>
+
+            <label class="form-control">
+                <span class="label-text">Teléfono del coordinador curricular</span>
+                <input type="text" class="input input-bordered" />
+            </label>
+
+            <label class="form-control">
+                <span class="label-text">Correo del coordinador curricular</span>
+                <input type="email" class="input input-bordered" />
+            </label>
+
+            <!-- Botones -->
+            <div class="flex justify-end gap-2 mt-4">
+                <label for="nuevo-programa-modal" class="btn btn-outline">Cancelar</label>
+                <button type="submit" class="btn btn-primary">Crear programa</button>
+            </div>
+            </form>
+        </div>
+    </div>
+
   </div>
 </body>
 </html>
