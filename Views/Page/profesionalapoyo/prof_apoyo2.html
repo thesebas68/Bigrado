@@ -65,38 +65,94 @@
       <!-- Tabs -->
       <div class="tabs tabs-box mb-4 w-full max-w-5xl">
          <!-- Tab: Aval Consejo Académico -->
-        <input type="radio" name="my_tabs_6" class="tab" aria-label="Aval de Convalidación" checked />
+        <input type="radio" name="my_tabs_6" class="tab" aria-label="Programas curriculares" checked />
         <div class="tab-content bg-base-100 border-base-300 p-6">
           <div class="card w-full max-w-5xl bg-base-100 shadow-sm">
             <div class="card-body">
-              <h2 class="card-title mb-4">Mi información</h2>
-              <form class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <!-- Columna 1 -->
-                <div class="flex flex-col gap-3">
-                  <label class="label"><span class="label-text">Inicio de semestre</span></label>
-                  <input type="date" class="input input-bordered w-full" />
-                  <label class="label"><span class="label-text">Fin de semestre</span></label>
-                  <input type="date" class="input input-bordered w-full" />
-                  <input type="text" placeholder="Nombre de la Universidad" class="input input-bordered w-full" />
-                  <label class="label"><span class="label-text">Fecha del Aval del Consejo Académico</span></label>
-                  <input type="date" class="input input-bordered w-full" />
-                  
+              <!-- Encabezado -->
+                <header class="mb-6">
+                <p class="text-sm text-gray-500">Crea, edita y gestiona los programas curriculares de los estudiantes</p>
+                </header>
+
+                <!-- Botón para abrir el modal -->
+                <div class="flex justify-end mb-4">
+                <label for="nuevo-programa-modal" class="btn btn-outline">Nuevo programa</label>
                 </div>
-                <!-- Columna 2 -->
-                <div class="flex flex-col gap-3">
-                  <input type="text" placeholder="Número de acta del Consejo Académico" class="input input-bordered w-full" />
-                  <input type="text" placeholder="Nombre de de la secretaria Facultad" class="input input-bordered w-full" />
-                  <fieldset>
-                    <legend class="fieldset-legend">Documento de Soporte</legend>
-                    <input type="file" class="file-input" />
-                  </fieldset>
+
+                <!-- Tabla de programas -->
+                <div class="overflow-x-auto">
+                <table class="table table-zebra w-full">
+                    <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Coordinador</th>
+                        <th>Teléfono</th>
+                        <th>Correo</th>
+                        <th>Acciones</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <!-- Ejemplo de datos estáticos -->
+                    <tr>
+                        <td>Biología</td>
+                        <td>Diomedes Díaz</td>
+                        <td>3123457890</td>
+                        <td>juan.pereza@gmail.com</td>
+                        <td class="flex gap-2">
+                        <button class="btn btn-circle btn-sm btn-outline">✏️</button>
+                        <button class="btn btn-circle btn-sm btn-outline btn-error">✖️</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Derecho</td>
+                        <td>Diego Maradona</td>
+                        <td>3201234578</td>
+                        <td>diego.marado@gmail.com</td>
+                        <td class="flex gap-2">
+                        <button class="btn btn-circle btn-sm btn-outline">✏️</button>
+                        <button class="btn btn-circle btn-sm btn-outline btn-error">✖️</button>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
                 </div>
-                <!-- Botones al final -->
-                <div class="md:col-span-2 flex justify-end gap-2 mt-4">
-                  <button type="button" class="btn btn-primary">Editar</button>
-                  <button type="submit" class="btn btn-primary">Guardar</button>
+
+                <!-- Modal para registrar nuevo programa -->
+                <input type="checkbox" id="nuevo-programa-modal" class="modal-toggle" />
+                <div class="modal">
+                <div class="modal-box rounded-xl">
+                    <h3 class="font-bold text-lg mb-4">Nuevo programa</h3>
+
+                    <!-- Formulario de registro -->
+                    <form class="flex flex-col gap-4" action="../../../Models/Programa_curricular.php" method="POST">
+                    <label class="form-control">
+                        <span class="label-text">Nombre del programa curricular</span>
+                        <input type="text" class="input input-bordered" name="programa" required />
+                    </label>
+
+                    <label class="form-control">
+                        <span class="label-text">Nombre del coordinador curricular</span>
+                        <input type="text" class="input input-bordered" name="coordinador" required />
+                    </label>
+
+                    <label class="form-control">
+                        <span class="label-text">Teléfono del coordinador curricular</span>
+                        <input type="text" class="input input-bordered" name="telefono" required />
+                    </label>
+
+                    <label class="form-control">
+                        <span class="label-text">Correo del coordinador curricular</span>
+                        <input type="email" class="input input-bordered" name="correo" required />
+                    </label>
+
+                    <!-- Botones del modal -->
+                    <div class="flex justify-end gap-2 mt-4">
+                        <label for="nuevo-programa-modal" class="btn btn-outline">Cancelar</label>
+                        <button type="submit" class="btn btn-primary">Crear programa</button>
+                    </div>
+                    </form>
                 </div>
-              </form>
+                </div>
             </div>
           </div>
         </div>
