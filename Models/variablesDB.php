@@ -6,8 +6,8 @@
 $host_Dev  = "localhost";
 $usuario_Dev = "root";
 $contrasena_Dev = ""; // tu contraseña de MySQL
-$bd_Dev  = "BIGRADO";
-
+$bd_Dev  = "bigrado";
+$port_Dev=3307;
 
 
 // variables para el entorno de produccion
