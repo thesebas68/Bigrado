@@ -23,9 +23,9 @@ class Programa_curricular {
     public function actualizar_programa($id, $programa, $coordinador, $telefono, $correo) {
         try {
             include "conexioDB.php";
-            $actualizar = $conexion->prepare("UPDATE programa_curricular SET programa = ?, coordinador = ?, telefono = ?, correo = ? WHERE id = ?");
+            $actualizar = $conecDB->prepare("UPDATE programa_curricular SET programa = ?, coordinador = ?, telefono = ?, correo = ? WHERE id = ?");
             $actualizar->execute([$programa, $coordinador, $telefono, $correo, $id]);
-            $conexion = null;
+            $conecDB = null;
             return true;
         } catch (Exception $e) {
             return $e;
@@ -38,9 +38,9 @@ class Programa_curricular {
     public function eliminar_programa($id) {
         try {
             include "conexioDB.php";
-            $eliminar = $conexion->prepare("DELETE FROM programa_curricular WHERE id = ?");
+            $eliminar = $conecDB->prepare("DELETE FROM programa_curricular WHERE id = ?");
             $eliminar->execute([$id]);
-            $conexion = null;
+            $conecDB = null;
             return true;
         } catch (Exception $e) {
             return $e;
@@ -53,9 +53,9 @@ class Programa_curricular {
     public function consultar_programa($id) {
         try {
             include "conexioDB.php";
-            $consultar = $conexion->prepare("SELECT * FROM programa_curricular WHERE id = ?");
+            $consultar = $conecDB->prepare("SELECT * FROM programa_curricular WHERE id = ?");
             $consultar->execute([$id]);
-            $conexion = null;
+            $conecDB = null;
             return $consultar->fetchAll();
         } catch (Exception $e) {
             return $e;
