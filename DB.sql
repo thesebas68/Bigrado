@@ -24,20 +24,20 @@ CREATE TABLE Clave_Reset ( -- Crea una nueva tabla llamada 'Password_Reset' para
 -- Tabla de usuarios
 CREATE TABLE Usuario (
     id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,                   -- ID del usuario, autoincremental y clave primaria
-    Tipo_Identificacion VARCHAR(50) NOT NULL,                     -- Tipo de documento (CC, TI, etc.)
-    Numero_Identificacion VARCHAR(20) NOT NULL UNIQUE,            -- Número de documento, único
-    Nombres VARCHAR(100) NOT NULL,                                -- Nombres del usuario
-    Apellidos VARCHAR(100) NOT NULL,                              -- Apellidos del usuario
-    Fecha_Nacimiento DATE NOT NULL,                               -- Fecha de nacimiento
-    Lugar_Nacimiento VARCHAR(100) NOT NULL,                       -- Lugar de nacimiento
-    Genero ENUM('Masculino', 'Femenino', 'Otro') NOT NULL,        -- Género del usuario
-    Nacionalidad VARCHAR(100) NOT NULL,                           -- Nacionalidad del usuario
-    Direccion VARCHAR(250) NOT NULL,                              -- Dirección del usuario
-    Ciudad VARCHAR(100) NOT NULL,                                 -- Ciudad de residencia
-    Departamento VARCHAR(100) NOT NULL,                           -- Departamento de residencia
-    Telefono VARCHAR(20) NOT NULL,                                -- Teléfono de contacto
-    Correo_Electronico VARCHAR(100) NOT NULL UNIQUE,              -- Correo electrónico, único
-    Clave VARCHAR(255) NOT NULL,                                  -- Contraseña del usuario (encriptada preferiblemente)
+    Tipo_Identificacion VARCHAR(50) ,                     -- Tipo de documento (CC, TI, etc.)
+    Numero_Identificacion VARCHAR(20)  UNIQUE,            -- Número de documento, único
+    Nombres VARCHAR(100) ,                                -- Nombres del usuario
+    Apellidos VARCHAR(100) ,                              -- Apellidos del usuario
+    Fecha_Nacimiento DATE ,                               -- Fecha de nacimiento
+    Lugar_Nacimiento VARCHAR(100),                       -- Lugar de nacimiento
+    Genero ENUM('Masculino', 'Femenino', 'Otro') ,        -- Género del usuario
+    Nacionalidad VARCHAR(100) ,                           -- Nacionalidad del usuario
+    Direccion VARCHAR(250) ,                              -- Dirección del usuario
+    Ciudad VARCHAR(100),                                 -- Ciudad de residencia
+    Departamento VARCHAR(100) ,                           -- Departamento de residencia
+    Telefono VARCHAR(20) ,                                -- Teléfono de contacto
+    Correo_Electronico VARCHAR(100) UNIQUE,              -- Correo electrónico, único
+    Clave VARCHAR(255),                                  -- Contraseña del usuario (encriptada preferiblemente)
     Estado_usuario ENUM('A', 'I') DEFAULT 'A',                    -- Estado del usuario: A (Activo), I (Inactivo)
     Foto_Perfil VARCHAR(250),                                     -- Ruta o nombre del archivo de la foto de perfil
     Rol_usuario INT UNSIGNED,                                     -- Relación con el rol asignado al usuario
