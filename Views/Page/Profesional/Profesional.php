@@ -75,7 +75,8 @@
   </div>
 
   <!-- SIDEBAR -->
-  <div class="drawer-side z-40">
+   <?php include ("../Components/sidebar.php") ?>
+  <!-- <div class="drawer-side z-40">
       <label for="drawer-toggle" class="drawer-overlay"></label>
       <aside class="w-64 min-h-full bg-base-100 text-base-content border-r border-base-300">
         <div class="h-16 flex items-center justify-center border-b border-base-300">
@@ -84,14 +85,14 @@
         
         <ul class="menu p-4 space-y-2">
           <li>
-            <a href="estudiante.html" class="active">
+            <a href="Profesional.html" class="active">
               <i class="fi fi-rr-home text-lg"></i>
               Inicio
               <span class="badge badge-sm badge-primary">Actual</span>
             </a>
           </li>
           <li>
-            <a href="prof_apoyo2.html">
+            <a href="Profesional2.html">
               <i class="fi fi-rr-calendar text-lg"></i>
               Programas curriculares
             </a>
@@ -99,19 +100,37 @@
           <li>
             <a href="estudiante3.html">
               <i class="fi fi-rr-edit text-lg"></i>
-              Inscripción
+              Convenios
             </a>
           </li>
           <li>
             <a href="estudiante4.html">
               <i class="fi fi-rr-calendar-clock text-lg"></i>
-              Calendario
+              Convocatorias
             </a>
           </li>
           <li>
             <a href="estudiante5.html">
               <i class="fi fi-rr-badge-check text-lg"></i>
-              Calificaciones
+              Inscripciones
+            </a>
+          </li>
+          <li>
+            <a href="estudiante5.html">
+              <i class="fi fi-rr-badge-check text-lg"></i>
+              Seguimiento
+            </a>
+          </li>
+          <li>
+            <a href="estudiante5.html">
+              <i class="fi fi-rr-badge-check text-lg"></i>
+              Reportes
+            </a>
+          </li>
+          <li>
+            <a href="estudiante5.html">
+              <i class="fi fi-rr-badge-check text-lg"></i>
+              Ajustes
             </a>
           </li>
         </ul>
@@ -130,8 +149,9 @@
           </div>
         </div>
       </aside>
-  </div>
-    
+  </div> -->
+
+  
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
