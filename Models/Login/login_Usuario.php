@@ -4,7 +4,7 @@ class LoginUsuario {
     
 
     public function inicio_Sesion($Correo_Electronico, $Clave) {
-        require_once "../Db/conexioDB.php";
+        require_once "../../Models/Db/conexioDB.php";
         try {
             $login_user = $conecDB->prepare("SELECT * FROM Usuario WHERE Correo_Electronico = ? AND Clave = ? AND Estado_usuario = 'A'");
             $login_user->execute([$Correo_Electronico, $Clave]);	
