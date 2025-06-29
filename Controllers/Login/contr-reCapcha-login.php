@@ -1,6 +1,6 @@
 <?php
 session_start(); // Siempre al inicio
-require_once "../Models/Login/login_usuario.php";
+require_once "../../Models/Login/login_Usuario.php";
 
 // 1. Verificar si se envió el formulario correctamente
 if (!isset($_POST['Correo_Electronico']) || !isset($_POST['clave']) || !isset($_POST['g-recaptcha-response'])) {
@@ -11,9 +11,6 @@ if (!isset($_POST['Correo_Electronico']) || !isset($_POST['clave']) || !isset($_
     header("Location: ../Views/Page/Login/login.html");
     exit;
 }
-
-
-
 
 // Verificar reCAPTCHA
 $secretKey = "6LdZUmwrAAAAAP2hDoRnHy4W6T-7jJ-FB2QR_d6m"; // Clave secreta proporcionada por Google
@@ -53,7 +50,7 @@ if($respuesta instanceof Exception){
         <div class="alert alert-error w-1/2 mx-auto mt-10 shadow-lg">
             <span>Error de servidor, intente más tarde</span>
         </div>';
-        header("Location: ../views/index.html");
+        header("Location: ../Views/Page/Login/login.html");
 }
 
 else if(!empty($respuesta)){   
@@ -66,16 +63,16 @@ else if(!empty($respuesta)){
    // Redirigir según el rol del usuario
    // 0 = Administrador, 1 = Coordinador, 2 = Profesional de Apoyo, 3 = Estudiante
     if($respuesta[0][17]== 1 && $respuesta[0][15]=="A"){
-        header("location:../Views/Page/Admin/Admin.html");
+        header("location:../../Views/Page/Admin/Admin.html");
     }
     else if($respuesta[0][17]== 2 && $respuesta[0][15]=="A"){
-        header("location:../Views/Page/coordinador/coordinador.html");
+        header("location:../../Views/Page/coordinador/coordinador.html");
     }
     else if($respuesta[0][17]== 3 && $respuesta[0][15]=="A"){
-        header("location:../Views/Page/profesionalapoyo/profesionalapoyo.html");
+        header("location:../../Views/Page/profesionalapoyo/profesionalapoyo.html");
     }
     else{
-        header("location:../Views/Page/estudiante/estudiante.html");
+        header("location:../../Views/Page/estudiante/estudiante.html");
     }
 }
 // else{
