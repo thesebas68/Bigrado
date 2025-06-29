@@ -4,7 +4,7 @@ class LoginUsuario {
     
 
     public function inicio_Sesion($Correo_Electronico, $Clave) {
-        require_once "conexioDB.php";
+        require_once "../Db/conexioDB.php";
         try {
             $login_user = $conecDB->prepare("SELECT * FROM Usuario WHERE Correo_Electronico = ? AND Clave = ? AND Estado_usuario = 'A'");
             $login_user->execute([$Correo_Electronico, $Clave]);	
@@ -19,7 +19,7 @@ class LoginUsuario {
     }
 
     public function registro_Usuario($nombres,$apellidos,$Correo_Electronico,$Clave){
-        require "conexioDB.php";
+        require "../Db/conexioDB.php";
         try {
             $register_user = $conecDB->prepare("INSERT INTO Usuario (Nombres, Apellidos,Correo_Electronico, Clave,Rol_usuario) VALUES (?,?,?,?,?)");
             $register_user->execute([$nombres,$apellidos,$Correo_Electronico,$Clave,4]);	
