@@ -71,43 +71,55 @@
           <div class="card w-full max-w-5xl bg-base-100 shadow-sm">
             <div class="card-body">
               <h2 class="card-title mb-4">Mi información</h2>
-              <form class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <!-- Columna 1 -->
-                <div class="flex flex-col gap-3">
-                  <input type="text" placeholder="Nombre" class="input input-bordered w-full" />
-                  <label class="label"><span class="label-text">Tipo de documento</span></label>
-                  <select class="select select-bordered w-full">
-                    <option disabled selected>Selecciona una opción</option>
-                    <option>Cédula de ciudadanía</option>
-                    <option>Tarjeta de identidad</option>
-                    <option>Cédula de extranjería</option>
-                    <option>Pasaporte</option>
-                  </select>
-                  <input type="number" placeholder="Número de identificación" class="input input-bordered w-full" />
-                  <input type="text" placeholder="Lugar de Nacimiento" class="input input-bordered w-full" />
-                  <label class="label"><span class="label-text">Fecha de Nacimiento</span></label>
-                  <input type="date" class="input input-bordered w-full" />
-                </div>
-                <!-- Columna 2 -->
-                <div class="flex flex-col gap-3">
-                  <input type="text" placeholder="Dirección" class="input input-bordered w-full" />
-                  <input type="text" placeholder="Ciudad" class="input input-bordered w-full" />
-                  <input type="tel" placeholder="Teléfono" class="input input-bordered w-full" />
-                  <input type="email" placeholder="Correo Electrónico" class="input input-bordered w-full" />
-                  <label class="label"><span class="label-text">Género</span></label>
-                  <select class="select select-bordered w-full">
-                    <option disabled selected>Selecciona una opción</option>
-                    <option>Masculino</option>
-                    <option>Femenino</option>
-                    <option>Otro</option>
-                  </select>
-                </div>
-                <!-- Botones al final -->
-                <div class="md:col-span-2 flex justify-end gap-2 mt-4">
-                  <button type="button" class="btn btn-primary">Editar</button>
-                  <button type="submit" class="btn btn-primary">Guardar</button>
-                </div>
-              </form>
+              <form method="POST" action="../../../Controllers/Estudiante/insertar.php"
+      class="grid grid-cols-1 md:grid-cols-2 gap-6">
+  <!-- Columna 1 -->
+  <div class="flex flex-col gap-3">
+    <input type="text" name="nombres" placeholder="Nombres" required
+           class="input input-bordered w-full" />
+    <input type="text" name="apellidos" placeholder="Apellidos" required
+           class="input input-bordered w-full" />
+    <label class="label"><span class="label-text">Tipo de documento</span></label>
+    <select name="tipo_documento" required class="select select-bordered w-full">
+      <option disabled selected value="">Selecciona una opción</option>
+      <option value="CC">Cédula de ciudadanía</option>
+      <option value="TI">Tarjeta de identidad</option>
+      <option value="CE">Cédula de extranjería</option>
+      <option value="P">Pasaporte</option>
+    </select>
+    <input type="number" name="numero_documento" placeholder="Número de identificación" required
+           class="input input-bordered w-full" />
+    <input type="text" name="lugar_nacimiento" placeholder="Lugar de Nacimiento" required
+           class="input input-bordered w-full" />
+    <label class="label"><span class="label-text">Fecha de Nacimiento</span></label>
+    <input type="date" name="fecha_nacimiento" required
+           class="input input-bordered w-full" />
+  </div>
+  <!-- Columna 2 -->
+  <div class="flex flex-col gap-3">
+    <input type="text" name="direccion" placeholder="Dirección" required
+           class="input input-bordered w-full" />
+    <input type="text" name="ciudad" placeholder="Ciudad" required
+           class="input input-bordered w-full" />
+    <input type="tel" name="telefono" placeholder="Teléfono" required
+           class="input input-bordered w-full" />
+    <input type="email" name="correo" placeholder="Correo Electrónico" required
+           class="input input-bordered w-full" />
+    <label class="label"><span class="label-text">Género</span></label>
+    <select name="genero" required class="select select-bordered w-full">
+      <option disabled selected value="">Selecciona una opción</option>
+      <option value="Masculino">Masculino</option>
+      <option value="Femenino">Femenino</option>
+      <option value="Otro">Otro</option>
+    </select>
+  </div>
+  <!-- Botones al final -->
+  <div class="md:col-span-2 flex justify-end gap-2 mt-4">
+    <button type="button" class="btn btn-outline">Editar</button>
+    <button type="submit" class="btn btn-primary">Guardar</button>
+  </div>
+</form>
+
             </div>
           </div>
         </div>
