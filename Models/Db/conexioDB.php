@@ -1,6 +1,6 @@
 <?php
 
-require "variablesDB.php";// Asegúrate de que define $host, $bd, $usuario, $contrasena
+require "../Db/conexioDB.php";// Asegúrate de que define $host, $bd, $usuario, $contrasena
 
 try {
     $conecDB = new PDO("mysql:host=$host_Dev;dbname=$bd_Dev;charset=utf8, $usuario_Dev, $contrasena_Dev");
