@@ -18,7 +18,7 @@ if($respuesta instanceof Exception){
         <div class="alert alert-error w-1/2 mx-auto mt-10 shadow-lg">
             <span>Error de servidor, intente más tarde</span>
         </div>';
-        header("Location: ../views/index.html");
+        header("Location:../../views/index.html");
 }
 
 else if(!empty($respuesta)){   
@@ -30,16 +30,16 @@ else if(!empty($respuesta)){
    // Redirigir según el rol del usuario
    // 0 = Administrador, 1 = Coordinador, 2 = Profesional de Apoyo, 3 = Estudiante
     if($respuesta[0][17]== 1 && $respuesta[0][15]=="A"){
-        header("location:../Views/Page/Admin/Admin.html");
+        header("location:../../Views/Page/Admin/Admin.html");
     }
     else{
-        header("location:../Views/Page/estudiante/estudiante.html");
+        header("location:../../Views/Page/estudiante/estudiante.html");
     }
 }
 else{
     echo "<script>
             alert('Vuelva a intentar, error de credenciales');
-            location.href='../Views/Page/Login/login.html';
+            location.href='../../Views/Page/Login/login.html';
         </script>
     ";
 }
