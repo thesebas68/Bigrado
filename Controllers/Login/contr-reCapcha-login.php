@@ -8,7 +8,7 @@ if (!isset($_POST['Correo_Electronico']) || !isset($_POST['clave']) || !isset($_
         'tipo' => 'error',
         'mensaje' => 'Datos incompletos o reCAPTCHA no verificado.'
     ];
-    header("Location: ../Views/Page/Login/login.html");
+    header("Location:../../Views/Page/Login/login.html");
     exit;
 }
 
@@ -21,7 +21,7 @@ if (empty($recaptchaResponse)) {
         'tipo' => 'error',
         'mensaje' => 'Por favor verifique el reCAPTCHA.'
     ];
-    header("Location:../Views/Page/Login/login.html");
+    header("Location:../../Views/Page/Login/login.html");
     exit;
 }
 
@@ -34,7 +34,7 @@ if (!$respuestaRecaptcha->success) {
         'tipo' => 'error',
         'mensaje' => 'Verificación reCAPTCHA fallida. Intente nuevamente.'
     ];
-    header("Location:../Views/Page/Login/login.html");
+    header("Location:../../Views/Page/Login/login.html");
     exit;
 }
 // 2. Validar login
@@ -50,7 +50,7 @@ if($respuesta instanceof Exception){
         <div class="alert alert-error w-1/2 mx-auto mt-10 shadow-lg">
             <span>Error de servidor, intente más tarde</span>
         </div>';
-        header("Location: ../Views/Page/Login/login.html");
+        header("Location:../../Views/Page/Login/login.html");
 }
 
 else if(!empty($respuesta)){   
@@ -63,25 +63,25 @@ else if(!empty($respuesta)){
    // Redirigir según el rol del usuario
    // 0 = Administrador, 1 = Coordinador, 2 = Profesional de Apoyo, 3 = Estudiante
     if($respuesta[0][17]== 1 && $respuesta[0][15]=="A"){
-        header("location:../../Views/Page/Admin/Admin.html");
+        header("location:../../Views/Page/Admin/inicio.php");
     }
-    else if($respuesta[0][17]== 2 && $respuesta[0][15]=="A"){
-        header("location:../../Views/Page/coordinador/coordinador.html");
-    }
+    // else if($respuesta[0][17]== 2 && $respuesta[0][15]=="A"){
+    //     header("location:../../Views/Page/coordinador/coordinador.php");
+    // }
     else if($respuesta[0][17]== 3 && $respuesta[0][15]=="A"){
-        header("location:../../Views/Page/profesionalapoyo/profesionalapoyo.html");
+        header("location:../../Views/Page/Profesional/Profesional.php");
     }
     else{
         header("location:../../Views/Page/estudiante/estudiante.html");
     }
 }
-// else{
-//     echo "<script>
-//             alert('Vuelva a intentar, error de credenciales');
-//             location.href='../Views/Page/Login/login.html';
-//         </script>
-//     ";
-// }
+else{
+    echo "<script>
+            alert('Vuelva a intentar, error de credenciales');
+            location.href='../../Views/Page/Login/login.html';
+        </script>
+    ";
+}
 
 
 ?>
