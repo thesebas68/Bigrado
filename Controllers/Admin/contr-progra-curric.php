@@ -11,7 +11,7 @@ if (isset($_SESSION["Rol_usuario"]) && $_SESSION["Rol_usuario"] === "Administrad
     $coord_Prog_Curr = $_POST['coordinadorCurri'];
     $tel_Prog_Curr = $_POST['telefonoCurri'];
     $correo_Prog_Curr = $_POST['correoCurri'];
-
+ 
     // Instancia del modelo
     $programaCurricular = new Programa_Curricular();
 
