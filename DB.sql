@@ -73,11 +73,11 @@ CREATE TABLE Universidad_Convenio (
 -- Tabla Programa_Curricular
 CREATE TABLE Programa_Curricular (
     id INT AUTO_INCREMENT PRIMARY KEY,                            -- ID del programa curricular
-    id_Universidad INT,                                           -- Universidad asociada al programa
-    Nombre_Programa_Curricular VARCHAR(150),                      -- Nombre del programa
-    Nombre_Coordinador_Curricular VARCHAR(100),                   -- Coordinador del programa
-    Telefono_Coordinador_Curricular VARCHAR(20),                  -- Teléfono del coordinador
-    Correo_Coordinador_Curricular VARCHAR(100),                   -- Correo del coordinador
+    id_Univ INT,                                                  -- Universidad asociada al programa
+    Nom_Prog_Curri VARCHAR(150),                                  -- Nombre del programa
+    Nom_Coord_Curri VARCHAR(100),                                 -- Coordinador del programa
+    Tel_Coord_Curri VARCHAR(20),                                  -- Teléfono del coordinador
+    Correo_Coord_Curri VARCHAR(100),                              -- Correo del coordinador
     INDEX idx_id_universidad_pc (id_Universidad)                  -- Índice por universidad
 );
 
