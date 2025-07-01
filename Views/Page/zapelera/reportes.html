@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reportes | Admin EdusyncDT</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/admin.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+<body>
+    <!-- Sidebar (mismo código) -->
+    <!-- sidebar -->
+    <div class="menu-btn sidebar-btn" id="sidebar-btn">
+        <i class='bx bx-menu'></i>
+        <i class='bx bx-x' ></i>
+    </div>
+    <div class="dark-mode-btn" id="dark-mode-btn">
+        <i class='bx bx-moon' ></i>
+        <i class='bx bx-sun' ></i>
+
+    </div>
+    <!-- Sidebar Container -->
+    <div class="sidebar" id="sidebar">
+        <div class="header">
+
+            <div class="menu-btn" id="menu-btn">
+                <i class='bx bx-chevron-left'></i>
+            </div>
+            <!-- Logo -->
+            <div class="brand">
+                
+                <img src="/Frontend/src/img/Imagen-perfil.png" alt="Logo oscuro">
+                
+                <span>EdusyncDT</span>
+            </div>
+        </div>
+        
+        <!-- Menu Container search-->
+        <div class="menu-container">
+            <div class="search">
+                <i class='bx bx-search' ></i>
+                <input type="search" placeholder="Buscar...">
+            </div>
+            <!-- menu statico -->
+        <ul class="menu">
+            <!-- Inicio -->
+            <li class="menu-item menu-item-static active">
+                <a href="#" class="menu-link">
+                    <i class='bx bx-home'></i>
+                    <span>Inicio</span>
+                </a>
+            </li>
+            <!-- Dashboard -->
+            <li class="menu-item menu-item-static">
+                <a href="#" class="menu-link">
+                    <i class='bx bx-objects-vertical-bottom'></i>
+                    <span>Grafica</span>
+                </a>
+            </li>
+            <!-- store desplegable -->
+            <li class="menu-item menu-item-dropdown">
+                <a href="#" class="menu-link">
+                    <i class='bx bx-shopping-bag' ></i>
+                    <span>Administracion</span>
+                    <i class='bx bxs-chevron-down' ></i>
+                </a>
+                <ul class="sub-menu">
+                    <li><a href="/Frontend/src/public/admin/dahsboard.html" class="sub-menu-link">dahsboard</a></li>
+                    <li><a href="/Frontend/src/public/admin/roles.html" class="sub-menu-link">Roles y permisos </a></li>
+                    <li><a href="/Frontend/src/public/admin/usuarios.html" class="sub-menu-link">Usuarios </a></li>
+                    <li><a href="/Frontend/src/public/admin/reportes.html" class="sub-menu-link">Reportes </a></li>
+                </ul>
+            </li>
+            <!-- task -->
+            <li class="menu-item menu-item-static">
+                <a href="#" class="menu-link">
+                    <i class='bx bx-task' ></i>
+                    <span>tareas</span>
+                </a>
+            </li>
+            <!-- file desplegable -->
+            <li class="menu-item menu-item-dropdown">
+                <a href="#" class="menu-link">
+                    <i class='bx bx-file'></i>
+                    <span>Universidad</span>
+                    <i class='bx bxs-chevron-down' ></i>
+                </a>
+                <ul class="sub-menu">
+                    <li><a href="#" class="sub-menu-link">Imagens</a></li>
+                    <li><a href="#" class="sub-menu-link">Vacantes</a></li>
+                </ul>
+            </li>
+        </ul>
+        </div>
+        <!-- footer -->
+        <div class="footer">
+            <ul class="menu">
+                <!-- Notificaciones -->
+                <li class="menu-item menu-item-static">
+                    <a href="#" class="menu-link">
+                        <i class='bx bx-bell'></i>
+                        <span>Notificaciones</span>
+                    </a>
+                </li>
+                <!-- configuracion -->
+                <li class="menu-item menu-item-static">
+                    <a href="#" class="menu-link">
+                        <i class='bx bx-cog' ></i>
+                        <span>Configuraciones</span>
+                    </a>
+                </li>
+            </ul>
+            <!-- usuario -->
+            <div class="user">
+                <div class="user-img">
+                    <img src="/Frontend/img/Imagen-perfil.png" alt="Imagen User">
+                </div>
+                <div class="user-data">
+                    <span class="name">Sebastian Tique</span>
+                    <span class="email">tiquea043@gmail.com</span>
+                </div>
+                <div class="user-icon">
+                    <i class='bx bx-exit' ></i> 
+                </div>
+            </div>
+        </div>
+        
+    </div>
+    <!-- fin sidebar -->
+    <!-- ... -->
+    
+    <main class="admin-page">
+        <header class="page-header">
+            <div>
+                <h1>Reportes del Sistema</h1>
+                <div class="breadcrumbs">
+                    <a href="/Frontend/src/public/index.html">Inicio</a>
+                    <i class='bx bx-chevron-right'></i>
+                    <a href="/Frontend/src/public/admin/dahsboard.html">Dahsboard</a>
+                    <i class='bx bx-chevron-right'></i>
+                    <span class="active">Reportes</span>
+                </div>
+            </div>
+            <button class="btn btn-primary" id="generateReportBtn">
+                <i class='bx bx-download'></i> Exportar
+            </button>
+        </header>
+        
+        <div class="report-filters">
+            <div class="filter-group">
+                <label for="reportType">Tipo de reporte</label>
+                <select id="reportType">
+                    <option>Actividad de usuarios</option>
+                    <option>Registros diarios</option>
+                    <option>Errores del sistema</option>
+                </select>
+            </div>
+            
+            <div class="filter-group">
+                <label for="dateRange">Rango de fechas</label>
+                <select id="dateRange">
+                    <option>Hoy</option>
+                    <option>Últimos 7 días</option>
+                    <option>Últimos 30 días</option>
+                    <option>Personalizado</option>
+                </select>
+            </div>
+            
+            <button class="btn btn-primary">
+                <i class='bx bx-filter-alt'></i> Aplicar filtros
+            </button>
+        </div>
+        
+        <div class="card">
+            <div class="card-header">
+                <h3>Actividad de Usuarios - Últimos 30 días</h3>
+                <div class="chart-legend">
+                    <div class="legend-item">
+                        <span class="legend-color admin"></span>
+                        <span>Administradores</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color editor"></span>
+                        <span>Editores</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color user"></span>
+                        <span>Usuarios</span>
+                    </div>
+                </div>
+            </div>
+            <div class="chart-container">
+                <canvas id="userActivityChart"></canvas>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-header">
+                <h3>Registro de Eventos</h3>
+                <div class="tabs">
+                    <button class="tab-btn active">Todos</button>
+                    <button class="tab-btn">Acciones</button>
+                    <button class="tab-btn">Errores</button>
+                </div>
+            </div>
+            
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Fecha</th>
+                            <th>Usuario</th>
+                            <th>Evento</th>
+                            <th>Detalles</th>
+                            <th>IP</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>2023-11-15 14:30</td>
+                            <td>
+                                <div class="user-cell">
+                                    <img src="/Frontend/img/Imagen-perfil.png" alt="Usuario">
+                                    <span>Sebastian Tique</span>
+                                </div>
+                            </td>
+                            <td>Inicio de sesión</td>
+                            <td>Sesión iniciada correctamente</td>
+                            <td>192.168.1.1</td>
+                        </tr>
+                        <!-- Más eventos... -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script src="/Frontend/src/js/sidebar.js"></script>
+    <script src="/Frontend/src/js/admin.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const ctx = document.getElementById('userActivityChart').getContext('2d');
+            const userActivityChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['1 Nov', '5 Nov', '10 Nov', '15 Nov', '20 Nov', '25 Nov', '30 Nov'],
+                    datasets: [
+                        {
+                            label: 'Administradores',
+                            data: [12, 19, 3, 5, 2, 3, 8],
+                            backgroundColor: '#ef4444',
+                            borderRadius: 4
+                        },
+                        {
+                            label: 'Editores',
+                            data: [8, 15, 7, 12, 9, 5, 11],
+                            backgroundColor: '#3b82f6',
+                            borderRadius: 4
+                        },
+                        {
+                            label: 'Usuarios',
+                            data: [25, 32, 18, 24, 19, 22, 28],
+                            backgroundColor: '#10b981',
+                            borderRadius: 4
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        x: {
+                            stacked: true,
+                        },
+                        y: {
+                            stacked: true,
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
