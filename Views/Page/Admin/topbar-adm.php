@@ -34,7 +34,8 @@
                 <!-- <span class="badge">Admin</span> -->
                 </a></li>
                 <li><a>Configuración</a></li>
-                <li><a>Cerrar Sesión</a></li>
+                <li><a href="../../../Controllers/cerrar_sesion.php"
+                onclick="return confirm('¿Seguro que desea cerrar sesión?')">Cerrar Sesión</a></li>
             </ul>
             </div>
         </div>

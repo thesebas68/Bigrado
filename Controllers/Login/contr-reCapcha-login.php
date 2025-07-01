@@ -62,13 +62,13 @@ else if(!empty($respuesta)){
     
    // Redirigir según el rol del usuario
    // 0 = Administrador, 1 = Coordinador, 2 = Profesional de Apoyo, 3 = Estudiante
-    if($respuesta[0][17]== 1 && $respuesta[0][15]=="A"){
+    if($_SESSION["Rol_usuario"]== 1 && $_SESSION["Estado_usuario"]=="A"){
         header("location:../../Views/Page/Admin/inicio.php");
     }
     // else if($respuesta[0][17]== 2 && $respuesta[0][15]=="A"){
     //     header("location:../../Views/Page/coordinador/coordinador.php");
     // }
-    else if($respuesta[0][17]== 3 && $respuesta[0][15]=="A"){
+    else if($_SESSION["Rol_usuario"]== 3 && $_SESSION["Estado_usuario"]=="A"){
         header("location:../../Views/Page/Profesional/Profesional.php");
     }
     else{
