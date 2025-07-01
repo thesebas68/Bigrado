@@ -7,8 +7,8 @@ class Programa_curricular {
      */
     public function agregar_programa($Nombre_Programa_Curricular, $Nombre_Coordinador_Curricular, $Telefono_Coordinador_Curricular, $Correo_Coordinador_Curricular) {
         try {
-            require_once "conexioDB.php"; // Asegúrate de que la ruta sea correcta
-            $insertar = $conecDB->prepare("INSERT INTO programa_curricular (Nombre_Programa_Curricular, Nombre_Coordinador_Curricular, Telefono_Coordinador_Curricular, Correo_Coordinador_Curricular) VALUES (?, ?, ?, ?)");
+            require_once "../Db/conexioDB.php"; // Asegúrate de que la ruta sea correcta
+            $insertar = $conecDB->prepare("INSERT INTO programa_curricular (Nom_Prog_Curri, Nom_Coord_Curri, Tel_Coord_Curri, Correo_Coord_Curri) VALUES (?, ?, ?, ?)");
             $insertar->execute([$programa, $coordinador, $telefono, $correo]);
             $lista = $insertar->fetchAll(PDO::FETCH_NUM);
             $conecDB = null;
