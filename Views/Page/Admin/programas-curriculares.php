@@ -130,25 +130,25 @@
     <div class="modal-box rounded-xl">
         <h3 class="font-bold text-lg mb-4">Nuevo programa</h3>
         <!-- Formulario de registro -->
-        <form class="flex flex-col gap-4" method="POST" action="">
+        <form class="flex flex-col gap-4" method="POST" action="../../../Controllers/Admin/contr-progra-curric.php">
             <div class="form-control">
                 <label class="label"><span class="label-text">Nombre del programa curricular</span></label>
-                <input type="text" class="input input-bordered w-full" name="programa" required />
+                <input type="text" class="input input-bordered w-full" name="programaCurri" required />
             </div>
 
             <div class="form-control">
                 <label class="label"><span class="label-text">Nombre del coordinador curricular</span></label>
-                <input type="text" class="input input-bordered w-full" name="coordinador" required />
+                <input type="text" class="input input-bordered w-full" name="coordinadorCurri" required />
             </div>
 
             <div class="form-control">
                 <label class="label"><span class="label-text">Teléfono del coordinador curricular</span></label>
-                <input type="text" class="input input-bordered w-full" name="telefono" required />
+                <input type="text" class="input input-bordered w-full" name="telefonoCurri" required />
             </div>
 
             <div class="form-control">
                 <label class="label"><span class="label-text">Correo del coordinador curricular</span></label>
-                <input type="email" class="input input-bordered w-full" name="correo" required />
+                <input type="email" class="input input-bordered w-full" name="correoCurri" required />
             </div>
 
             <!-- Botones del modal -->
