@@ -5,7 +5,7 @@ class Programa_curricular {
     /**
      * Agrega un nuevo programa curricular a la base de datos
      */
-    public function agregar_programa($programa, $coordinador, $telefono, $correo) {
+    public function agregar_programa($Nombre_Programa_Curricular, $Nombre_Coordinador_Curricular, $Telefono_Coordinador_Curricular, $Correo_Coordinador_Curricular) {
         try {
             require_once "conexioDB.php"; // Asegúrate de que la ruta sea correcta
             $insertar = $conecDB->prepare("INSERT INTO programa_curricular (Nombre_Programa_Curricular, Nombre_Coordinador_Curricular, Telefono_Coordinador_Curricular, Correo_Coordinador_Curricular) VALUES (?, ?, ?, ?)");
