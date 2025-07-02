@@ -19,6 +19,12 @@
                     </a>
                 </li>
                 <li>
+                    <a href="usuarios.php">
+                        <i class="fi fi-rr-users"></i>
+                        Usuarios
+                    </a>
+                </li>
+                <li>
                     <a href="programas-curriculares.php">
                         <i class="fi fi-rr-table-list"></i>
                         Programas curriculares

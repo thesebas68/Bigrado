@@ -58,7 +58,7 @@
                     </select>
                 </div>
             </div> -->
-            <!-- Tabla de usuarios -->
+            <!-- Tabla de programas -->
             <div class="overflow-x-auto bg-base-100 rounded-box shadow-sm mt-6">
                 <table class="table">
                     <thead>

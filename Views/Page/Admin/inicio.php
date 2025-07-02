@@ -25,7 +25,7 @@
         <div class="flex flex-col gap-4">
             <!-- Encabezado de la sección -->
             <div class="flex justify-between items-center">
-                <h1 class="text-2xl font-bold">Gestión de Usuarios</h1>
+                <h1 class="text-2xl font-bold">Bienvenido [Nombre]</h1>
                 <button class="btn btn-primary" onclick="document.getElementById('modal-crear').showModal()">
                     <i class="fi fi-rr-plus"></i>
                     Crear Usuario
