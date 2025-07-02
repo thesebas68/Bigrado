@@ -25,17 +25,17 @@ CREATE TABLE Clave_Reset ( -- Crea una nueva tabla llamada 'Password_Reset' para
 CREATE TABLE Usuario (
     id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,                   -- ID del usuario, autoincremental y clave primaria
     Tipo_Identificacion VARCHAR(50) ,                     -- Tipo de documento (CC, TI, etc.)
-    Numero_Identificacion VARCHAR(20)  UNIQUE,            -- Número de documento, único
-    Nombres VARCHAR(100) ,                                -- Nombres del usuario
-    Apellidos VARCHAR(100) ,                              -- Apellidos del usuario
-    Fecha_Nacimiento DATE ,                               -- Fecha de nacimiento
-    Lugar_Nacimiento VARCHAR(100),                       -- Lugar de nacimiento
+    Numero_Identificacion VARCHAR(20) UNIQUE,            -- Número de documento, único
+    Nombres VARCHAR(100),                                -- Nombres del usuario
+    Apellidos VARCHAR(100),                              -- Apellidos del usuario
+    Fecha_Nacimiento DATE,                               -- Fecha de nacimiento
+    Lugar_Nacimiento VARCHAR(100) ,                       -- Lugar de nacimiento
     Genero ENUM('Masculino', 'Femenino', 'Otro') ,        -- Género del usuario
-    Nacionalidad VARCHAR(100) ,                           -- Nacionalidad del usuario
-    Direccion VARCHAR(250) ,                              -- Dirección del usuario
+    Nacionalidad VARCHAR(100),                           -- Nacionalidad del usuario
+    Direccion VARCHAR(250),                              -- Dirección del usuario
     Ciudad VARCHAR(100),                                 -- Ciudad de residencia
-    Departamento VARCHAR(100) ,                           -- Departamento de residencia
-    Telefono VARCHAR(20) ,                                -- Teléfono de contacto
+    Departamento VARCHAR(100),                           -- Departamento de residencia
+    Telefono VARCHAR(20),                                -- Teléfono de contacto
     Correo_Electronico VARCHAR(100) UNIQUE,              -- Correo electrónico, único
     Clave VARCHAR(255),                                  -- Contraseña del usuario (encriptada preferiblemente)
     Estado_usuario ENUM('A', 'I') DEFAULT 'A',                    -- Estado del usuario: A (Activo), I (Inactivo)
@@ -73,11 +73,14 @@ CREATE TABLE Universidad_Convenio (
 -- Tabla Programa_Curricular
 CREATE TABLE Programa_Curricular (
     id INT AUTO_INCREMENT PRIMARY KEY,                            -- ID del programa curricular
-    id_Univ INT,                                                  -- Universidad asociada al programa
-    Nom_Prog_Curri VARCHAR(150),                                  -- Nombre del programa
-    Nom_Coord_Curri VARCHAR(100),                                 -- Coordinador del programa
-    Tel_Coord_Curri VARCHAR(20),                                  -- Teléfono del coordinador
-    Correo_Coord_Curri VARCHAR(100),                              -- Correo del coordinador
+    id_Universidad INT,                                           -- Universidad asociada al programa
+    Nombre_Programa_Curricular VARCHAR(150),                      -- Nombre del programa
+    Sede_Programa_Curricular VARCHAR(150),
+    Facultad_Programa_Curricular VARCHAR(150),
+    Papa VARCHAR(150),
+    Nombre_Coordinador_Curricular VARCHAR(100),                   -- Coordinador del programa
+    Telefono_Coordinador_Curricular VARCHAR(20),                  -- Teléfono del coordinador
+    Correo_Coordinador_Curricular VARCHAR(100),                   -- Correo del coordinador
     INDEX idx_id_universidad_pc (id_Universidad)                  -- Índice por universidad
 );
 
@@ -114,6 +117,7 @@ CREATE TABLE Inscripcion (
     Parentesco VARCHAR(50),                                       -- Parentesco del contacto
     Telefono VARCHAR(20),                                         -- Teléfono del contacto
     Correo VARCHAR(100),                                          -- Correo del contacto
+     Direccion VARCHAR(250),                              -- Dirección del contacto 
     Sede VARCHAR(100),                                            -- Sede donde estudia el estudiante
     Facultad VARCHAR(100),                                        -- Facultad del estudiante
     Nivel_Formacion VARCHAR(50),                                  -- Nivel de formación (pregrado, posgrado...)
@@ -129,17 +133,20 @@ CREATE TABLE Inscripcion (
     Fecha_Inicio DATE,                                            -- Fecha de inicio del intercambio
     Fecha_Fin DATE,                                               -- Fecha de finalización del intercambio
     Duracion_Meses INT,                                           -- Duración en meses
+    Creditos INT,
     Documentos_Doble_Titulacion BLOB,                             -- Documentación para doble titulación
     INDEX idx_id_usuario (id_Usuario),                            -- Índice por usuario
     INDEX idx_id_programa (id_Programa_Curricular),               -- Índice por programa curricular
     INDEX idx_id_universidad_convenio (id_Universidad_Convenio), -- Índice por universidad destino
     INDEX idx_id_convocatoria (id_Convocatoria_Intercambio),     -- Índice por convocatoria
     INDEX idx_ciudad (Ciudad),                                    -- Índice por ciudad
-    INDEX idx_modalidad (Modalidad),                              -- Índice por modalidad
+    INDEX idx_modalidad (Modalidad)                              -- Índice por modalidad
+    /*
     FOREIGN KEY (id_Usuario) REFERENCES Usuario(id),              -- Clave foránea con Usuario
     FOREIGN KEY (id_Programa_Curricular) REFERENCES Programa_Curricular(id), -- Clave foránea con Programa
     FOREIGN KEY (id_Universidad_Convenio) REFERENCES Universidad_Convenio(id), -- Clave foránea con Universidad
     FOREIGN KEY (id_Convocatoria_Intercambio) REFERENCES Convocatoria_Intercambio(id) -- Clave foránea con Convocatoria
+    */
 );
 
 -- Tabla Aval_Consejo
@@ -153,13 +160,14 @@ CREATE TABLE Aval_Consejo (
     Fecha_Aval_Consejo DATE,                                      -- Fecha del aval del consejo
     Numero_Acta_Consejo INT,                                      -- Número de acta del consejo
     Nombre_Secretaria_Facultad VARCHAR(100),                      -- Secretaria académica
-    Aval_Consejo BLOB,                                            -- Documento del aval
-    INDEX idx_id_inscripcion_ac (id_Inscripcion),                -- Índice por inscripción
+    Aval_Consejo VARCHAR(255)                                            -- Documento del aval
+    /*INDEX idx_id_inscripcion_ac (id_Inscripcion),                -- Índice por inscripción
     INDEX idx_id_usuario_ac (id_Usuario),                         -- Índice por usuario
     INDEX idx_id_universidad_ac (id_Universidad_Convenio),       -- Índice por universidad
     FOREIGN KEY (id_Inscripcion) REFERENCES Inscripcion(id),     -- Clave foránea con Inscripción
     FOREIGN KEY (id_Usuario) REFERENCES Usuario(id),              -- Clave foránea con Usuario
     FOREIGN KEY (id_Universidad_Convenio) REFERENCES Universidad_Convenio(id) -- Clave foránea con Universidad
+    */
 );
 
 -- Tabla Seguimiento_Intercambio
@@ -174,11 +182,13 @@ CREATE TABLE Seguimiento_Intercambio (
     Monto_Pesos INT,                                              -- Monto recibido en pesos
     Recibo_Pago BLOB,                                             -- Recibo de pago
     Copia_Seguro_Medico BLOB,                                     -- Copia del seguro médico
-    Copia_Formato_Llegada BLOB,                                   -- Formato de llegada
+    Copia_Formato_Llegada BLOB                                  -- Formato de llegada
+    /*
     INDEX idx_id_usuario_si (id_Usuario),                         -- Índice por usuario
     INDEX idx_id_inscripcion_si (id_Inscripcion),                 -- Índice por inscripción
     FOREIGN KEY (id_Usuario) REFERENCES Usuario(id),              -- Clave foránea con Usuario
     FOREIGN KEY (id_Inscripcion) REFERENCES Inscripcion(id)       -- Clave foránea con Inscripción
+    */
 );
 
 -- Consultas para visualizar los datos en las tablas

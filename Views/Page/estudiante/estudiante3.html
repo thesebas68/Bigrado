@@ -72,25 +72,25 @@
           <div class="card w-full max-w-5xl bg-base-100 shadow-sm">
             <div class="card-body">
               <h2 class="card-title mb-4">Mi información</h2>
-              <form class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <form action="../../../Controllers/Estudiante/registrar_aval_consejo.php" method="POST" enctype="multipart/form-data" class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <!-- Columna 1 -->
                 <div class="flex flex-col gap-3">
                   <label class="label"><span class="label-text">Inicio de semestre</span></label>
-                  <input type="date" class="input input-bordered w-full" />
+                  <input name="fecha_inicio" type="date" class="input input-bordered w-full" />
                   <label class="label"><span class="label-text">Fin de semestre</span></label>
-                  <input type="date" class="input input-bordered w-full" />
-                  <input type="text" placeholder="Nombre de la Universidad" class="input input-bordered w-full" />
+                  <input name="fecha_fin" type="date" class="input input-bordered w-full" />
+                  <input name="nombre_universidad" type="text" placeholder="Nombre de la Universidad" class="input input-bordered w-full" />
                   <label class="label"><span class="label-text">Fecha del Aval del Consejo Académico</span></label>
-                  <input type="date" class="input input-bordered w-full" />
+                  <input name="fecha_aval" type="date" class="input input-bordered w-full" />
                   
                 </div>
                 <!-- Columna 2 -->
                 <div class="flex flex-col gap-3">
-                  <input type="text" placeholder="Número de acta del Consejo Académico" class="input input-bordered w-full" />
-                  <input type="text" placeholder="Nombre de de la secretaria Facultad" class="input input-bordered w-full" />
+                  <input name="numero_acta" type="text" placeholder="Número de acta del Consejo Académico" class="input input-bordered w-full" />
+                  <input name="secretaria_facultad" type="text" placeholder="Nombre de de la secretaria Facultad" class="input input-bordered w-full" />
                   <fieldset>
                     <legend class="fieldset-legend">Documento de Soporte</legend>
-                    <input type="file" class="file-input" />
+                    <input name="documento" type="file" class="file-input" />
                   </fieldset>
                 </div>
                 <!-- Botones al final -->
