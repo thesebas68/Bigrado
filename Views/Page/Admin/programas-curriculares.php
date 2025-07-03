@@ -130,7 +130,7 @@
     <div class="modal-box rounded-xl">
         <h3 class="font-bold text-lg mb-4">Nuevo programa</h3>
         <!-- Formulario de registro -->
-        <form class="flex flex-col gap-4" method="POST" action="../../../Controllers/Admin/contr-progra-curric.php">
+        <form class="flex flex-col gap-4" method="POST" action="../../../Controllers/Admin/contr-progra-curric-Reg.php">
             <div class="form-control">
                 <label class="label"><span class="label-text">Nombre del programa curricular</span></label>
                 <input type="text" class="input input-bordered w-full" name="programaCurri" required />
