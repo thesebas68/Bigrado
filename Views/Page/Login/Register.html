@@ -11,23 +11,23 @@
 <body>
     <div class="login-container">
         <h2>Registrarse</h2>
-        <form id="login-form" action="../../../Controllers/Control_Registro.php" method="post" autocomplete="on">
+        <form id="register-form" action="../../../Controllers/Control_Registro.php" method="post" autocomplete="on">
             <div class="input-group">
-                <input type="text" id="name" name="name_User" placeholder=" " required>
+                <input type="text" id="name_User" name="name_User" placeholder=" " required>
                 <label for="name">Nombres</label>
             </div>
             <div class="input-group">
-                <input type="text" id="name" name="apellido_User" placeholder=" " required>
+                <input type="text" id="apellido_User" name="apellido_User" placeholder=" " required>
                 <label for="apellido_User">Apellidos</label>
             </div>
             <div class="input-group">
-                <input type="email" id="email" name="email_User" placeholder=" " required>
+                <input type="email" id="email_User" name="email_User" placeholder=" " required>
                 <label for="email">Correo electrónico</label>
             </div>
             <div class="input-group">
-                <input type="password" id="password" name="password_User" placeholder=" " required>
+                <input type="password" id="password_User" name="password_User" placeholder=" " required>
                 <label for="password">Contraseña</label>
-                <span class="password-toggle" id="togglePassword">
+                <span class="password-toggle"">
                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
                         <circle cx="12" cy="12" r="3"></circle>
@@ -35,19 +35,19 @@
                 </span>
             </div>
             <div class="input-group">
-                <input type="password" id="password" name="password_User_confirm" placeholder=" " required>
+                <input type="password" id="password_User_confirm" name="password_User_confirm" placeholder=" " required>
                 <label for="password">Confirmar Contraseña</label>
-                <span class="password-toggle" id="togglePassword">
+                <span class="password-toggle"">
                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
                         <circle cx="12" cy="12" r="3"></circle>
                     </svg>
                 </span>
             </div>
-            <button type="submit" class="login-button">REGISTRASE </button>
+            <button type="submit" id="" class="login-button">REGISTRASE </button>
         </form>
     </div>
 
-    <script src="/Frontend/src/js/login.js"></script>
+    <script src="../../Js/register.js"></script>
 </body>
 </html>
