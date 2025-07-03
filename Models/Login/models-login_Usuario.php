@@ -11,7 +11,7 @@ class LoginUsuario {
             $lista = $login_user -> fetchAll(PDO::FETCH_NUM); 
             return $lista;
         } catch (PDOException $e) {
-            // error_log("[" . date("Y-m-d H:i:s") . "] Error de consulta: " . $e->getMessage() . PHP_EOL, 3, __DIR__ . "/../logs/errores_db.log");
+
             // Mensaje genérico para el usuario
             die("Ocurrió un error al realizar la consulta. <br> $e");
             
@@ -19,7 +19,7 @@ class LoginUsuario {
     }
 
     public function registro_Usuario($nombres,$apellidos,$Correo_Electronico,$Clave){
-        require "../Db/conexioDB.php";
+        require "../../Models/Db/conexioDB.php";
         try {
             $register_user = $conecDB->prepare("INSERT INTO Usuario (Nombres, Apellidos,Correo_Electronico, Clave,Rol_usuario) VALUES (?,?,?,?,?)");
             $register_user->execute([$nombres,$apellidos,$Correo_Electronico,$Clave,4]);	
