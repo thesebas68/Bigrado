@@ -1,48 +1,67 @@
 <?php
-session_start(); // Siempre al inicio
-require_once "../Models/models-login_Usuario.php";
+ob_start();
+session_start();
 
+require_once "../../Models/Login/models-login_Usuario.php";
 
-// 2. Validar Registro
-$nombres = $_POST['name_User'];
-$apellidos = $_POST['apellido_User'];
-$email = $_POST['email_User'];
-$clave = $_POST['password_User'];
-
-$registro = new LoginUsuario();
-$respuesta = $registro->registro_Usuario($nombres,$apellidos,$email, $clave);
-
-// 4. Validar respuesta del login
-if($respuesta instanceof Exception){
-    echo '
-        <div class="alert alert-error w-1/2 mx-auto mt-10 shadow-lg">
-            <span>Error de servidor, intente más tarde</span>
-        </div>';
-        header("Location:../../views/index.html");
+// 1. Validar método POST
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    $_SESSION['error'] = 'Método no permitido';
+    header("Location: ../../Views/Page/Login/Register.html");
+    exit();
 }
 
-else if(!empty($respuesta)){   
-    // var_dump($respuesta); 
-// 3. Registrarse
-    $_SESSION["id"]=$respuesta[0][0];   //para que utilizan el id
-    $_SESSION["Rol_usuario"]=$respuesta[0][17];   //para controlar el tipo de usuario
+// 2. Validar y sanitizar entradas
+try {
+    $nombres = filter_input(INPUT_POST, 'name_User', FILTER_SANITIZE_STRING);
+    $apellidos = filter_input(INPUT_POST, 'apellido_User', FILTER_SANITIZE_STRING);
+    $email = filter_input(INPUT_POST, 'email_User', FILTER_SANITIZE_EMAIL);
+    $clave = $_POST['password_User'] ?? '';
     
-   // Redirigir según el rol del usuario
-   // 0 = Administrador, 1 = Coordinador, 2 = Profesional de Apoyo, 3 = Estudiante
-    if($respuesta[0][17]== 1 && $respuesta[0][15]=="A"){
-        header("location:../../Views/Page/Admin/Admin.html");
+    // Validaciones
+    if (empty($nombres) || empty($apellidos) || empty($email) || empty($clave)) {
+        throw new Exception('Todos los campos son obligatorios');
     }
-    else{
-        header("location:../../Views/Page/estudiante/estudiante.html");
+    
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        throw new Exception('El correo electrónico no es válido');
     }
-}
-else{
-    echo "<script>
-            alert('Vuelva a intentar, error de credenciales');
-            location.href='../../Views/Page/Login/login.html';
-        </script>
-    ";
+
+    // 3. Cifrar contraseña
+    $claveHash = password_hash($clave, PASSWORD_BCRYPT, ['cost' => 12]);
+    if ($claveHash === false) {
+        throw new Exception('Error al cifrar la contraseña');
+    }
+
+    // 4. Registrar usuario
+    $registro = new LoginUsuario();
+    $resultado = $registro->registro_Usuario($nombres, $apellidos, $email, $claveHash);
+
+    // 5. Manejar respuesta (versión mejorada)
+    if ($resultado === true) {
+        // Registro exitoso pero sin datos de usuario (ajusta según tu modelo)
+        $_SESSION['registro_exitoso'] = true;
+        header("Location: ../../Views/Page/Login/login.html");
+        exit();
+    } elseif (is_array($resultado) && !empty($resultado)) {
+        // Registro exitoso con datos de usuario
+        $_SESSION['usuario'] = [
+            'id' => $resultado[0][0] ?? null,
+            'rol' => $resultado[0][17] ?? null
+        ];
+        header("Location: ../../Views/Page/Login/login.html");
+        exit();
+    } else {
+        // Registro fallido
+        throw new Exception('No se pudo completar el registro');
+    }
+
+} catch (Exception $e) {
+    error_log('Error en registro: ' . $e->getMessage());
+    $_SESSION['error'] = $e->getMessage();
+    header("Location: ../../Views/Page/Login/Register.html");
+    exit();
 }
 
-
+ob_end_flush();
 ?>
