@@ -41,17 +41,11 @@ try {
     if ($resultado === true) {
         // Registro exitoso pero sin datos de usuario (ajusta según tu modelo)
         $_SESSION['registro_exitoso'] = true;
-        header("Location: ../../Views/Page/Login/login.html");
+        header("Location:../../Views/Page/Login/login.html");
+        //header("Location: https://google.com");
         exit();
-    } elseif (is_array($resultado) && !empty($resultado)) {
-        // Registro exitoso con datos de usuario
-        $_SESSION['usuario'] = [
-            'id' => $resultado[0][0] ?? null,
-            'rol' => $resultado[0][17] ?? null
-        ];
-        header("Location: ../../Views/Page/Login/login.html");
-        exit();
-    } else {
+    }
+    else {
         // Registro fallido
         throw new Exception('No se pudo completar el registro');
     }
@@ -59,7 +53,8 @@ try {
 } catch (Exception $e) {
     error_log('Error en registro: ' . $e->getMessage());
     $_SESSION['error'] = $e->getMessage();
-    header("Location: ../../Views/Page/Login/Register.html");
+        header("Location:../../Views/Page/Login/Register.html");
+        //header("Location: https://developer.mozilla.org/es/docs/Web/HTTP/Reference/Status/302");
     exit();
 }
 
