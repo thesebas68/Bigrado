@@ -3,35 +3,30 @@
 class LoginUsuario {
     
 
-    public function inicio_Sesion($Correo_Electronico, $Clave) {
-        require_once "../../Models/Db/conexioDB.php";
-        try {
-            $login_user = $conecDB->prepare("SELECT * FROM Usuario WHERE Correo_Electronico = ? AND Clave = ? AND Estado_usuario = 'A'");
-            $login_user->execute([$Correo_Electronico, $Clave]);	
-            $lista = $login_user -> fetchAll(PDO::FETCH_NUM); 
-            return $lista;
-        } catch (PDOException $e) {
-
-            // Mensaje genérico para el usuario
-            die("Ocurrió un error al realizar la consulta. <br> $e");
-            
-        }
+    public function inicio_Sesion($Correo_Electronico) {
+    require_once "../../Models/Db/conexioDB.php";
+    try {
+        $login_user = $conecDB->prepare("SELECT id, Clave, Rol_usuario, Estado_usuario FROM Usuario WHERE Correo_Electronico = ? AND Estado_usuario = 'A'");
+        $login_user->execute([$Correo_Electronico]);
+        return  $login_user->fetch(PDO::FETCH_ASSOC);
+        
+    } catch (PDOException $e) {
+        throw new Exception("Error al consultar el usuario: " . $e->getMessage());
     }
+}
+
 
     public function registro_Usuario($nombres,$apellidos,$Correo_Electronico,$Clave){
         require "../../Models/Db/conexioDB.php";
         try {
             $register_user = $conecDB->prepare("INSERT INTO Usuario (Nombres, Apellidos,Correo_Electronico, Clave,Rol_usuario) VALUES (?,?,?,?,?)");
             $register_user->execute([$nombres,$apellidos,$Correo_Electronico,$Clave,4]);	
-            $lista = $register_user -> fetchAll(PDO::FETCH_NUM); 
-            return $lista;
+            return true ;
         } catch (PDOException $e) {
              // Mensaje genérico para el usuario
             die("Ocurrió un error al realizar la consulta. <br> $e");
         }
     }
-
-
 }
 
 ?>
