@@ -1,4 +1,5 @@
 <?php
+ob_start(); // Iniciar el buffer de salida
 session_start(); // Siempre al inicio
 require_once "../../Models/Login/models-login_Usuario.php";
 
@@ -38,50 +39,57 @@ if (!$respuestaRecaptcha->success) {
     exit;
 }
 // 2. Validar login
-$usuario = $_POST['Correo_Electronico'];
-$clave = $_POST['clave'];
+$correo = $_POST['Correo_Electronico'];
+$claveIngresada = $_POST['clave'];
 
 $login = new LoginUsuario();
-$respuesta = $login->inicio_Sesion($usuario, $clave);
 
-// 4. Validar respuesta del login
-if($respuesta instanceof Exception){
-    echo '
-        <div class="alert alert-error w-1/2 mx-auto mt-10 shadow-lg">
-            <span>Error de servidor, intente más tarde</span>
-        </div>';
-        header("Location:../../Views/Page/Login/login.html");
+try {
+    // Buscar usuario por correo y estado activo
+    $usuarioDB = $login->inicio_Sesion($correo);
+
+    if (!$usuarioDB) {
+        $_SESSION['alerta'] = [
+            'tipo' => 'error',
+            'mensaje' => 'Usuario no encontrado.'
+        ];
+        header("Location: ../../Views/Page/Login/login.html");
+        exit;
+    }
+
+//     echo "<pre>";
+// var_dump($usuarioDB);
+// var_dump($claveIngresada);
+// echo "</pre>";
+// exit;
+
+    // Verificar contraseña con password_verify()
+ if (password_verify($claveIngresada, $usuarioDB['Clave'])) {
+        $_SESSION["id"] = $usuarioDB['id'];
+        $_SESSION["Rol_usuario"] = $usuarioDB['Rol_usuario'];
+        $_SESSION["Estado_usuario"] = $usuarioDB['Estado_usuario'];
+
+        // Redirigir según el rol
+        if ($_SESSION["Rol_usuario"] == 1 && $_SESSION["Estado_usuario"] == "A") {
+            header("Location: ../../Views/Page/Admin/inicio.php");
+        } elseif ($_SESSION["Rol_usuario"] == 3 && $_SESSION["Estado_usuario"] == "A") {
+            header("Location: ../../Views/Page/Profesional/Profesional.php");
+        } else {
+            header("Location: ../../Views/Page/estudiante/estudiante.html");
+        }
+        exit;
+    } else {
+        $_SESSION['alerta'] = ['tipo' => 'error', 'mensaje' => 'Contraseña incorrecta.'];
+        header("Location: ../../Views/Page/Login/login.html");
+        exit;
+    }
+} catch (Exception $e) {
+    error_log("Error en login: " . $e->getMessage());
+    $_SESSION['alerta'] = ['tipo' => 'error', 'mensaje' => 'Error en el servidor.'];
+    header("Location: ../../Views/Page/Login/login.html");
+    exit;
 }
 
-else if(!empty($respuesta)){   
-    // var_dump($respuesta); 
-// 3. Iniciar sesión
-    $_SESSION["id"]=$respuesta[0][0];   //para que utilizan el id
-    $_SESSION["Rol_usuario"]=$respuesta[0][17];   //para controlar el tipo de usuario
-    $_SESSION["Estado_usuario"]=$respuesta[0][15];   //para controlar el estado del usuario
-    
-   // Redirigir según el rol del usuario
-   // 0 = Administrador, 1 = Coordinador, 2 = Profesional de Apoyo, 3 = Estudiante
-    if($_SESSION["Rol_usuario"]== 1 && $_SESSION["Estado_usuario"]=="A"){
-        header("location:../../Views/Page/Admin/inicio.php");
-    }
-    // else if($respuesta[0][17]== 2 && $respuesta[0][15]=="A"){
-    //     header("location:../../Views/Page/coordinador/coordinador.php");
-    // }
-    else if($_SESSION["Rol_usuario"]== 3 && $_SESSION["Estado_usuario"]=="A"){
-        header("location:../../Views/Page/Profesional/Profesional.php");
-    }
-    else{
-        header("location:../../Views/Page/estudiante/estudiante.html");
-    }
-}
-else{
-    echo "<script>
-            alert('Vuelva a intentar, error de credenciales');
-            location.href='../../Views/Page/Login/login.html';
-        </script>
-    ";
-}
-
-
+// Limpiar el buffer de salida
+ob_end_flush(); // Finalizar el buffer de salida
 ?>
