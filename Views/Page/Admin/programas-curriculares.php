@@ -152,7 +152,7 @@ $programas = $modelo->consul_General_Programa_Curric(); // Trae todos los progra
 
             <div class="form-control">
                 <label class="label"><span class="label-text">Facultad del programa curricular</span></label>
-                <select class="select select-bordered w-full" name="genero" required>
+                <select class="select select-bordered w-full" name="facultadCurri" required>
                     <option value="" disabled selected>Selecciona</option>
                     <option value="ingenieria">Ingeniería</option>
                     <option value="minas">Minas</option>
@@ -196,22 +196,48 @@ $programas = $modelo->consul_General_Programa_Curric(); // Trae todos los progra
         <form class="flex flex-col gap-4" method="POST" action="">
             <div class="form-control">
                 <label class="label"><span class="label-text">Nombre del programa curricular</span></label>
-                <input type="text" class="input input-bordered w-full" name="programa" required />
+                <input type="text" class="input input-bordered w-full" name="programaCurri" required />
+            </div>
+
+            <div class="form-control">
+                <label class="label"><span class="label-text">Sede del programa curricular</span></label>
+                <select class="select select-bordered w-full" name="sedeCurri" required>
+                    <option value="" disabled selected>Selecciona</option>
+                    <option value="bogota">Bogotá</option>
+                    <option value="medellin">Medellín</option>
+                    <option value="manizales">Manizales</option>
+                    <option value="palmira">Palmira</option>
+                    <option value="lapaz">La Paz</option>
+                    <option value="otro">Otro</option>
+                </select>
+            </div>
+
+            <div class="form-control">
+                <label class="label"><span class="label-text">Facultad del programa curricular</span></label>
+                <select class="select select-bordered w-full" name="facultadCurri" required>
+                    <option value="" disabled selected>Selecciona</option>
+                    <option value="ingenieria">Ingeniería</option>
+                    <option value="minas">Minas</option>
+                    <option value="ingyarqu">Ingeniería y arquitectura</option>
+                    <option value="ingyadmin">Ingeniería y administración</option>
+                    <option value="ciencias">Ciencias</option>
+                    <option value="otro">Otro</option>
+                </select>
             </div>
 
             <div class="form-control">
                 <label class="label"><span class="label-text">Nombre del coordinador curricular</span></label>
-                <input type="text" class="input input-bordered w-full" name="coordinador" required />
+                <input type="text" class="input input-bordered w-full" name="coordinadorCurri" required />
             </div>
 
             <div class="form-control">
                 <label class="label"><span class="label-text">Teléfono del coordinador curricular</span></label>
-                <input type="text" class="input input-bordered w-full" name="telefono" required />
+                <input type="text" class="input input-bordered w-full" name="telefonoCurri" required />
             </div>
 
             <div class="form-control">
                 <label class="label"><span class="label-text">Correo del coordinador curricular</span></label>
-                <input type="email" class="input input-bordered w-full" name="correo" required />
+                <input type="email" class="input input-bordered w-full" name="correoCurri" required />
             </div>
 
             <!-- Botones del modal -->
