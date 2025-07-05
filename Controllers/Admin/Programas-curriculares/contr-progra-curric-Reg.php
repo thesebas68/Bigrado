@@ -31,8 +31,8 @@ try {
     if ($resultado === true) {
         // Registro exitoso pero sin datos de usuario (ajusta según tu modelo)
         $_SESSION['registro_exitoso'] = true;
-        // header("Location:../../../Views/Page/Admin/programas-curriculares.php");
-        header("Location: https://google.com");
+        header("Location:../../../Views/Page/Admin/programas-curriculares.php");
+        // header("Location: https://google.com");
         exit();
     }
     else {
@@ -43,8 +43,8 @@ try {
 } catch (Exception $e) {
     error_log('Error en registro: ' . $e->getMessage());
     $_SESSION['error'] = $e->getMessage();
-        // header("Location:../../../Views/Page/Admin/programas-curriculares.php");
-        header("Location: https://developer.mozilla.org/es/docs/Web/HTTP/Reference/Status/302");
+        header("Location:../../../Views/Page/Admin/programas-curriculares.php");
+        // header("Location: https://developer.mozilla.org/es/docs/Web/HTTP/Reference/Status/302");
     exit();
 }
 
