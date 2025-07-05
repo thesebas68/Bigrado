@@ -1,37 +1,30 @@
 <?php
-require_once "../../../Models/Programa_Curricular/models-Programa_curricular.php";
+session_start();
 
-// Verificar que sea una solicitud POST
-if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    header("HTTP/1.1 405 Method Not Allowed");
+if ($_SESSION["Rol_usuario"] == "Administrador") {
+    include "../../../Models/Programa_Curricular/models-Programa_curricular.php";
+    
+    $objeto = new Programa_curricular();
+    $respuesta = $objeto->elim_Programa_Curric($_POST["id_programa"]);
+    
+    if ($respuesta instanceof Exception) {
+        $_SESSION['mensaje'] = [
+            'tipo' => 'error',
+            'texto' => 'Error al eliminar: ' . $respuesta->getMessage()
+        ];
+    } else if ($respuesta) {
+        $_SESSION['mensaje'] = [
+            'tipo' => 'success',
+            'texto' => 'Programa eliminado correctamente'
+        ];
+    } else {
+        $_SESSION['mensaje'] = [
+            'tipo' => 'error',
+            'texto' => 'Error desconocido al eliminar'
+        ];
+    }
+    
+    header('Location: ../../../Views/Page/Admin/programas-curriculares.php');
     exit;
-}
-
-try {
-    // Obtener ID del programa a eliminar
-    $id = filter_input(INPUT_POST, 'id', FILTER_SANITIZE_NUMBER_INT);
-
-    if (empty($id)) {
-        throw new Exception("ID del programa no especificado");
-    }
-
-    // Crear instancia del modelo y ejecutar eliminación
-    $programaModel = new Programa_curricular();
-    $resultado = $programaModel->elim_Programa_Curric($id);
-
-    if ($resultado instanceof Exception) {
-        throw $resultado;
-    }
-
-    // Redirigir con mensaje de éxito
-    $_SESSION['success'] = "Programa eliminado exitosamente";
-    header("Location: listar_programas.php");
-    exit();
-
-} catch (Exception $e) {
-    // Manejo de errores
-    $_SESSION['error'] = "Error al eliminar programa: " . $e->getMessage();
-    header("Location: listar_programas.php");
-    exit();
 }
 ?>
