@@ -141,6 +141,38 @@ $programas = $modelo->consul_General_Programa_Curric(); // Trae todos los progra
             </div>
 
             <div class="form-control">
+<<<<<<< HEAD
+<<<<<<< HEAD
+                <label class="label"><span class="label-text">Sede del programa curricular</span></label>
+                <select class="select select-bordered w-full" name="sedeCurri" required>
+                    <option value="" disabled selected>Selecciona</option>
+                    <option value="bogota">Bogotá</option>
+                    <option value="medellin">Medellín</option>
+                    <option value="manizales">Manizales</option>
+                    <option value="palmira">Palmira</option>
+                    <option value="lapaz">La Paz</option>
+                    <option value="otro">Otro</option>
+                </select>
+            </div>
+
+            <div class="form-control">
+                <label class="label"><span class="label-text">Facultad del programa curricular</span></label>
+                <select class="select select-bordered w-full" name="facultadCurri" required>
+                    <option value="" disabled selected>Selecciona</option>
+                    <option value="ingenieria">Ingeniería</option>
+                    <option value="minas">Minas</option>
+                    <option value="ingyarqu">Ingeniería y arquitectura</option>
+                    <option value="ingyadmin">Ingeniería y administración</option>
+                    <option value="ciencias">Ciencias</option>
+                    <option value="otro">Otro</option>
+                </select>
+            </div>
+
+            <div class="form-control">
+=======
+>>>>>>> cfe33d9a6ee1dea1078f34e42d72d7b5708a9eef
+=======
+>>>>>>> parent of 2fff4f4 (Ajustes generales, se mejora el formulario de)
                 <label class="label"><span class="label-text">Nombre del coordinador curricular</span></label>
                 <input type="text" class="input input-bordered w-full" name="coordinadorCurri" required />
             </div>
@@ -170,6 +202,54 @@ $programas = $modelo->consul_General_Programa_Curric(); // Trae todos los progra
     <div class="modal-box rounded-xl">
         <h3 class="font-bold text-lg mb-4">Editar programa</h3>
         <!-- Formulario de registro -->
+<<<<<<< HEAD
+        <form class="flex flex-col gap-4" method="POST" action="">
+            <div class="form-control">
+                <label class="label"><span class="label-text">Nombre del programa curricular</span></label>
+                <input type="text" class="input input-bordered w-full" name="programaCurri" required />
+            </div>
+
+            <div class="form-control">
+                <label class="label"><span class="label-text">Sede del programa curricular</span></label>
+                <select class="select select-bordered w-full" name="sedeCurri" required>
+                    <option value="" disabled selected>Selecciona</option>
+                    <option value="bogota">Bogotá</option>
+                    <option value="medellin">Medellín</option>
+                    <option value="manizales">Manizales</option>
+                    <option value="palmira">Palmira</option>
+                    <option value="lapaz">La Paz</option>
+                    <option value="otro">Otro</option>
+                </select>
+            </div>
+
+            <div class="form-control">
+                <label class="label"><span class="label-text">Facultad del programa curricular</span></label>
+                <select class="select select-bordered w-full" name="facultadCurri" required>
+                    <option value="" disabled selected>Selecciona</option>
+                    <option value="ingenieria">Ingeniería</option>
+                    <option value="minas">Minas</option>
+                    <option value="ingyarqu">Ingeniería y arquitectura</option>
+                    <option value="ingyadmin">Ingeniería y administración</option>
+                    <option value="ciencias">Ciencias</option>
+                    <option value="otro">Otro</option>
+                </select>
+            </div>
+
+            <div class="form-control">
+                <label class="label"><span class="label-text">Nombre del coordinador curricular</span></label>
+                <input type="text" class="input input-bordered w-full" name="coordinadorCurri" required />
+            </div>
+
+            <div class="form-control">
+                <label class="label"><span class="label-text">Teléfono del coordinador curricular</span></label>
+                <input type="text" class="input input-bordered w-full" name="telefonoCurri" required />
+            </div>
+
+            <div class="form-control">
+                <label class="label"><span class="label-text">Correo del coordinador curricular</span></label>
+                <input type="email" class="input input-bordered w-full" name="correoCurri" required />
+            </div>
+=======
         <form class="flex flex-col gap-4" method="POST" action="../../../Controllers/Admin/Programas-curriculares/contr-progra-curric-Editar.php">
     <input type="hidden" name="id" id="editar-id" />
 
@@ -198,6 +278,7 @@ $programas = $modelo->consul_General_Programa_Curric(); // Trae todos los progra
         <button type="submit" class="btn btn-primary">Guardar cambios</button>
     </div>
 </form>
+>>>>>>> dd6b952a1023cf2168dd6b9eb12b06a2a1db9988
 
     </div>
 </div>
