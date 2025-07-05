@@ -10,10 +10,10 @@ class LoginUsuario {
         $login_user->execute([$Correo_Electronico]);
         return  $login_user->fetch(PDO::FETCH_ASSOC);
         
-    } catch (PDOException $e) {
+        }catch (PDOException $e) {
         throw new Exception("Error al consultar el usuario: " . $e->getMessage());
+        }
     }
-}
 
 
     public function registro_Usuario($nombres,$apellidos,$Correo_Electronico,$Clave){
@@ -27,6 +27,17 @@ class LoginUsuario {
             die("Ocurrió un error al realizar la consulta. <br> $e");
         }
     }
+    public function guardarTokenRecuperacion($correo, $token) {
+    require "../../Models/Db/conexioDB.php";
+    try {
+        $sql = "UPDATE Usuario SET token_recuperacion = ? WHERE Correo_Electronico = ?";
+        $correoRecupe = $conecDB->prepare($sql);
+        return $correoRecupe->execute([$token, $correo]);
+    } catch (PDOException $e) {
+        throw new Exception("Error al guardar el token: " . $e->getMessage());
+    }
+}
+
 }
 
 ?>
