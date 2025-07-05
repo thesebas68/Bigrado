@@ -153,6 +153,7 @@ $programas = $programaModel->consul_General_Programa_Curric();
 
             <div class="form-control">
 <<<<<<< HEAD
+<<<<<<< HEAD
                 <label class="label"><span class="label-text">Sede del programa curricular</span></label>
                 <select class="select select-bordered w-full" name="sedeCurri" required>
                     <option value="" disabled selected>Selecciona</option>
@@ -181,6 +182,8 @@ $programas = $programaModel->consul_General_Programa_Curric();
             <div class="form-control">
 =======
 >>>>>>> cfe33d9a6ee1dea1078f34e42d72d7b5708a9eef
+=======
+>>>>>>> parent of 2fff4f4 (Ajustes generales, se mejora el formulario de)
                 <label class="label"><span class="label-text">Nombre del coordinador curricular</span></label>
                 <input type="text" class="input input-bordered w-full" name="coordinadorCurri" required />
             </div>
