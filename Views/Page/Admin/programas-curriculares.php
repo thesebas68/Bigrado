@@ -142,13 +142,41 @@ $programas = $programaModel->consul_General_Programa_Curric();
 <!-- Modal para crear programa -->
 <input type="checkbox" id="nuevo-programa" class="modal-toggle"/>
 <div class="modal">
-    <div class="modal-box rounded-xl">
-        <h3 class="font-bold text-lg mb-4">Nuevo programa</h3>
+    <div class="modal-box rounded-xl max-w-2xl">
+        <div class="flex justify-between items-center mb-4">
+            <h3 class="font-bold text-lg">Nuevo programa</h3>
+        </div>
         <!-- Formulario de registro -->
         <form class="flex flex-col gap-4" method="POST" action="../../../Controllers/Admin/Programas-curriculares/contr-progra-curric-Reg.php">
             <div class="form-control">
                 <label class="label"><span class="label-text">Nombre del programa curricular</span></label>
                 <input type="text" class="input input-bordered w-full" name="programaCurri" required />
+            </div>
+
+            <div class="form-control">
+                <label class="label"><span class="label-text">Sede del programa curricular</span></label>
+                <select class="select select-bordered w-full" name="sedeCurri" required>
+                    <option value="" disabled selected>Selecciona</option>
+                    <option value="bogota">Bogotá</option>
+                    <option value="medellin">Medellín</option>
+                    <option value="manizales">Manizales</option>
+                    <option value="palmira">Palmira</option>
+                    <option value="lapaz">La Paz</option>
+                    <option value="otro">Otro</option>
+                </select>
+            </div>
+
+            <div class="form-control">
+                <label class="label"><span class="label-text">Facultad del programa curricular</span></label>
+                <select class="select select-bordered w-full" name="genero" required>
+                    <option value="" disabled selected>Selecciona</option>
+                    <option value="ingenieria">Ingeniería</option>
+                    <option value="minas">Minas</option>
+                    <option value="ingyarqu">Ingeniería y arquitectura</option>
+                    <option value="ingyadmin">Ingeniería y administración</option>
+                    <option value="ciencias">Ciencias</option>
+                    <option value="otro">Otro</option>
+                </select>
             </div>
 
             <div class="form-control">
@@ -178,7 +206,7 @@ $programas = $programaModel->consul_General_Programa_Curric();
 <!-- Modal para editar programa -->
 <input type="checkbox" id="editar-programa" class="modal-toggle"/>
 <div class="modal">
-    <div class="modal-box rounded-xl">
+    <div class="modal-box rounded-xl max-w-xl w-full">
         <h3 class="font-bold text-lg mb-4">Editar programa</h3>
         <!-- Formulario de registro -->
         <form class="flex flex-col gap-4" method="POST" action="../../../Controllers/Admin/Programas-curriculares/contr-progra-curric-Editar.php">
