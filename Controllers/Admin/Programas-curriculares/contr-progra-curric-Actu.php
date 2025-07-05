@@ -1,5 +1,5 @@
 <?php
-require_once "../../Models/Programa_curricular.php";
+require_once "../../../Models/Programa_Curricular/models-Programa_curricular.php";
 
 // Verificar que sea una solicitud POST
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {

@@ -1,5 +1,5 @@
 <?php
-require_once "../../Models/Programa_Curricular/models-Programa_curricular.php";
+require_once "../../../Models/Programa_Curricular/models-Programa_curricular.php";
 
 session_start();
 
@@ -15,7 +15,7 @@ if (!isset($_SESSION["Rol_usuario"]) || $_SESSION["Rol_usuario"] !== "Administra
 // Verificar que sea una solicitud POST
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     $_SESSION['error'] = "Método no permitido";
-    header("Location: ../../Views/Page/Admin/programas-curriculares.php");
+    header("Location:../../../Views/Page/Admin/programas-curriculares.php");
     exit();
 }
 
@@ -51,14 +51,14 @@ try {
 
         // Éxito - usar sesión para mensaje en lugar de JavaScript
         $_SESSION['success'] = "Programa curricular registrado correctamente";
-        header("Location: ../../Views/Page/Admin/programas-curriculares.php");
+        header("Location:../../../Views/Page/Admin/programas-curriculares.php");
         exit();
 }
 
 } catch (Exception $e) {
     // Manejo centralizado de errores
     $_SESSION['error'] = "Error al registrar el programa curricular: " . $e->getMessage();
-    header("Location: ../../Views/Page/Admin/programas-curriculares.php");
+    header("Location:../../../Views/Page/Admin/programas-curriculares.php");
     exit();
 }
 ?>
