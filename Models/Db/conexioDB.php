@@ -1,6 +1,8 @@
 <?php
+require_once __DIR__ . "/../Db/variablesDB.php";
 
-require "../../Models/Db/variablesDB.php";// Asegúrate de que define $host, $bd, $usuario, $contrasena
+// require "../../Models/Db/variablesDB.php";
+// Asegúrate de que define $host, $bd, $usuario, $contrasena
 
 try {
     $conecDB = new PDO("mysql:host=$host_Dev;dbname=$bd_Dev;charset=utf8", $usuario_Dev, $contrasena_Dev);

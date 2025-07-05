@@ -5,15 +5,21 @@ class Programa_curricular {
     /**
      * Agrega un nuevo programa curricular a la base de datos
      */
-    public function insert_Programa_Curric($Nom_Prog_Curri, $Nom_Coord_Curri, $Tel_Coord_Curri, $Correo_Coord_Curri) {
+   public function insert_Programa_Curric($nombre, $coordinador, $telefono, $correo) {
         try {
-            require_once "../Db/conexioDB.php"; // Asegúrate de que la ruta sea correcta
-            $insertar = $conecDB->prepare("INSERT INTO programa_curricular (Nom_Prog_Curri, Nom_Coord_Curri, Tel_Coord_Curri, Correo_Coord_Curri) VALUES (?, ?, ?, ?)");
-            $insertar->execute([$Nom_Prog_Curri, $Nom_Coord_Curri, $Tel_Coord_Curri, $Correo_Coord_Curri]);
-            $lista = $insertar->fetchAll(PDO::FETCH_ASSOC);
-            $conecDB = null;
-            return $lista;
-        } catch (Exception $e) {
+            // require_once "../Db/conexioDB.php";
+            require_once __DIR__ . "/../Db/conexioDB.php";
+
+            $sql = "INSERT INTO Programa_Curricular 
+                (Nombre_Programa_Curricular, Nombre_Coordinador_Curricular, Telefono_Coordinador_Curricular, Correo_Coordinador_Curricular) 
+                VALUES (?, ?, ?, ?)";
+
+            $insertar = $conecDB->prepare($sql);
+            $insertar->execute([$nombre, $coordinador, $telefono, $correo]);
+
+            return true;
+
+        } catch (PDOException $e) {
             return $e;
         }
     }
@@ -23,7 +29,7 @@ class Programa_curricular {
      */
     public function actua_Programa_Curric($id, $programa, $coordinador, $telefono, $correo) {
         try {
-            include "../Db/conexioDB.php";
+            require_once __DIR__ . "/../Db/conexioDB.php";
             $actualizar = $conecDB->prepare("UPDATE programa_curricular SET programa = ?, coordinador = ?, telefono = ?, correo = ? WHERE id = ?");
             $actualizar->execute([$programa, $coordinador, $telefono, $correo, $id]);
             $conecDB = null;
@@ -38,7 +44,7 @@ class Programa_curricular {
      */
     public function elim_Programa_Curric($id) {
         try {
-            include "../Db/conexioDB.php";
+            require_once __DIR__ . "/../Db/conexioDB.php";
             $eliminar = $conecDB->prepare("DELETE FROM programa_curricular WHERE id = ?");
             $eliminar->execute([$id]);
             $conecDB = null;
@@ -53,7 +59,7 @@ class Programa_curricular {
      */
     public function consul_General_Programa_Curric($id) {
         try {
-            include "../Models/conexioDB.php";
+            require_once __DIR__ . "/../Db/conexioDB.php";
             $consult_General = $conecDB->prepare("SELECT * FROM programa_curricular");
             $consult_General->execute();
             $conecDB = null;
@@ -68,7 +74,7 @@ class Programa_curricular {
      */
     public function consul_Programa_Curric($id) {
         try {
-            include "../Models/conexioDB.php";
+            require_once __DIR__ . "/../Db/conexioDB.php";
             $consultar = $conecDB->prepare("SELECT * FROM programa_curricular WHERE id = ?");
             $consultar->execute([$id]);
             $conecDB = null;
