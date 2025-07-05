@@ -1,4 +1,11 @@
 <!DOCTYPE html>
+<?php
+require_once "../../../Models/Programa_Curricular/models-Programa_curricular.php";// Ajusta según tu estructura
+
+$modelo = new Programa_curricular();
+$programas = $modelo->consul_General_Programa_Curric(); // Trae todos los programas
+
+?>
 <html lang="es">
 <head>
     <meta charset="UTF-8" />
@@ -11,6 +18,7 @@
     
 </head>
 <body>
+    
 
 <div class="drawer lg:drawer-open">
     <input id="drawer-toggle" type="checkbox" class="drawer-toggle" />
@@ -72,40 +80,30 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <!-- Ejemplo de de datos estáticos -->
-                        <tr>
-                            <td>Biología</td>
-                            <td>Diomedes Díaz</td>
-                            <td>3123457890</td>
-                            <td>juan.perez@gmail.com</td>
-                            <td>
-                                <div class="flex gap-2">
-                                    <div class="flex justify-end">
-                                        <label for="editar-programa" class="btn btn-sm btn-outline btn-info"><i class="fi fi-rr-pencil"></i></label>
-                                    </div>                                    
-                                    <div class="flex justify-end">
-                                        <label for="eliminar-programa" class="btn btn-sm btn-outline btn-error"><i class="fi fi-rr-trash"></i></label>
-                                    </div>
-                                </div>
-                            </td>
-                        </tr>                
-                        <tr>
-                            <td>Derecho</td>
-                            <td>Diego Maradona</td>
-                            <td>3201234578</td>
-                            <td>diego.marado@gmail.com</td>
-                            <td>
-                                <div class="flex gap-2">
-                                    <div class="flex justify-end">
-                                        <label for="editar-programa" class="btn btn-sm btn-outline btn-info"><i class="fi fi-rr-pencil"></i></label>
-                                    </div>                                     
-                                    <div class="flex justify-end">
-                                        <label for="eliminar-programa" class="btn btn-sm btn-outline btn-error"><i class="fi fi-rr-trash"></i></label>
-                                    </div>
-                                </div>
-                            </td>
-                        </tr>
-                    </tbody> -->
+<?php if ($programas && is_array($programas)): ?>
+    <?php foreach ($programas as $prog): ?>
+        <tr>
+            <td><?= htmlspecialchars($prog['Nombre_Programa_Curricular']) ?></td>
+            <td><?= htmlspecialchars($prog['Nombre_Coordinador_Curricular']) ?></td>
+            <td><?= htmlspecialchars($prog['Telefono_Coordinador_Curricular']) ?></td>
+            <td><?= htmlspecialchars($prog['Correo_Coordinador_Curricular']) ?></td>
+            <td>
+                <div class="flex gap-2">
+                    <label for="editar-programa" class="btn btn-sm btn-outline btn-info">
+                        <i class="fi fi-rr-pencil"></i>
+                    </label>
+                    <label for="eliminar-programa" class="btn btn-sm btn-outline btn-error">
+                        <i class="fi fi-rr-trash"></i>
+                    </label>
+                </div>
+            </td>
+        </tr>
+    <?php endforeach; ?>
+<?php else: ?>
+    <tr><td colspan="5" class="text-center">No hay programas registrados.</td></tr>
+<?php endif; ?>
+</tbody>
+
                 </table>
             </div>
         
