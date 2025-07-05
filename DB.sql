@@ -77,7 +77,6 @@ CREATE TABLE Programa_Curricular (
     Nombre_Programa_Curricular VARCHAR(150),                      -- Nombre del programa
     Sede_Programa_Curricular VARCHAR(150),
     Facultad_Programa_Curricular VARCHAR(150),
-    Papa VARCHAR(150),
     Nombre_Coordinador_Curricular VARCHAR(100),                   -- Coordinador del programa
     Telefono_Coordinador_Curricular VARCHAR(20),                  -- Teléfono del coordinador
     Correo_Coordinador_Curricular VARCHAR(100),                   -- Correo del coordinador
