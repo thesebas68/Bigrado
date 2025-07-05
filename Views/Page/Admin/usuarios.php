@@ -3,10 +3,11 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="../../Img/lOGO-BIGRADO_AZUL.png" type="image/x-icon">
     <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
     <link href="https://cdn.jsdelivr.net/npm/daisyui@5/themes.css" rel="stylesheet" type="text/css" />
     <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/uicons-regular-rounded/css/uicons-regular-rounded.css" />
-    <title>Panel de Administración</title>
+    <title>Usuarios</title>
     
 </head>
 <body>
@@ -133,7 +134,7 @@
         <h3 class="font-bold text-lg mb-4">Crear nuevo usuario</h3>
         <!-- Formulario de registro -->
         <div class="py-4">
-            <form class="space-y-4">
+            <form class="space-y-4" method="POST" action="">
                 <!-- Foto -->
                 <div class="flex justify-center">
                     <div class="form-control items-center">
@@ -292,7 +293,7 @@
 <div class="modal">
     <div class="modal-box rounded-xl">
         <h3 class="font-bold text-lg mb-4">Editar programa</h3>
-        <!-- Formulario de registro -->
+        <!-- Formulario de editar -->
         <form class="flex flex-col gap-4" method="POST" action="">
             <div class="form-control">
                 <label class="label"><span class="label-text">Nombre del programa curricular</span></label>
@@ -323,7 +324,7 @@
     </div>
 </div>
 
-<!-- Modal para eliminar programa -->
+<!-- Modal para eliminar usuarios -->
 <input type="checkbox" id="eliminar-programa" class="modal-toggle"/>
 <div class="modal">
     <div class="modal-box rounded-xl">
