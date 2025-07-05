@@ -1,10 +1,11 @@
-<?php
-require_once "../../../Models/Programa_Curricular/models-Programa_curricular.php";
-$programaModel = new Programa_curricular();
-$programas = $programaModel->consul_General_Programa_Curric();
-?>
-
 <!DOCTYPE html>
+<?php
+require_once "../../../Models/Programa_Curricular/models-Programa_curricular.php";// Ajusta según tu estructura
+
+$modelo = new Programa_curricular();
+$programas = $modelo->consul_General_Programa_Curric(); // Trae todos los programas
+
+?>
 <html lang="es">
 <head>
     <meta charset="UTF-8" />
@@ -23,7 +24,6 @@ $programas = $programaModel->consul_General_Programa_Curric();
     
 </head>
 <body>
-    
 
 <div class="drawer lg:drawer-open">
     <input id="drawer-toggle" type="checkbox" class="drawer-toggle" />
@@ -74,53 +74,42 @@ $programas = $programaModel->consul_General_Programa_Curric();
             </div> -->
             <!-- Tabla de programas -->
             <div class="overflow-x-auto bg-base-100 rounded-box shadow-sm mt-6">
-                <div class="overflow-x-auto">
-  <table class="table table-xs">
-    <thead>
-      <tr>
-        <th>Id</th>
-        <th>Nombre del programa</th>
-        <th>Sede del programa</th>
-        <th>Facultad del programa</th>
-        <th>Nombre del coordinador</th>
-        <th>Telefono del coordinador</th>
-        <th>Correo del coordinador</th>
-        <th>Acciones</th>
-      </tr>
-    </thead>
-    <tbody>
-<?php foreach ($programas as $programa): ?>
-<tr>
-    <td><?= htmlspecialchars($programa['id']) ?></td>
-    <td><?= htmlspecialchars($programa['Nombre_Programa_Curricular']) ?></td>
-    <td><!-- Sede --></td>
-    <td><!-- Facultad --></td>
-    <td><?= htmlspecialchars($programa['Nombre_Coordinador_Curricular']) ?></td>
-    <td><?= htmlspecialchars($programa['Telefono_Coordinador_Curricular']) ?></td>
-    <td><?= htmlspecialchars($programa['Correo_Coordinador_Curricular']) ?></td>
-    <td>
-        <!-- PASAR ID y datos como atributos al botón -->
-        <button class="btn btn-sm btn-outline editar-btn"
-            data-id="<?= $programa['id'] ?>"
-            data-nombre="<?= $programa['Nombre_Programa_Curricular'] ?>"
-            data-coordinador="<?= $programa['Nombre_Coordinador_Curricular'] ?>"
-            data-telefono="<?= $programa['Telefono_Coordinador_Curricular'] ?>"
-            data-correo="<?= $programa['Correo_Coordinador_Curricular'] ?>"
-            onclick="abrirModalEditar(this)">Editar</button>
-
-        <form method="POST" action="../../../Controllers/Admin/Programas-curriculares/contr-progra-curric-Eliminar.php" style="display:inline;">
-            <input type="hidden" name="id" value="<?= $programa['id'] ?>">
-            <button type="submit" class="btn btn-sm btn-error">Eliminar</button>
-        </form>
-    </td>
-</tr>
-<?php endforeach; ?>
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Coordinador</th>
+                            <th>Teléfono</th>
+                            <th>Correo</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+<?php if ($programas && is_array($programas)): ?>
+    <?php foreach ($programas as $prog): ?>
+        <tr>
+            <td><?= htmlspecialchars($prog['Nombre_Programa_Curricular']) ?></td>
+            <td><?= htmlspecialchars($prog['Nombre_Coordinador_Curricular']) ?></td>
+            <td><?= htmlspecialchars($prog['Telefono_Coordinador_Curricular']) ?></td>
+            <td><?= htmlspecialchars($prog['Correo_Coordinador_Curricular']) ?></td>
+            <td>
+                <div class="flex gap-2">
+                    <label for="editar-programa" class="btn btn-sm btn-outline btn-info">
+                        <i class="fi fi-rr-pencil"></i>
+                    </label>
+                    <label for="eliminar-programa" class="btn btn-sm btn-outline btn-error">
+                        <i class="fi fi-rr-trash"></i>
+                    </label>
+                </div>
+            </td>
+        </tr>
+    <?php endforeach; ?>
+<?php else: ?>
+    <tr><td colspan="5" class="text-center">No hay programas registrados.</td></tr>
+<?php endif; ?>
 </tbody>
 
-
-    
-  </table>
-</div>
+                </table>
             </div>
         
         <!-- Paginación -->
