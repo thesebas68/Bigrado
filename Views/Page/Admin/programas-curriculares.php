@@ -1,11 +1,10 @@
-<!DOCTYPE html>
 <?php
-require_once "../../../Models/Programa_Curricular/models-Programa_curricular.php";// Ajusta según tu estructura
-
-$modelo = new Programa_curricular();
-$programas = $modelo->consul_General_Programa_Curric(); // Trae todos los programas
-
+require_once "../../../Models/Programa_Curricular/models-Programa_curricular.php";
+$programaModel = new Programa_curricular();
+$programas = $programaModel->consul_General_Programa_Curric();
 ?>
+
+<!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8" />
@@ -14,6 +13,12 @@ $programas = $modelo->consul_General_Programa_Curric(); // Trae todos los progra
     <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
     <link href="https://cdn.jsdelivr.net/npm/daisyui@5/themes.css" rel="stylesheet" type="text/css" />
     <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/uicons-regular-rounded/css/uicons-regular-rounded.css" />
+
+    <!-- Para la tabla dinamica -->
+     <link rel="stylesheet" href="https://cdn.datatables.net/1.13.4/css/jquery.dataTables.min.css" />
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+
     <title>Parogramas curriculares</title>
     
 </head>
@@ -69,42 +74,53 @@ $programas = $modelo->consul_General_Programa_Curric(); // Trae todos los progra
             </div> -->
             <!-- Tabla de programas -->
             <div class="overflow-x-auto bg-base-100 rounded-box shadow-sm mt-6">
-                <table class="table">
-                    <thead>
-                        <tr>
-                            <th>Nombre</th>
-                            <th>Coordinador</th>
-                            <th>Teléfono</th>
-                            <th>Correo</th>
-                            <th>Acciones</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-<?php if ($programas && is_array($programas)): ?>
-    <?php foreach ($programas as $prog): ?>
-        <tr>
-            <td><?= htmlspecialchars($prog['Nombre_Programa_Curricular']) ?></td>
-            <td><?= htmlspecialchars($prog['Nombre_Coordinador_Curricular']) ?></td>
-            <td><?= htmlspecialchars($prog['Telefono_Coordinador_Curricular']) ?></td>
-            <td><?= htmlspecialchars($prog['Correo_Coordinador_Curricular']) ?></td>
-            <td>
-                <div class="flex gap-2">
-                    <label for="editar-programa" class="btn btn-sm btn-outline btn-info">
-                        <i class="fi fi-rr-pencil"></i>
-                    </label>
-                    <label for="eliminar-programa" class="btn btn-sm btn-outline btn-error">
-                        <i class="fi fi-rr-trash"></i>
-                    </label>
-                </div>
-            </td>
-        </tr>
-    <?php endforeach; ?>
-<?php else: ?>
-    <tr><td colspan="5" class="text-center">No hay programas registrados.</td></tr>
-<?php endif; ?>
+                <div class="overflow-x-auto">
+  <table class="table table-xs">
+    <thead>
+      <tr>
+        <th>Id</th>
+        <th>Nombre del programa</th>
+        <th>Sede del programa</th>
+        <th>Facultad del programa</th>
+        <th>Nombre del coordinador</th>
+        <th>Telefono del coordinador</th>
+        <th>Correo del coordinador</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+<?php foreach ($programas as $programa): ?>
+<tr>
+    <td><?= htmlspecialchars($programa['id']) ?></td>
+    <td><?= htmlspecialchars($programa['Nombre_Programa_Curricular']) ?></td>
+    <td><!-- Sede --></td>
+    <td><!-- Facultad --></td>
+    <td><?= htmlspecialchars($programa['Nombre_Coordinador_Curricular']) ?></td>
+    <td><?= htmlspecialchars($programa['Telefono_Coordinador_Curricular']) ?></td>
+    <td><?= htmlspecialchars($programa['Correo_Coordinador_Curricular']) ?></td>
+    <td>
+        <!-- PASAR ID y datos como atributos al botón -->
+        <button class="btn btn-sm btn-outline editar-btn"
+            data-id="<?= $programa['id'] ?>"
+            data-nombre="<?= $programa['Nombre_Programa_Curricular'] ?>"
+            data-coordinador="<?= $programa['Nombre_Coordinador_Curricular'] ?>"
+            data-telefono="<?= $programa['Telefono_Coordinador_Curricular'] ?>"
+            data-correo="<?= $programa['Correo_Coordinador_Curricular'] ?>"
+            onclick="abrirModalEditar(this)">Editar</button>
+
+        <form method="POST" action="../../../Controllers/Admin/Programas-curriculares/contr-progra-curric-Eliminar.php" style="display:inline;">
+            <input type="hidden" name="id" value="<?= $programa['id'] ?>">
+            <button type="submit" class="btn btn-sm btn-error">Eliminar</button>
+        </form>
+    </td>
+</tr>
+<?php endforeach; ?>
 </tbody>
 
-                </table>
+
+    
+  </table>
+</div>
             </div>
         
         <!-- Paginación -->
@@ -165,33 +181,35 @@ $programas = $modelo->consul_General_Programa_Curric(); // Trae todos los progra
     <div class="modal-box rounded-xl">
         <h3 class="font-bold text-lg mb-4">Editar programa</h3>
         <!-- Formulario de registro -->
-        <form class="flex flex-col gap-4" method="POST" action="">
-            <div class="form-control">
-                <label class="label"><span class="label-text">Nombre del programa curricular</span></label>
-                <input type="text" class="input input-bordered w-full" name="programa" required />
-            </div>
+        <form class="flex flex-col gap-4" method="POST" action="../../../Controllers/Admin/Programas-curriculares/contr-progra-curric-Editar.php">
+    <input type="hidden" name="id" id="editar-id" />
 
-            <div class="form-control">
-                <label class="label"><span class="label-text">Nombre del coordinador curricular</span></label>
-                <input type="text" class="input input-bordered w-full" name="coordinador" required />
-            </div>
+    <div class="form-control">
+        <label class="label"><span class="label-text">Nombre del programa curricular</span></label>
+        <input type="text" class="input input-bordered w-full" name="programa" id="editar-nombre" required />
+    </div>
 
-            <div class="form-control">
-                <label class="label"><span class="label-text">Teléfono del coordinador curricular</span></label>
-                <input type="text" class="input input-bordered w-full" name="telefono" required />
-            </div>
+    <div class="form-control">
+        <label class="label"><span class="label-text">Nombre del coordinador curricular</span></label>
+        <input type="text" class="input input-bordered w-full" name="coordinador" id="editar-coordinador" required />
+    </div>
 
-            <div class="form-control">
-                <label class="label"><span class="label-text">Correo del coordinador curricular</span></label>
-                <input type="email" class="input input-bordered w-full" name="correo" required />
-            </div>
+    <div class="form-control">
+        <label class="label"><span class="label-text">Teléfono</span></label>
+        <input type="text" class="input input-bordered w-full" name="telefono" id="editar-telefono" required />
+    </div>
 
-            <!-- Botones del modal -->
-            <div class="flex justify-end gap-2 mt-4">
-                <label for="editar-programa" class="btn btn-outline">Cancelar</label>
-                <button type="submit" class="btn btn-primary">Editar programa</button>
-            </div>
-        </form>
+    <div class="form-control">
+        <label class="label"><span class="label-text">Correo</span></label>
+        <input type="email" class="input input-bordered w-full" name="correo" id="editar-correo" required />
+    </div>
+
+    <div class="flex justify-end gap-2 mt-4">
+        <label for="editar-programa" class="btn btn-outline">Cancelar</label>
+        <button type="submit" class="btn btn-primary">Guardar cambios</button>
+    </div>
+</form>
+
     </div>
 </div>
 
@@ -212,9 +230,36 @@ $programas = $modelo->consul_General_Programa_Curric(); // Trae todos los progra
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<!-- En el script al final -->
 <script>
-// Aquí puedes agregar cualquier lógica JavaScript necesaria
-// Por ejemplo, para manejar los formularios y las acciones
+    $(document).ready(function () {
+        $('.table').DataTable({
+            "language": {
+                "search": "Buscar:",
+                "lengthMenu": "Mostrar _MENU_ registros por página",
+                "zeroRecords": "No se encontraron registros",
+                "info": "Mostrando página _PAGE_ de _PAGES_",
+                "infoEmpty": "No hay registros disponibles",
+                "infoFiltered": "(filtrado de _MAX_ registros totales)"
+            }
+        });
+    });
 </script>
+<script>
+function abrirModalEditar(btn) {
+    // Rellenar valores en el modal
+    document.getElementById('editar-id').value = btn.dataset.id;
+    document.getElementById('editar-nombre').value = btn.dataset.nombre;
+    document.getElementById('editar-coordinador').value = btn.dataset.coordinador;
+    document.getElementById('editar-telefono').value = btn.dataset.telefono;
+    document.getElementById('editar-correo').value = btn.dataset.correo;
+
+    // Abrir modal
+    document.getElementById('editar-programa').checked = true;
+}
+</script>
+
+
+
 </body>
 </html>
