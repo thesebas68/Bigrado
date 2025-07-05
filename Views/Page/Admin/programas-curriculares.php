@@ -142,10 +142,8 @@ $programas = $programaModel->consul_General_Programa_Curric();
 <!-- Modal para crear programa -->
 <input type="checkbox" id="nuevo-programa" class="modal-toggle"/>
 <div class="modal">
-    <div class="modal-box rounded-xl max-w-2xl">
-        <div class="flex justify-between items-center mb-4">
-            <h3 class="font-bold text-lg">Nuevo programa</h3>
-        </div>
+    <div class="modal-box rounded-xl">
+        <h3 class="font-bold text-lg mb-4">Nuevo programa</h3>
         <!-- Formulario de registro -->
         <form class="flex flex-col gap-4" method="POST" action="../../../Controllers/Admin/Programas-curriculares/contr-progra-curric-Reg.php">
             <div class="form-control">
@@ -154,6 +152,7 @@ $programas = $programaModel->consul_General_Programa_Curric();
             </div>
 
             <div class="form-control">
+<<<<<<< HEAD
                 <label class="label"><span class="label-text">Sede del programa curricular</span></label>
                 <select class="select select-bordered w-full" name="sedeCurri" required>
                     <option value="" disabled selected>Selecciona</option>
@@ -180,6 +179,8 @@ $programas = $programaModel->consul_General_Programa_Curric();
             </div>
 
             <div class="form-control">
+=======
+>>>>>>> cfe33d9a6ee1dea1078f34e42d72d7b5708a9eef
                 <label class="label"><span class="label-text">Nombre del coordinador curricular</span></label>
                 <input type="text" class="input input-bordered w-full" name="coordinadorCurri" required />
             </div>
@@ -206,7 +207,7 @@ $programas = $programaModel->consul_General_Programa_Curric();
 <!-- Modal para editar programa -->
 <input type="checkbox" id="editar-programa" class="modal-toggle"/>
 <div class="modal">
-    <div class="modal-box rounded-xl max-w-xl w-full">
+    <div class="modal-box rounded-xl">
         <h3 class="font-bold text-lg mb-4">Editar programa</h3>
         <!-- Formulario de registro -->
 <<<<<<< HEAD
