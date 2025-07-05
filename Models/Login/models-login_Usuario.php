@@ -6,7 +6,7 @@ class LoginUsuario {
     public function inicio_Sesion($Correo_Electronico) {
     require_once "../../Models/Db/conexioDB.php";
     try {
-        $login_user = $conecDB->prepare("SELECT id, Clave, Rol_usuario, Estado_usuario FROM Usuario WHERE Correo_Electronico = ? AND Estado_usuario = 'A'");
+        $login_user = $conecDB->prepare("SELECT id, Clave_hash, Rol_usuario, Estado_usuario FROM Usuario WHERE Correo_Electronico = ? AND Estado_usuario = 'A'");
         $login_user->execute([$Correo_Electronico]);
         return  $login_user->fetch(PDO::FETCH_ASSOC);
         
@@ -19,7 +19,7 @@ class LoginUsuario {
     public function registro_Usuario($nombres,$apellidos,$Correo_Electronico,$Clave){
         require "../../Models/Db/conexioDB.php";
         try {
-            $register_user = $conecDB->prepare("INSERT INTO Usuario (Nombres, Apellidos,Correo_Electronico, Clave,Rol_usuario) VALUES (?,?,?,?,?)");
+            $register_user = $conecDB->prepare("INSERT INTO Usuario (Nombres, Apellidos,Correo_Electronico, Clave_hash,Rol_usuario) VALUES (?,?,?,?,?)");
             $register_user->execute([$nombres,$apellidos,$Correo_Electronico,$Clave,4]);	
             return true ;
         } catch (PDOException $e) {
@@ -30,7 +30,7 @@ class LoginUsuario {
     public function guardarTokenRecuperacion($correo, $token) {
     require "../../Models/Db/conexioDB.php";
     try {
-        $sql = "UPDATE Usuario SET token_recuperacion = ? WHERE Correo_Electronico = ?";
+        $sql = "UPDATE Usuario SET token_recuperacion = ? WHERE Correo_Electronico = ? And ";
         $correoRecupe = $conecDB->prepare($sql);
         return $correoRecupe->execute([$token, $correo]);
     } catch (PDOException $e) {
