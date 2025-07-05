@@ -5,17 +5,17 @@ class Programa_curricular {
     /**
      * Agrega un nuevo programa curricular a la base de datos
      */
-   public function insert_Programa_Curric($nombre, $coordinador, $telefono, $correo) {
+   public function insert_Programa_Curric($nombre,$sede,$facultad, $coordinador, $telefono, $correo) {
         try {
             // require_once "../Db/conexioDB.php";
             require_once __DIR__ . "/../Db/conexioDB.php";
 
             $sql = "INSERT INTO Programa_Curricular 
-                (Nombre_Programa_Curricular, Nombre_Coordinador_Curricular, Telefono_Coordinador_Curricular, Correo_Coordinador_Curricular) 
+                (Nombre_Programa_Curricular,Sede_Programa_Curricular,Facultad_Programa_Curricular, Nombre_Coordinador_Curricular, Telefono_Coordinador_Curricular, Correo_Coordinador_Curricular) 
                 VALUES (?, ?, ?, ?)";
 
             $insertar = $conecDB->prepare($sql);
-            $insertar->execute([$nombre, $coordinador, $telefono, $correo]);
+            $insertar->execute([$nombre,$sede,$facultad, $coordinador, $telefono, $correo]);
 
             return true;
 
@@ -27,11 +27,11 @@ class Programa_curricular {
     /**
      * Actualiza un programa existente
      */
-    public function actua_Programa_Curric($id, $programa, $coordinador, $telefono, $correo) {
+    public function actua_Programa_Curric($id, $nombre,$sede,$facultad, $coordinador, $telefono, $correo) {
         try {
             require_once __DIR__ . "/../Db/conexioDB.php";
-            $actualizar = $conecDB->prepare("UPDATE programa_curricular SET programa = ?, coordinador = ?, telefono = ?, correo = ? WHERE id = ?");
-            $actualizar->execute([$programa, $coordinador, $telefono, $correo, $id]);
+            $actualizar = $conecDB->prepare("UPDATE programa_curricular SET Nombre_Programa_Curricular = ?, Sede_Programa_Curricular = ?, Facultad_Programa_Curricular = ?, , Nombre_Coordinador_Curricular = ?, Telefono_Coordinador_Curricular = ?,Correo_Coordinador_Curricular = ? WHERE id = ?");
+            $actualizar->execute([$nombre,$sede,$facultad, $coordinador, $telefono, $correo, $id]);
             $conecDB = null;
             return true;
         } catch (Exception $e) {
@@ -79,7 +79,6 @@ class Programa_curricular {
             $consultar->execute([$id]);
             $conecDB = null;
             return $consultar->fetchAll(PDO::FETCH_ASSOC);
-            return true;
         } catch (Exception $e) {
             return $e;
         }

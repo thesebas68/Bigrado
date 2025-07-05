@@ -1,30 +1,22 @@
 <?php
 session_start();
+require_once "../../../Models/Programa_Curricular/models-Programa_curricular.php";
 
-if ($_SESSION["Rol_usuario"] == "Administrador") {
-    include "../../../Models/Programa_Curricular/models-Programa_curricular.php";
-    
-    $objeto = new Programa_curricular();
-    $respuesta = $objeto->elim_Programa_Curric($_POST["id_programa"]);
-    
-    if ($respuesta instanceof Exception) {
-        $_SESSION['mensaje'] = [
-            'tipo' => 'error',
-            'texto' => 'Error al eliminar: ' . $respuesta->getMessage()
-        ];
-    } else if ($respuesta) {
-        $_SESSION['mensaje'] = [
-            'tipo' => 'success',
-            'texto' => 'Programa eliminado correctamente'
-        ];
-    } else {
-        $_SESSION['mensaje'] = [
-            'tipo' => 'error',
-            'texto' => 'Error desconocido al eliminar'
-        ];
-    }
-    
-    header('Location: ../../../Views/Page/Admin/programas-curriculares.php');
-    exit;
+$id = $_POST['id'] ?? null;
+if (!$id) {
+    $_SESSION['error'] = "ID no válido";
+    header("Location: ../../../Views/Page/Admin/programas-curriculares.php");
+    exit();
 }
-?>
+
+$model = new Programa_curricular();
+$resultado = $model->elim_Programa_Curric($id);
+
+if ($resultado === true) {
+    $_SESSION['success'] = "Programa eliminado";
+} else {
+    $_SESSION['error'] = "No se pudo eliminar el programa";
+}
+
+header("Location: ../../../Views/Page/Admin/programas-curriculares.php");
+exit();
