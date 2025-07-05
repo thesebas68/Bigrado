@@ -57,7 +57,7 @@ class Programa_curricular {
     /**
      * Consulta General de programas curriculares
      */
-    public function consul_General_Programa_Curric($id) {
+    public function consul_General_Programa_Curric() {
         try {
             require_once __DIR__ . "/../Db/conexioDB.php";
             $consult_General = $conecDB->prepare("SELECT * FROM programa_curricular");
