@@ -44,6 +44,8 @@ CREATE TABLE Usuario (
     Estado_usuario ENUM('A', 'I') DEFAULT 'A',                    -- Estado del usuario: A (Activo), I (Inactivo)
     Foto_Perfil VARCHAR(250),                                     -- Ruta o nombre del archivo de la foto de perfil
     Rol_usuario INT UNSIGNED,                                     -- Relación con el rol asignado al usuario
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+	updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     INDEX idx_estado_usuario (Estado_usuario),                    -- Índice para búsquedas por estado
     INDEX idx_genero_usuario (Genero),                            -- Índice para búsquedas por género
     INDEX idx_dep_ciudad (Departamento, Ciudad),                  -- Índice combinado para búsquedas por ubicación
