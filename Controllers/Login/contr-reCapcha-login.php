@@ -57,12 +57,6 @@ try {
         exit;
     }
 
-//     echo "<pre>";
-// var_dump($usuarioDB);
-// var_dump($claveIngresada);
-// echo "</pre>";
-// exit;
-
     // Verificar contraseña con password_verify()
  if (password_verify($claveIngresada, $usuarioDB['Clave'])) {
         $_SESSION["id"] = $usuarioDB['id'];
