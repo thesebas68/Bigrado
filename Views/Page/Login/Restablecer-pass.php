@@ -10,14 +10,14 @@
 <body>
     <div class="login-container">
         <h2>Restablecer Contraseña</h2>
-        <form method="post" action="../../../Controllers/Login/contr_enviar_token.php" id="login-form">
+        <form method="post" action="../../../Controllers/Login/contr_envio_correo.php" id="login-form">
             <div class="input-group">
                 <input type="email" id="email" name="email" placeholder=" " required>
                 <label for="email">Correo electrónico</label>
                 <div class="error-message" id="email-error"></div>
             </div>
             <!-- <button type="reset" class="login-button"> <a href="../Login/login.html">Cancelar</a></button> -->
-            <button type="submit" class="login-button">Restablecer Contraseña</button>
+            <button type="submit" class="login-button" name="send" >Restablecer Contraseña</button>
         </form>
         
     </div>

@@ -27,6 +27,22 @@ class LoginUsuario {
             die("Ocurrió un error al realizar la consulta. <br> $e");
         }
     }
+    public function consultarUsuarioPorCorreo($correo) {
+        require "../../Models/Db/conexioDB.php";
+        try {
+            $sql = "SELECT * FROM Usuario WHERE Correo_Electronico = ? AND Estado_usuario = 'A'";
+            $consultemail = $conecDB->prepare($sql);
+            $consultemail->execute([$correo]);
+            return $consultemail->fetch(PDO::FETCH_OBJ);
+        } catch (PDOException $e) {
+            throw new Exception("Error al consultar el usuario: " . $e->getMessage());
+        }
+    }
+
+
+
+
+
     public function guardarTokenRecuperacion($correo, $token) {
     require "../../Models/Db/conexioDB.php";
     try {

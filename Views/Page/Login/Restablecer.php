@@ -27,7 +27,7 @@ $token = $_GET['token'] ?? '';
                 <input type="text" id="username" placeholder=" " required>
                 <label for="username">Nueva contraseña:</label>
             </div>
-            <button type="submit" class="login-button">Restablecer Contraseña</button>
+            <button type="submit" class="login-button" >Restablecer Contraseña</button>
             
         </form>
     

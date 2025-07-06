@@ -69,7 +69,7 @@ try {
         } elseif ($_SESSION["Rol_usuario"] == 3 && $_SESSION["Estado_usuario"] == "A") {
             header("Location: ../../Views/Page/Profesional/Profesional.php");
         } else {
-            header("Location: ../../Views/Page/estudiante/estudiante.php");
+            header("Location: ../../Views/Page/estudiante/estudiante.html");
         }
         exit;
     } 

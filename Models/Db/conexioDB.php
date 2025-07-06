@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . "/../Db/variablesDB.php";
+require_once __DIR__ . '/variablesDB.php';
 
 // require "../../Models/Db/variablesDB.php";
 // Asegúrate de que define $host, $bd, $usuario, $contrasena
@@ -9,7 +9,7 @@ try {
 
     // ;port=$port_Dev
     // Puedes eliminar esta línea en producción
-    echo "DB conectada correctamente"; 
+    //echo "DB conectada correctamente"; 
 } 
 catch (PDOException $e) {
     // Mensaje genérico para el usuario
