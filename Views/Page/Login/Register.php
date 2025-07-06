@@ -1,3 +1,6 @@
+<?php 
+session_start();
+?>
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -47,7 +50,7 @@
             <button type="submit" id="" class="login-button">REGISTRASE </button>
         </form>
     </div>
-
     <script src="../../Js/register.js"></script>
+
 </body>
 </html>

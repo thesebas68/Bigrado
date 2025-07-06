@@ -16,7 +16,7 @@
                 <label for="email">Correo electrónico</label>
                 <div class="error-message" id="email-error"></div>
             </div>
-        
+            <!-- <button type="reset" class="login-button"> <a href="../Login/login.html">Cancelar</a></button> -->
             <button type="submit" class="login-button">Restablecer Contraseña</button>
         </form>
         

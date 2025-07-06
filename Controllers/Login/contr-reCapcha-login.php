@@ -9,7 +9,7 @@ if (!isset($_POST['Correo_Electronico']) || !isset($_POST['clave']) || !isset($_
         'tipo' => 'error',
         'mensaje' => 'Datos incompletos o reCAPTCHA no verificado.'
     ];
-    header("Location:../../Views/Page/Login/login.html");
+    header("Location:../../Views/Page/Login/login.php");
     exit;
 }
 
@@ -22,7 +22,7 @@ if (empty($recaptchaResponse)) {
         'tipo' => 'error',
         'mensaje' => 'Por favor verifique el reCAPTCHA.'
     ];
-    header("Location:../../Views/Page/Login/login.html");
+    header("Location:../../Views/Page/Login/login.php");
     exit;
 }
 
@@ -35,7 +35,7 @@ if (!$respuestaRecaptcha->success) {
         'tipo' => 'error',
         'mensaje' => 'Verificación reCAPTCHA fallida. Intente nuevamente.'
     ];
-    header("Location:../../Views/Page/Login/login.html");
+    header("Location:../../Views/Page/Login/login.php");
     exit;
 }
 // 2. Validar login
@@ -53,12 +53,12 @@ try {
             'tipo' => 'error',
             'mensaje' => 'Usuario no encontrado.'
         ];
-        header("Location: ../../Views/Page/Login/login.html");
+        header("Location: ../../Views/Page/Login/login.php");
         exit;
     }
 
     // Verificar contraseña con password_verify()
- if (password_verify($claveIngresada, $usuarioDB['Clave'])) {
+ if (password_verify($claveIngresada, $usuarioDB['Clave_hash'])) {
         $_SESSION["id"] = $usuarioDB['id'];
         $_SESSION["Rol_usuario"] = $usuarioDB['Rol_usuario'];
         $_SESSION["Estado_usuario"] = $usuarioDB['Estado_usuario'];
@@ -69,18 +69,14 @@ try {
         } elseif ($_SESSION["Rol_usuario"] == 3 && $_SESSION["Estado_usuario"] == "A") {
             header("Location: ../../Views/Page/Profesional/Profesional.php");
         } else {
-            header("Location: ../../Views/Page/estudiante/estudiante.html");
+            header("Location: ../../Views/Page/estudiante/estudiante.php");
         }
         exit;
-    } else {
-        $_SESSION['alerta'] = ['tipo' => 'error', 'mensaje' => 'Contraseña incorrecta.'];
-        header("Location: ../../Views/Page/Login/login.html");
-        exit;
-    }
+    } 
 } catch (Exception $e) {
     error_log("Error en login: " . $e->getMessage());
     $_SESSION['alerta'] = ['tipo' => 'error', 'mensaje' => 'Error en el servidor.'];
-    header("Location: ../../Views/Page/Login/login.html");
+    header("Location: ../../Views/Page/Login/login.php");
     exit;
 }
 
