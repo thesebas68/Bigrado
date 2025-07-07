@@ -1,260 +1,290 @@
--- Creación de la base de datos
+-- Elimina la base de datos BIGRADO si ya existe para evitar conflictos
 DROP DATABASE IF EXISTS BIGRADO;
-CREATE DATABASE BIGRADO;
+
+-- Crea la base de datos BIGRADO con collation utf8mb4 para soporte completo de Unicode
+CREATE DATABASE BIGRADO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- Selecciona la base de datos BIGRADO para trabajar en ella
 USE BIGRADO;
 
--- Tabla de auditoría para registrar cambios
+/* 
+ * Tabla de auditoría para registrar todos los cambios importantes en el sistema
+ * Registra: qué tabla fue afectada, qué acción se realizó, qué usuario lo hizo y cuándo
+ */
 CREATE TABLE Auditoria (
-    id_auditoria INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-    tabla_afectada VARCHAR(100) NOT NULL,
-    accion_realizada ENUM('INSERT', 'UPDATE', 'DELETE') NOT NULL,
-    id_registro_afectado INT NOT NULL,
-    datos_anteriores TEXT,
-    datos_nuevos TEXT,
-    usuario_responsable VARCHAR(100),
-    fecha_hora TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    ip_origen VARCHAR(50)
+    id_auditoria INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,  -- Identificador único del registro de auditoría
+    tabla_afectada VARCHAR(100) NOT NULL,                 -- Nombre de la tabla donde ocurrió el cambio
+    accion_realizada ENUM('INSERT', 'UPDATE', 'DELETE') NOT NULL,  -- Tipo de operación realizada
+    id_registro_afectado INT NOT NULL,                    -- ID del registro modificado
+    datos_anteriores TEXT,                                -- Valores antes del cambio (para UPDATE/DELETE)
+    datos_nuevos TEXT,                                    -- Valores nuevos (para INSERT/UPDATE)
+    usuario_responsable VARCHAR(100),                     -- Usuario que realizó el cambio
+    fecha_hora TIMESTAMP DEFAULT CURRENT_TIMESTAMP,       -- Fecha y hora exacta del cambio
+    ip_origen VARCHAR(50)                                 -- Dirección IP desde donde se realizó el cambio
 ) ENGINE=InnoDB;
 
--- Tabla de roles
+/*
+ * Tabla de roles del sistema
+ * Define los diferentes perfiles de usuario y sus permisos
+ */
 CREATE TABLE Rol (
-    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-    Nombre_Rol VARCHAR(250) NOT NULL UNIQUE,
-    Descripcion VARCHAR(250),
-    Estado_Rol ENUM('A', 'I') DEFAULT 'A',
-    fecha_creacion DATETIME DEFAULT CURRENT_TIMESTAMP,
-    fecha_actualizacion DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-    usuario_creacion VARCHAR(100),
-    usuario_actualizacion VARCHAR(100),
-    INDEX idx_estado_rol (Estado_Rol),
-    INDEX idx_fecha_creacion (fecha_creacion),
-    INDEX idx_fecha_actualizacion (fecha_actualizacion)
-);
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,           -- ID único del rol
+    Nombre_Rol VARCHAR(250) NOT NULL UNIQUE,              -- Nombre del rol (Administrador, Estudiante, etc.)
+    Descripcion VARCHAR(250),                             -- Descripción detallada del rol
+    Estado_Rol ENUM('A', 'I') DEFAULT 'A',                -- Estado: A(Activo) o I(Inactivo)
+    fecha_creacion DATETIME DEFAULT CURRENT_TIMESTAMP,    -- Fecha de creación del registro
+    fecha_actualizacion DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,  -- Fecha de última actualización
+    usuario_creacion VARCHAR(100),                        -- Usuario que creó el registro
+    usuario_actualizacion VARCHAR(100),                   -- Usuario que actualizó por última vez
+    INDEX idx_estado_rol (Estado_Rol),                    -- Índice para búsquedas por estado
+    INDEX idx_fecha_creacion (fecha_creacion),            -- Índice para búsquedas por fecha de creación
+    INDEX idx_fecha_actualizacion (fecha_actualizacion)   -- Índice para búsquedas por fecha de actualización
+) ENGINE=InnoDB;
 
--- Tabla de usuarios
+/*
+ * Tabla de usuarios del sistema
+ * Contiene toda la información de las personas que interactúan con el sistema
+ */
 CREATE TABLE Usuario (
-    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-    Tipo_Identificacion VARCHAR(50),
-    Numero_Identificacion VARCHAR(20) UNIQUE,
-    Nombres VARCHAR(100) NOT NULL,
-    Apellidos VARCHAR(100) NOT NULL,
-    Fecha_Nacimiento DATE,
-    Lugar_Nacimiento VARCHAR(100),
-    Nacionalidad VARCHAR(100),
-    Direccion VARCHAR(250),
-    Ciudad VARCHAR(100),
-    Departamento VARCHAR(100),
-    Telefono VARCHAR(20),
-    Correo_Electronico VARCHAR(100) UNIQUE,
-    Genero ENUM('Masculino', 'Femenino', 'Otro'),
-    Clave_hash VARCHAR(255) NOT NULL,
-    Estado_usuario ENUM('A', 'I') DEFAULT 'A',
-    Foto_Perfil VARCHAR(250),
-    Rol_usuario INT UNSIGNED,
-    fecha_creacion DATETIME DEFAULT CURRENT_TIMESTAMP,
-    fecha_actualizacion DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-    usuario_creacion VARCHAR(100),
-    usuario_actualizacion VARCHAR(100),
-    INDEX idx_estado_usuario (Estado_usuario),
-    INDEX idx_genero_usuario (Genero),
-    INDEX idx_dep_ciudad (Departamento, Ciudad),
-    INDEX idx_rol_usuario (Rol_usuario),
-    INDEX idx_fecha_creacion (fecha_creacion),
-    INDEX idx_fecha_actualizacion (fecha_actualizacion),
-    CONSTRAINT FK_Rol_usua FOREIGN KEY (Rol_usuario) REFERENCES Rol(id)
-);
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,           -- ID único del usuario
+    Tipo_Identificacion VARCHAR(50),                      -- Tipo de documento (CC, TI, Pasaporte)
+    Numero_Identificacion VARCHAR(20) UNIQUE,             -- Número de identificación único
+    Nombres VARCHAR(100) NOT NULL,                        -- Nombres del usuario
+    Apellidos VARCHAR(100) NOT NULL,                      -- Apellidos del usuario
+    Fecha_Nacimiento DATE,                                -- Fecha de nacimiento
+    Lugar_Nacimiento VARCHAR(100),                        -- Ciudad/País de nacimiento
+    Nacionalidad VARCHAR(100),                            -- Nacionalidad del usuario
+    Direccion VARCHAR(250),                               -- Dirección de residencia
+    Ciudad VARCHAR(100),                                  -- Ciudad de residencia
+    Departamento VARCHAR(100),                            -- Departamento/Estado de residencia
+    Telefono VARCHAR(20),                                 -- Teléfono de contacto
+    Correo_Electronico VARCHAR(100) UNIQUE,               -- Correo electrónico único
+    Genero ENUM('Masculino', 'Femenino', 'Otro'),         -- Género del usuario
+    Clave_hash VARCHAR(255) NOT NULL,                     -- Contraseña encriptada
+    Estado_usuario ENUM('A', 'I') DEFAULT 'A',            -- Estado: A(Activo) o I(Inactivo)
+    Foto_Perfil VARCHAR(250),                             -- Ruta de la foto de perfil
+    Rol_usuario INT UNSIGNED,                             -- Rol asignado al usuario (FK a Rol)
+    fecha_creacion DATETIME DEFAULT CURRENT_TIMESTAMP,    -- Fecha de creación del registro
+    fecha_actualizacion DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,  -- Fecha de última actualización
+    usuario_creacion VARCHAR(100),                        -- Usuario que creó el registro
+    usuario_actualizacion VARCHAR(100),                   -- Usuario que actualizó por última vez
+    INDEX idx_estado_usuario (Estado_usuario),            -- Índice para búsquedas por estado
+    INDEX idx_genero_usuario (Genero),                    -- Índice para búsquedas por género
+    INDEX idx_dep_ciudad (Departamento, Ciudad),          -- Índice compuesto para búsquedas por ubicación
+    INDEX idx_rol_usuario (Rol_usuario),                  -- Índice para búsquedas por rol
+    INDEX idx_fecha_creacion (fecha_creacion),            -- Índice para búsquedas por fecha de creación
+    INDEX idx_fecha_actualizacion (fecha_actualizacion),  -- Índice para búsquedas por fecha de actualización
+    CONSTRAINT FK_Rol_usua FOREIGN KEY (Rol_usuario) REFERENCES Rol(id)  -- Relación con tabla Rol
+) ENGINE=InnoDB;
 
--- Tabla Universidad_Convenio
+/*
+ * Tabla de universidades con convenios
+ * Registra las instituciones con las que se tienen acuerdos de intercambio
+ */
 CREATE TABLE Universidad_Convenio (
-    id_convenio INT AUTO_INCREMENT PRIMARY KEY,                            
-    Nombre_Universidad VARCHAR(250) NOT NULL,
-    Fecha_Inicio DATE NOT NULL,
-    Fecha_Fin DATE NOT NULL,
-    Nombre_Convenio VARCHAR(150) NOT NULL,
-    Nombre_Coordinador_Origen VARCHAR(100),
-    Nombre_Coordinador_Destino VARCHAR(100),
-    Tipo_Convenio VARCHAR(50) NOT NULL,
-    Estado_Convenio VARCHAR(50) NOT NULL,
-    Pais VARCHAR(100) NOT NULL,
-    ciudad VARCHAR(250) NOT NULL,
-    id_Documentos BLOB,
-    Nombre_Contacto_Universidad_Destino VARCHAR(100),
-    Telefono_Universidad_Convenio VARCHAR(20),
-    Correo_Universidad_Convenio VARCHAR(100),
-    fecha_creacion DATETIME DEFAULT CURRENT_TIMESTAMP,
-    fecha_actualizacion DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-    usuario_creacion VARCHAR(100),
-    usuario_actualizacion VARCHAR(100),
-    INDEX idx_id_convenio (id_convenio),
-    INDEX idx_tipo_convenio (Tipo_Convenio),
-    INDEX idx_estado_convenio (Estado_Convenio),
-    INDEX idx_pais_uc (Pais),
-    INDEX idx_fecha_creacion (fecha_creacion),
-    INDEX idx_fecha_actualizacion (fecha_actualizacion)
-);
+    id_convenio INT AUTO_INCREMENT PRIMARY KEY,            -- ID único del convenio
+    Nombre_Universidad VARCHAR(250) NOT NULL,             -- Nombre de la universidad
+    Fecha_Inicio DATE NOT NULL,                           -- Fecha de inicio del convenio
+    Fecha_Fin DATE NOT NULL,                              -- Fecha de vencimiento del convenio
+    Nombre_Convenio VARCHAR(150) NOT NULL,                -- Nombre específico del convenio
+    Nombre_Coordinador_Origen VARCHAR(100),               -- Coordinador en nuestra institución
+    Nombre_Coordinador_Destino VARCHAR(100),              -- Coordinador en la universidad externa
+    Tipo_Convenio VARCHAR(50) NOT NULL,                   -- Tipo: Marco, Específico, etc.
+    Estado_Convenio VARCHAR(50) NOT NULL,                 -- Estado: Activo, Vencido, Renovación
+    Pais VARCHAR(100) NOT NULL,                           -- País de la universidad
+    ciudad VARCHAR(250) NOT NULL,                         -- Ciudad de la universidad
+    id_Documentos BLOB,                                   -- Documentos digitalizados del convenio
+    Nombre_Contacto_Universidad_Destino VARCHAR(100),     -- Persona de contacto en la universidad
+    Telefono_Universidad_Convenio VARCHAR(20),            -- Teléfono de contacto
+    Correo_Universidad_Convenio VARCHAR(100),             -- Correo de contacto
+    fecha_creacion DATETIME DEFAULT CURRENT_TIMESTAMP,    -- Fecha de creación del registro
+    fecha_actualizacion DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,  -- Fecha de última actualización
+    usuario_creacion VARCHAR(100),                        -- Usuario que creó el registro
+    usuario_actualizacion VARCHAR(100),                   -- Usuario que actualizó por última vez
+    INDEX idx_id_convenio (id_convenio),                  -- Índice por ID de convenio
+    INDEX idx_tipo_convenio (Tipo_Convenio),              -- Índice por tipo de convenio
+    INDEX idx_estado_convenio (Estado_Convenio),          -- Índice por estado del convenio
+    INDEX idx_pais_uc (Pais),                             -- Índice por país
+    INDEX idx_fecha_creacion (fecha_creacion),            -- Índice por fecha de creación
+    INDEX idx_fecha_actualizacion (fecha_actualizacion)   -- Índice por fecha de actualización
+) ENGINE=InnoDB;
 
--- Tabla Programa_Curricular
+/*
+ * Tabla de programas curriculares
+ * Contiene los programas académicos ofrecidos por la institución
+ */
 CREATE TABLE Programa_Curricular (
-    id_Programa_Curricular INT AUTO_INCREMENT PRIMARY KEY,
-    Nombre_Programa_Curricular VARCHAR(150) NOT NULL,
-    Sede_Programa_Curricular VARCHAR(150) NOT NULL,
-    Facultad_Programa_Curricular VARCHAR(150) NOT NULL,
-    Nombre_Coordinador_Curricular VARCHAR(100),
-    Telefono_Coordinador_Curricular VARCHAR(20),
-    Correo_Coordinador_Curricular VARCHAR(100),
-    fecha_creacion DATETIME DEFAULT CURRENT_TIMESTAMP,
-    fecha_actualizacion DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-    usuario_creacion VARCHAR(100),
-    usuario_actualizacion VARCHAR(100),
-    INDEX idx_id_programa_pc (id_Programa_Curricular),
-    INDEX idx_fecha_creacion (fecha_creacion),
-    INDEX idx_fecha_actualizacion (fecha_actualizacion)
-);
+    id_Programa_Curricular INT AUTO_INCREMENT PRIMARY KEY,  -- ID único del programa
+    Nombre_Programa_Curricular VARCHAR(150) NOT NULL,      -- Nombre completo del programa
+    Sede_Programa_Curricular VARCHAR(150) NOT NULL,        -- Sede donde se ofrece el programa
+    Facultad_Programa_Curricular VARCHAR(150) NOT NULL,    -- Facultad a la que pertenece
+    Nombre_Coordinador_Curricular VARCHAR(100),            -- Nombre del coordinador del programa
+    Telefono_Coordinador_Curricular VARCHAR(20),           -- Teléfono del coordinador
+    Correo_Coordinador_Curricular VARCHAR(100),            -- Correo del coordinador
+    fecha_creacion DATETIME DEFAULT CURRENT_TIMESTAMP,     -- Fecha de creación del registro
+    fecha_actualizacion DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,  -- Fecha de última actualización
+    usuario_creacion VARCHAR(100),                         -- Usuario que creó el registro
+    usuario_actualizacion VARCHAR(100),                    -- Usuario que actualizó por última vez
+    INDEX idx_id_programa_pc (id_Programa_Curricular),     -- Índice por ID de programa
+    INDEX idx_fecha_creacion (fecha_creacion),            -- Índice por fecha de creación
+    INDEX idx_fecha_actualizacion (fecha_actualizacion)   -- Índice por fecha de actualización
+) ENGINE=InnoDB;
 
--- Tabla Convocatoria_Intercambio
+/*
+ * Tabla de convocatorias de intercambio
+ * Registra las oportunidades de movilidad académica disponibles
+ */
 CREATE TABLE Convocatoria_Intercambio (
-    id_Convocatoria INT AUTO_INCREMENT PRIMARY KEY,
-    Nombre_convocatoria VARCHAR(250) NOT NULL,
-    id_Universidad_Convenio INT,
-    Pais VARCHAR(100) NOT NULL,
-    Descripcion_Oferta VARCHAR(200),
-    Fecha_Inicio DATE NOT NULL,
-    Fecha_Fin DATE NOT NULL,
-    id_Programa_Curricular INT,
-    Nombre_Programa_Curricular VARCHAR(250),
-    Financiacion VARCHAR(150),
-    Duracion_Movilidad VARCHAR(100),
-    Requisitos VARCHAR(200),
-    Documentos_Convocatoria VARCHAR(200),
-    Proceso_Seleccion VARCHAR(200),
-    Cronograma VARCHAR(200),
-    Aclaracion_Reclamacion VARCHAR(200),
-    Fecha_Inicio_Programa DATE,
-    Mayor_Informacion VARCHAR(200),
-    Requisitos_Academicos VARCHAR(200),
-    Carta_Aceptacion_Terminos BLOB,
-    fecha_creacion DATETIME DEFAULT CURRENT_TIMESTAMP,
-    fecha_actualizacion DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-    usuario_creacion VARCHAR(100),
-    usuario_actualizacion VARCHAR(100),
-    INDEX idx_id_Universidad_Convenio (id_Universidad_Convenio),
-    INDEX idx_id_programa (id_Programa_Curricular),
-    INDEX idx_pais_ci (Pais),
-    INDEX idx_fecha_creacion (fecha_creacion),
-    INDEX idx_fecha_actualizacion (fecha_actualizacion),
-    FOREIGN KEY (id_Programa_Curricular) REFERENCES Programa_Curricular(id_Programa_Curricular),
-    FOREIGN KEY (id_Universidad_Convenio) REFERENCES Universidad_Convenio(id_convenio)
-);
+    id_Convocatoria INT AUTO_INCREMENT PRIMARY KEY,        -- ID único de la convocatoria
+    Nombre_convocatoria VARCHAR(250) NOT NULL,            -- Nombre descriptivo de la convocatoria
+    id_Universidad_Convenio INT,                          -- Universidad destino (FK)
+    Pais VARCHAR(100) NOT NULL,                           -- País de la universidad destino
+    Descripcion_Oferta VARCHAR(200),                      -- Descripción de la oportunidad
+    Fecha_Inicio DATE NOT NULL,                           -- Fecha de apertura de la convocatoria
+    Fecha_Fin DATE NOT NULL,                              -- Fecha de cierre de la convocatoria
+    id_Programa_Curricular INT,                           -- Programa que puede aplicar (FK)
+    Nombre_Programa_Curricular VARCHAR(250),              -- Nombre del programa (redundante para reportes)
+    Financiacion VARCHAR(150),                            -- Tipo de financiación disponible
+    Duracion_Movilidad VARCHAR(100),                      -- Duración estimada del intercambio
+    Requisitos VARCHAR(200),                              -- Requisitos para aplicar
+    Documentos_Convocatoria VARCHAR(200),                 -- Documentos requeridos
+    Proceso_Seleccion VARCHAR(200),                       -- Descripción del proceso de selección
+    Cronograma VARCHAR(200),                              -- Cronograma del proceso
+    Aclaracion_Reclamacion VARCHAR(200),                  -- Información sobre reclamos
+    Fecha_Inicio_Programa DATE,                           -- Fecha de inicio del programa académico
+    Mayor_Informacion VARCHAR(200),                       -- Información adicional
+    Requisitos_Academicos VARCHAR(200),                   -- Requisitos académicos específicos
+    Carta_Aceptacion_Terminos BLOB,                       -- Documento de términos y condiciones
+    fecha_creacion DATETIME DEFAULT CURRENT_TIMESTAMP,    -- Fecha de creación del registro
+    fecha_actualizacion DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,  -- Fecha de última actualización
+    usuario_creacion VARCHAR(100),                        -- Usuario que creó el registro
+    usuario_actualizacion VARCHAR(100),                   -- Usuario que actualizó por última vez
+    INDEX idx_id_Universidad_Convenio (id_Universidad_Convenio),  -- Índice por universidad
+    INDEX idx_id_programa (id_Programa_Curricular),       -- Índice por programa curricular
+    INDEX idx_pais_ci (Pais),                             -- Índice por país
+    INDEX idx_fecha_creacion (fecha_creacion),            -- Índice por fecha de creación
+    INDEX idx_fecha_actualizacion (fecha_actualizacion),  -- Índice por fecha de actualización
+    FOREIGN KEY (id_Programa_Curricular) REFERENCES Programa_Curricular(id_Programa_Curricular),  -- Relación con Programa
+    FOREIGN KEY (id_Universidad_Convenio) REFERENCES Universidad_Convenio(id_convenio)  -- Relación con Universidad
+) ENGINE=InnoDB;
 
--- Tabla Inscripcion
+/*
+ * Tabla de inscripciones a convocatorias
+ * Registra las aplicaciones de los estudiantes a los programas de intercambio
+ */
 CREATE TABLE Inscripcion (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    id_Usuario INT UNSIGNED,
-    Nombre_Persona_Emergencia VARCHAR(100),
-    Parentesco VARCHAR(50),
-    Telefono VARCHAR(20),
-    Celular VARCHAR(20),
-    Correo VARCHAR(100),
-    id_Programa_Curricular INT,
-    Nombre_Programa_curricular VARCHAR(250),
-    Promedio_Academico DECIMAL(3,2),
-    id_Universidad_Convenio INT,
-    id_Convocatoria_Intercambio INT,
-    Ciudad VARCHAR(100),
-    Facultad_Universidad_Convenio VARCHAR(100),
-    Programa_Universidad_Convenio VARCHAR(100),
-    Modalidad ENUM('Presencial', 'Virtual', 'Híbrida'),
-    Prorroga VARCHAR(50),
-    Fecha_Inicio DATE,
-    Fecha_Fin DATE,
-    Duracion_Meses INT,
-    Documentos_Doble_Titulacion BLOB,
-    estado_inscripcion ENUM('Pendiente', 'Aprobada', 'Rechazada', 'Finalizada') DEFAULT 'Pendiente',
-    fecha_creacion DATETIME DEFAULT CURRENT_TIMESTAMP,
-    fecha_actualizacion DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-    usuario_creacion VARCHAR(100),
-    usuario_actualizacion VARCHAR(100),
-    INDEX idx_id_usuario (id_Usuario),
-    INDEX idx_id_programa (id_Programa_Curricular),
-    INDEX idx_id_convenio (id_Universidad_Convenio),
-    INDEX idx_id_convocatoria (id_Convocatoria_Intercambio),
-    INDEX idx_ciudad (Ciudad),
-    INDEX idx_modalidad (Modalidad),
-    INDEX idx_estado_inscripcion (estado_inscripcion),
-    INDEX idx_fecha_creacion (fecha_creacion),
-    INDEX idx_fecha_actualizacion (fecha_actualizacion),
-    CONSTRAINT fk_inscripcion_usuario FOREIGN KEY (id_Usuario) REFERENCES Usuario(id),
-    CONSTRAINT fk_inscripcion_programa FOREIGN KEY (id_Programa_Curricular) REFERENCES Programa_Curricular(id_Programa_Curricular),
-    CONSTRAINT fk_inscripcion_universidad FOREIGN KEY (id_Universidad_Convenio) REFERENCES Universidad_Convenio(id_convenio),
-    CONSTRAINT fk_inscripcion_convocatoria FOREIGN KEY (id_Convocatoria_Intercambio) REFERENCES Convocatoria_Intercambio(id_Convocatoria)
+    id INT AUTO_INCREMENT PRIMARY KEY,                    -- ID único de la inscripción
+    id_Usuario INT UNSIGNED,                             -- Estudiante que aplica (FK)
+    Nombre_Persona_Emergencia VARCHAR(100),              -- Contacto de emergencia
+    Parentesco VARCHAR(50),                              -- Parentesco con el contacto
+    Telefono VARCHAR(20),                                -- Teléfono de contacto
+    Celular VARCHAR(20),                                 -- Celular de contacto
+    Correo VARCHAR(100),                                 -- Correo de contacto
+    id_Programa_Curricular INT,                          -- Programa actual del estudiante (FK)
+    Nombre_Programa_curricular VARCHAR(250),             -- Nombre del programa (redundante para reportes)
+    Promedio_Academico DECIMAL(3,2),                     -- Promedio académico (formato: 5.00)
+    id_Universidad_Convenio INT,                         -- Universidad destino (FK)
+    id_Convocatoria_Intercambio INT,                     -- Convocatoria a la que aplica (FK)
+    Ciudad VARCHAR(100),                                 -- Ciudad destino
+    Facultad_Universidad_Convenio VARCHAR(100),          -- Facultad en universidad destino
+    Programa_Universidad_Convenio VARCHAR(100),          -- Programa en universidad destino
+    Modalidad ENUM('Presencial', 'Virtual', 'Híbrida'),  -- Modalidad del intercambio
+    Prorroga VARCHAR(50),                                -- Información de prórroga (si aplica)
+    Fecha_Inicio DATE,                                   -- Fecha de inicio del intercambio
+    Fecha_Fin DATE,                                      -- Fecha de finalización
+    Duracion_Meses INT,                                  -- Duración en meses
+    Documentos_Doble_Titulacion BLOB,                    -- Documentos para doble titulación
+    estado_inscripcion ENUM('Pendiente', 'Aprobada', 'Rechazada', 'Finalizada') DEFAULT 'Pendiente',  -- Estado de la aplicación
+    fecha_creacion DATETIME DEFAULT CURRENT_TIMESTAMP,   -- Fecha de creación del registro
+    fecha_actualizacion DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,  -- Fecha de última actualización
+    usuario_creacion VARCHAR(100),                       -- Usuario que creó el registro
+    usuario_actualizacion VARCHAR(100),                  -- Usuario que actualizó por última vez
+    INDEX idx_id_usuario (id_Usuario),                   -- Índice por usuario
+    INDEX idx_id_programa (id_Programa_Curricular),      -- Índice por programa
+    INDEX idx_id_convenio (id_Universidad_Convenio),     -- Índice por universidad destino
+    INDEX idx_id_convocatoria (id_Convocatoria_Intercambio),  -- Índice por convocatoria
+    INDEX idx_ciudad (Ciudad),                           -- Índice por ciudad destino
+    INDEX idx_modalidad (Modalidad),                     -- Índice por modalidad
+    INDEX idx_estado_inscripcion (estado_inscripcion),   -- Índice por estado de inscripción
+    INDEX idx_fecha_creacion (fecha_creacion),           -- Índice por fecha de creación
+    INDEX idx_fecha_actualizacion (fecha_actualizacion), -- Índice por fecha de actualización
+    CONSTRAINT fk_inscripcion_usuario FOREIGN KEY (id_Usuario) REFERENCES Usuario(id),  -- Relación con Usuario
+    CONSTRAINT fk_inscripcion_programa FOREIGN KEY (id_Programa_Curricular) REFERENCES Programa_Curricular(id_Programa_Curricular),  -- Relación con Programa
+    CONSTRAINT fk_inscripcion_universidad FOREIGN KEY (id_Universidad_Convenio) REFERENCES Universidad_Convenio(id_convenio),  -- Relación con Universidad
+    CONSTRAINT fk_inscripcion_convocatoria FOREIGN KEY (id_Convocatoria_Intercambio) REFERENCES Convocatoria_Intercambio(id_Convocatoria)  -- Relación con Convocatoria
 ) ENGINE=InnoDB;
 
--- Tabla Aval_Consejo
+/*
+ * Tabla de avales del consejo
+ * Registra las aprobaciones oficiales para los intercambios
+ */
 CREATE TABLE Aval_Consejo (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    id_Inscripcion INT,
-    id_Usuario INT UNSIGNED,
-    Semestre_Fecha_Inicio DATE,
-    Semestre_Fecha_Fin DATE,
-    id_Universidad_Convenio INT,
-    Fecha_Aval_Consejo DATE,
-    Numero_Acta_Consejo VARCHAR(50),
-    Nombre_Secretaria_Facultad VARCHAR(100),
-    Aval_Consejo BLOB,
-    estado_aval ENUM('Pendiente', 'Aprobado', 'Rechazado') DEFAULT 'Pendiente',
-    fecha_creacion DATETIME DEFAULT CURRENT_TIMESTAMP,
-    fecha_actualizacion DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-    usuario_creacion VARCHAR(100),
-    usuario_actualizacion VARCHAR(100),
-    INDEX idx_id_inscripcion_ac (id_Inscripcion),
-    INDEX idx_id_usuario_ac (id_Usuario),
-    INDEX idx_id_universidad_ac (id_Universidad_Convenio),
-    INDEX idx_estado_aval (estado_aval),
-    INDEX idx_fecha_creacion (fecha_creacion),
-    INDEX idx_fecha_actualizacion (fecha_actualizacion),
-    CONSTRAINT fk_aval_inscripcion FOREIGN KEY (id_Inscripcion) REFERENCES Inscripcion(id) ON DELETE CASCADE,
-    CONSTRAINT fk_aval_usuario FOREIGN KEY (id_Usuario) REFERENCES Usuario(id) ON DELETE SET NULL,
-    CONSTRAINT fk_aval_universidad FOREIGN KEY (id_Universidad_Convenio) REFERENCES Universidad_Convenio(id_convenio) ON DELETE SET NULL
+    id INT AUTO_INCREMENT PRIMARY KEY,                    -- ID único del aval
+    id_Inscripcion INT,                                  -- Inscripción relacionada (FK)
+    id_Usuario INT UNSIGNED,                             -- Usuario que recibe el aval (FK)
+    Semestre_Fecha_Inicio DATE,                          -- Fecha inicio del semestre
+    Semestre_Fecha_Fin DATE,                             -- Fecha fin del semestre
+    id_Universidad_Convenio INT,                         -- Universidad destino (FK)
+    Fecha_Aval_Consejo DATE,                             -- Fecha de aprobación del aval
+    Numero_Acta_Consejo VARCHAR(50),                     -- Número de acta del consejo
+    Nombre_Secretaria_Facultad VARCHAR(100),             -- Secretaria que firma el aval
+    Aval_Consejo BLOB,                                   -- Documento digital del aval
+    estado_aval ENUM('Pendiente', 'Aprobado', 'Rechazado') DEFAULT 'Pendiente',  -- Estado del aval
+    fecha_creacion DATETIME DEFAULT CURRENT_TIMESTAMP,   -- Fecha de creación del registro
+    fecha_actualizacion DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,  -- Fecha de última actualización
+    usuario_creacion VARCHAR(100),                       -- Usuario que creó el registro
+    usuario_actualizacion VARCHAR(100),                  -- Usuario que actualizó por última vez
+    INDEX idx_id_inscripcion_ac (id_Inscripcion),        -- Índice por inscripción
+    INDEX idx_id_usuario_ac (id_Usuario),                -- Índice por usuario
+    INDEX idx_id_universidad_ac (id_Universidad_Convenio),  -- Índice por universidad
+    INDEX idx_estado_aval (estado_aval),                -- Índice por estado del aval
+    INDEX idx_fecha_creacion (fecha_creacion),          -- Índice por fecha de creación
+    INDEX idx_fecha_actualizacion (fecha_actualizacion),  -- Índice por fecha de actualización
+    CONSTRAINT fk_aval_inscripcion FOREIGN KEY (id_Inscripcion) REFERENCES Inscripcion(id) ON DELETE CASCADE,  -- Elimina aval si se borra inscripción
+    CONSTRAINT fk_aval_usuario FOREIGN KEY (id_Usuario) REFERENCES Usuario(id) ON DELETE SET NULL,  -- Set NULL si se borra usuario
+    CONSTRAINT fk_aval_universidad FOREIGN KEY (id_Universidad_Convenio) REFERENCES Universidad_Convenio(id_convenio) ON DELETE SET NULL  -- Set NULL si se borra universidad
 ) ENGINE=InnoDB;
 
--- Tabla Seguimiento_Intercambio
+/*
+ * Tabla de seguimiento de intercambios
+ * Registra el progreso y documentación de los intercambios en curso
+ */
 CREATE TABLE Seguimiento_Intercambio (
-    id_Seguimiento INT AUTO_INCREMENT PRIMARY KEY,
-    id_Usuario INT UNSIGNED,
-    id_Inscripcion INT,
-    Carta_Presentacion LONGBLOB,
-    Carta_Aceptacion LONGBLOB,
-    Peama_Paes BOOLEAN DEFAULT FALSE,
-    Apoyo_Externo BOOLEAN DEFAULT FALSE,
-    Monto_Pesos DECIMAL(12,2),
-    Recibo_Pago LONGBLOB,
-    Copia_Seguro_Medico LONGBLOB,
-    Copia_Formato_Llegada LONGBLOB,
-    Semestre VARCHAR(20),
-    semestre_inicio DATE,
-    semestre_fin DATE,
-    id_convenio_universidad INT,
-    fecha_consejo DATE,
-    numero_acta VARCHAR(50),
-    Nombre_Secretaria VARCHAR(100),
-    documentos_soporte LONGBLOB,
-    estado_seguimiento ENUM('Activo', 'Finalizado', 'Cancelado') DEFAULT 'Activo',
-    fecha_creacion DATETIME DEFAULT CURRENT_TIMESTAMP,
-    fecha_actualizacion DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-    usuario_creacion VARCHAR(100),
-    usuario_actualizacion VARCHAR(100),
-    INDEX idx_id_usuario_si (id_Usuario),
-    INDEX idx_id_inscripcion_si (id_Inscripcion),
-    INDEX idx_id_convenio (id_convenio_universidad),
-    INDEX idx_estado_seguimiento (estado_seguimiento),
-    INDEX idx_fecha_creacion (fecha_creacion),
-    INDEX idx_fecha_actualizacion (fecha_actualizacion),
-    INDEX idx_semestre (Semestre),
-    CONSTRAINT fk_seguimiento_usuario FOREIGN KEY (id_Usuario) REFERENCES Usuario(id) ON DELETE SET NULL,
-    CONSTRAINT fk_seguimiento_inscripcion FOREIGN KEY (id_Inscripcion) REFERENCES Inscripcion(id) ON DELETE CASCADE,
-    CONSTRAINT fk_seguimiento_convenio FOREIGN KEY (id_convenio_universidad) REFERENCES Universidad_Convenio(id_convenio) ON DELETE SET NULL
+    id_Seguimiento INT AUTO_INCREMENT PRIMARY KEY,        -- ID único del seguimiento
+    id_Usuario INT UNSIGNED,                             -- Usuario en intercambio (FK)
+    id_Inscripcion INT,                                  -- Inscripción relacionada (FK)
+    Carta_Presentacion LONGBLOB,                         -- Carta de presentación digital
+    Carta_Aceptacion LONGBLOB,                           -- Carta de aceptación digital
+    Peama_Paes BOOLEAN DEFAULT FALSE,                    -- Indica si es estudiante PEAMA/PAES
+    Apoyo_Externo BOOLEAN DEFAULT FALSE,                 -- Indica si recibe apoyo económico externo
+    Monto_Pesos DECIMAL(12,2),                           -- Monto de apoyo en pesos colombianos
+    Recibo_Pago LONGBLOB,                                -- Recibo de pago digital
+    Copia_Seguro_Medico LONGBLOB,                        -- Copia del seguro médico
+    Copia_Formato_Llegada LONGBLOB,                      -- Formato de llegada digital
+    Semestre VARCHAR(20),                                -- Semestre académico (ej: 2023-2)
+    semestre_inicio DATE,                                -- Fecha de inicio del semestre
+    semestre_fin DATE,                                   -- Fecha de fin del semestre
+    id_convenio_universidad INT,                         -- Universidad convenio (FK)
+    fecha_consejo DATE,                                  -- Fecha de consejo que aprobó
+    numero_acta VARCHAR(50),                             -- Número de acta de aprobación
+    Nombre_Secretaria VARCHAR(100),                      -- Nombre de la secretaria que firmó
+    documentos_soporte LONGBLOB,                         -- Otros documentos soporte
+    estado_seguimiento ENUM('Activo', 'Finalizado', 'Cancelado') DEFAULT 'Activo',  -- Estado del intercambio
+    fecha_creacion DATETIME DEFAULT CURRENT_TIMESTAMP,   -- Fecha de creación del registro
+    fecha_actualizacion DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,  -- Fecha de última actualización
+    usuario_creacion VARCHAR(100),                       -- Usuario que creó el registro
+    usuario_actualizacion VARCHAR(100),                  -- Usuario que actualizó por última vez
+    INDEX idx_id_usuario_si (id_Usuario),                -- Índice por usuario
+    INDEX idx_id_inscripcion_si (id_Inscripcion),        -- Índice por inscripción
+    INDEX idx_id_convenio (id_convenio_universidad),     -- Índice por universidad convenio
+    INDEX idx_estado_seguimiento (estado_seguimiento),   -- Índice por estado de seguimiento
+    INDEX idx_fecha_creacion (fecha_creacion),           -- Índice por fecha de creación
+    INDEX idx_fecha_actualizacion (fecha_actualizacion), -- Índice por fecha de actualización
+    INDEX idx_semestre (Semestre),                       -- Índice por semestre académico
+    CONSTRAINT fk_seguimiento_usuario FOREIGN KEY (id_Usuario) REFERENCES Usuario(id) ON DELETE SET NULL,  -- Set NULL si se borra usuario
+    CONSTRAINT fk_seguimiento_inscripcion FOREIGN KEY (id_Inscripcion) REFERENCES Inscripcion(id) ON DELETE CASCADE,  -- Elimina seguimiento si se borra inscripción
+    CONSTRAINT fk_seguimiento_convenio FOREIGN KEY (id_convenio_universidad) REFERENCES Universidad_Convenio(id_convenio) ON DELETE SET NULL  -- Set NULL si se borra universidad
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
 
 -- Triggers para auditoría
 
