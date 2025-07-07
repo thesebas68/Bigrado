@@ -77,7 +77,7 @@ class Programa_curricular {
     public function consul_General_Programa_Curric() {
         try {
             require_once __DIR__ . "/../Db/conexioDB.php";
-            $consult_General = $conecDB->prepare("SELECT * FROM programa_curricular WHERE estado = 'activo' ORDER BY id DESC");
+            $consult_General = $conecDB->prepare("SELECT * FROM programa_curricular ");
             $consult_General->execute();
             $conecDB = null;
             $lista = $consult_General->fetchAll(PDO::FETCH_ASSOC);
