@@ -53,6 +53,6 @@ if ($resultado === true) {
     $_SESSION['error'] = "No se pudo actualizar el programa curricular. Detalle: " . $resultado->getMessage();
 }
 
-header("Location: ../../../Views/Page/Admin/programas-curriculares.php");
+header("Location:../../../Views/Page/Admin/programas-curriculares.php");
 exit();
 ?>

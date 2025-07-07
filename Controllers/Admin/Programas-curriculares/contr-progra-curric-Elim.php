@@ -13,12 +13,12 @@ $usuario_actualizacion = isset($_SESSION['correo_usuario']) ? $_SESSION['correo_
 
 if (!$id) {
     $_SESSION['error'] = "ID inválido";
-    header("Location: ../../../Views/Page/Admin/programas-curriculares.php");
+    header("Location:../../../Views/Page/Admin/programas-curriculares.php");
     exit();
 }
 
 $model = new Programa_curricular();
-$resultado = $model->elim_Programa_Curric($id, $usuario_actualizacion);
+$resultado = $model->elim_Programa_Curric($id);
 
 if ($resultado === true) {
     $_SESSION['success'] = "Programa curricular eliminado con éxito.";
@@ -26,6 +26,6 @@ if ($resultado === true) {
     $_SESSION['error'] = "No se pudo eliminar el programa curricular. Detalle: " . $resultado->getMessage();
 }
 
-header("Location: ../../../Views/Page/Admin/programas-curriculares.php");
+header("Location:../../../Views/Page/Admin/programas-curriculares.php");
 exit();
 ?>
