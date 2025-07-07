@@ -57,8 +57,13 @@ class Programa_curricular {
     public function elim_Programa_Curric($id) {
         try {
             require_once __DIR__ . "/../Db/conexioDB.php";
-            $eliminar = $conecDB->prepare("DELETE FROM programa_curricular WHERE id = ?");
-            $eliminar->execute([$id]);
+            $sql = "UPDATE Programa_Curricular 
+                SET estado = 'inactivo', 
+                    usuario_actualizacion = ?,
+                    fecha_actualizacion = NOW()
+                WHERE id_Programa_Curricular = ?";
+            $eliminar = $conecDB->prepare($sql);
+            $eliminar->execute([$usuario_actualizacion, $id]);
             $conecDB = null;
             return true;
         } catch (Exception $e) {
@@ -72,7 +77,7 @@ class Programa_curricular {
     public function consul_General_Programa_Curric() {
         try {
             require_once __DIR__ . "/../Db/conexioDB.php";
-            $consult_General = $conecDB->prepare("SELECT * FROM programa_curricular");
+            $consult_General = $conecDB->prepare("SELECT * FROM programa_curricular WHERE estado = 'activo' ORDER BY id DESC");
             $consult_General->execute();
             $conecDB = null;
             $lista = $consult_General->fetchAll(PDO::FETCH_ASSOC);
@@ -87,7 +92,7 @@ class Programa_curricular {
     public function consul_Programa_Curric($id) {
         try {
             require_once __DIR__ . "/../Db/conexioDB.php";
-            $consultar = $conecDB->prepare("SELECT * FROM programa_curricular WHERE id = ?");
+            $consultar = $conecDB->prepare("SELECT * FROM programa_curricular WHERE id_Programa_Curricular = ? AND estado = 'A'");
             $consultar->execute([$id]);
             $conecDB = null;
             return $consultar->fetchAll(PDO::FETCH_ASSOC);
