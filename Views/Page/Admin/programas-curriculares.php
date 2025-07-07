@@ -184,7 +184,7 @@ $programas = $modelo->consul_General_Programa_Curric(); // Trae todos los progra
 
             <div class="form-control">
                 <label class="label"><span class="label-text">Nivel de formación</span></label>
-                <select class="select select-bordered w-full" name="facultadCurri" required>
+                <select class="select select-bordered w-full" name="nivelformacion" required>
                     <option value="" disabled selected>Selecciona</option>
                     <option value="pregrado">Pregrado</option>
                     <option value="posgrado">Posgrado</option>

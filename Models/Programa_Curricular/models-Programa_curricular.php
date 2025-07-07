@@ -5,33 +5,45 @@ class Programa_curricular {
     /**
      * Agrega un nuevo programa curricular a la base de datos
      */
-   public function insert_Programa_Curric($nombre,$sede,$facultad, $coordinador, $telefono, $correo) {
-        try {
-            // require_once "../Db/conexioDB.php";
-            require_once __DIR__ . "/../Db/conexioDB.php";
+   public function insert_Programa_Curric($nombre, $sede, $facultad, $coordinador, $telefono, $correo,$nivel_formacion, $usuario_creacion) {
+    try {
+        require_once __DIR__ . "/../Db/conexioDB.php";
 
-            $sql = "INSERT INTO Programa_Curricular 
-                (Nombre_Programa_Curricular,Sede_Programa_Curricular,Facultad_Programa_Curricular, Nombre_Coordinador_Curricular, Telefono_Coordinador_Curricular, Correo_Coordinador_Curricular) 
-                VALUES (?, ?, ?, ?)";
+        $sql = "INSERT INTO Programa_Curricular
+                (Nombre_Programa_Curricular, Sede_Programa_Curricular, Facultad_Programa_Curricular, 
+                Nombre_Coordinador_Curricular, Telefono_Coordinador_Curricular, 
+                Correo_Coordinador_Curricular, Nivel_formacion, usuario_creacion) 
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
 
-            $insertar = $conecDB->prepare($sql);
-            $insertar->execute([$nombre,$sede,$facultad, $coordinador, $telefono, $correo]);
-
-            return true;
-
+        $insertar = $conecDB->prepare($sql);
+        $insertar->execute([$nombre, $sede, $facultad, $coordinador, $telefono, $correo, $nivel_formacion, $usuario_creacion]);
+        $conecDB = null;
+        return true;
         } catch (PDOException $e) {
             return $e;
         }
     }
 
+
     /**
      * Actualiza un programa existente
      */
-    public function actua_Programa_Curric($id, $nombre,$sede,$facultad, $coordinador, $telefono, $correo) {
+    public function actua_Programa_Curric($id, $nombre,$sede,$facultad, $coordinador, $telefono, $correo,$nivel_formacion,$usuario_actualizacion) {
         try {
             require_once __DIR__ . "/../Db/conexioDB.php";
-            $actualizar = $conecDB->prepare("UPDATE programa_curricular SET Nombre_Programa_Curricular = ?, Sede_Programa_Curricular = ?, Facultad_Programa_Curricular = ?, , Nombre_Coordinador_Curricular = ?, Telefono_Coordinador_Curricular = ?,Correo_Coordinador_Curricular = ? WHERE id = ?");
-            $actualizar->execute([$nombre,$sede,$facultad, $coordinador, $telefono, $correo, $id]);
+           $actualizar = $conecDB->prepare("UPDATE Programa_Curricular 
+                SET Nombre_Programa_Curricular = ?, 
+                    Sede_Programa_Curricular = ?, 
+                    Facultad_Programa_Curricular = ?, 
+                    Nombre_Coordinador_Curricular = ?, 
+                    Telefono_Coordinador_Curricular = ?, 
+                    Correo_Coordinador_Curricular = ?, 
+                    Nivel_formacion = ?, 
+                    usuario_actualizacion = ? 
+                WHERE id_Programa_Curricular = ?");
+
+            $actualizar->execute([$nombre, $sede, $facultad, $coordinador, $telefono, $correo, $nivel_formacion, $usuario_actualizacion, $id]);
+
             $conecDB = null;
             return true;
         } catch (Exception $e) {

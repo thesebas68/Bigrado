@@ -1,9 +1,10 @@
 <?php
 ob_start();
 session_start();
-
 require_once "../../../Models/Programa_Curricular/models-Programa_curricular.php";
 
+$_SESSION['Correo_Electronico'] = $datosUsuario['Correo_Electronico'];
+$_SESSION['Nombre_Rol'] = $datosUsuario['Nombre_Rol'];
 // 1. Validar método POST
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     $_SESSION['error'] = 'Método no permitido';
@@ -11,40 +12,54 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit();
 }
 
-// 2. Validar y sanitizar entradas
 try {
+    // 2. Validar y sanitizar entradas
     $nombrePrograma = filter_input(INPUT_POST, 'programaCurri', FILTER_SANITIZE_STRING);
+    $sedePrograma = filter_input(INPUT_POST, 'sedeCurri', FILTER_SANITIZE_STRING);
+    $facultadPrograma = filter_input(INPUT_POST, 'facultadCurri', FILTER_SANITIZE_STRING);
     $nombreCoordPrograma = filter_input(INPUT_POST, 'coordinadorCurri', FILTER_SANITIZE_STRING);
-    $telefonoCurri = filter_input(INPUT_POST, 'telefonoCurri', FILTER_SANITIZE_EMAIL);
-    $correoCurri = filter_input(INPUT_POST, 'correoCurri', FILTER_SANITIZE_EMAIL);
+    $telefonoCurri = filter_input(INPUT_POST, 'telefonoCurri', FILTER_SANITIZE_STRING);
+    $correoCurri = filter_input(INPUT_POST, 'correoCurri', FILTER_VALIDATE_EMAIL);
+    $nivelformacion = filter_input(INPUT_POST, 'nivelformacion', FILTER_SANITIZE_STRING);
     
-    // Validaciones
-    if (empty($nombrePrograma) || empty($nombreCoordPrograma) || empty($telefonoCurri) || empty($correoCurri)) {
+    
+    // Usuario que hace el registro (desde sesión idealmente)
+    $usuario_creacion = isset($_SESSION['correo_usuario']) ? $_SESSION['correo_usuario'] : 'sistema@autogenerado';
+
+    // 3. Validaciones adicionales
+    if (!$correoCurri) {
+        throw new Exception('El correo electrónico no es válido');
+    }
+
+    if (empty($nombrePrograma) || empty($sedePrograma) || empty($facultadPrograma) || empty($nombreCoordPrograma) || empty($telefonoCurri)|| empty($correoCurri)|| empty($nivelformacion) || empty($usuario_creacion)
+    
+    ) {
         throw new Exception('Todos los campos son obligatorios');
     }
 
-    // 4. Registrar usuario
+    // 4. Registrar programa curricular
     $registro = new Programa_curricular();
-    $resultado = $registro->insert_Programa_Curric($nombrePrograma, $nombreCoordPrograma, $telefonoCurri, $correoCurri);
+    $resultado = $registro->insert_Programa_Curric(
+    $nombrePrograma, $sedePrograma, $facultadPrograma, 
+    $nombreCoordPrograma, $telefonoCurri, $correoCurri, 
+    $nivelformacion, $usuario_creacion
+);
 
-    // 5. Manejar respuesta (versión mejorada)
+
+    // 5. Manejar respuesta
     if ($resultado === true) {
-        // Registro exitoso pero sin datos de usuario (ajusta según tu modelo)
         $_SESSION['registro_exitoso'] = true;
-        header("Location:../../../Views/Page/Admin/programas-curriculares.php");
-        // header("Location: https://google.com");
+        header("Location: ../../../Views/Page/Admin/programas-curriculares.php");
         exit();
-    }
-    else {
-        // Registro fallido
+    } else {
         throw new Exception('No se pudo completar el registro');
     }
 
 } catch (Exception $e) {
+    // 6. Manejo de errores
     error_log('Error en registro: ' . $e->getMessage());
     $_SESSION['error'] = $e->getMessage();
-        header("Location:../../../Views/Page/Admin/programas-curriculares.php");
-        // header("Location: https://developer.mozilla.org/es/docs/Web/HTTP/Reference/Status/302");
+    header("Location: ../../../Views/Page/Admin/programas-curriculares.php");
     exit();
 }
 
