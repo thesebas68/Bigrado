@@ -201,40 +201,40 @@
                         <label class="label">
                             <span class="label-text">Nombre</span>
                         </label>
-                        <input type="text" placeholder="Nombre" class="input input-bordered w-full" required />
+                        <input type="text" placeholder="Nombre" name="nombre" class="input input-bordered w-full" required />
                     </div>
                     <div class="form-control">
                         <label class="label">
                         <span class="label-text">Apellido</span>
                         </label>
-                        <input type="text" placeholder="Apellido" class="input input-bordered w-full" required />
+                        <input type="text" placeholder="Apellido" name="apellido" class="input input-bordered w-full" required />
                     </div>
                 </div>            
                 <div class="form-control">
                     <label class="label">
                         <span class="label-text">Email</span>
                     </label>
-                    <input type="email" placeholder="Email" class="input input-bordered w-full" required />
+                    <input type="email" placeholder="Email" name="correo" class="input input-bordered w-full" required />
                 </div>            
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div class="form-control">
                         <label class="label">
                         <span class="label-text">Contraseña</span>
                         </label>
-                        <input type="password" placeholder="Contraseña" class="input input-bordered w-full" required />
+                        <input type="password" placeholder="Contraseña" name="contrasena" class="input input-bordered w-full" required />
                     </div>
                     <div class="form-control">
                         <label class="label">
                         <span class="label-text">Confirmar Contraseña</span>
                         </label>
-                        <input type="password" placeholder="Confirmar Contraseña" class="input input-bordered w-full" required />
+                        <input type="password" placeholder="Confirmar Contraseña" name="confirmar_contrasena"class="input input-bordered w-full" required />
                     </div>
                 </div>            
                 <div class="form-control">
                     <label class="label">
                         <span class="label-text">Rol</span>
                     </label>
-                    <select class="select select-bordered w-full" required>
+                    <select class="select select-bordered w-full" name="rol" required>
                         <option disabled selected>Seleccione un rol</option>
                         <option>Administrador</option>
                         <option>Profesional</option>
