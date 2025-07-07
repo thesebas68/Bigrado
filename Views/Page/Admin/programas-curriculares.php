@@ -77,6 +77,7 @@ $programas = $modelo->consul_General_Programa_Curric(); // Trae todos los progra
                             <th>Nombre</th>
                             <th>Sede</th>
                             <th>Facultad</th>
+                            <th>Nivel de formación</th>
                             <th>Coordinador</th>
                             <th>Teléfono</th>
                             <th>Correo</th>
@@ -88,6 +89,7 @@ $programas = $modelo->consul_General_Programa_Curric(); // Trae todos los progra
                         <td>Cy Ganderton</td>
                         <td>Cy Ganderton</td>
                         <td>Quality Control Specialist</td>
+                        <td>Pregrado</td>
                         <td>Littel, Schaden and Vandervort</td>
                         <td>Canada</td>
                         <td>12/16/2020</td>
@@ -106,6 +108,7 @@ $programas = $modelo->consul_General_Programa_Curric(); // Trae todos los progra
                         <td>Cy Ganderton</td>
                         <td>Hart Hagerty</td>
                         <td>Desktop Support Technician</td>
+                        <td>Posgrado</td>
                         <td>Zemlak, Daniel and Leannon</td>
                         <td>United States</td>
                         <td>12/5/2020</td>
