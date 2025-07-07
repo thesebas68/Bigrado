@@ -1,10 +1,26 @@
 <!DOCTYPE html>
 <?php
-require_once "../../../Models/Programa_Curricular/models-Programa_curricular.php";// Ajusta según tu estructura
+// Iniciar sesión al principio del archivo
+session_start();
+require_once "../../../Models/Programa_Curricular/models-Programa_curricular.php";
 
 $modelo = new Programa_curricular();
-$programas = $modelo->consul_General_Programa_Curric(); // Trae todos los programas
+$programas = $modelo->consul_General_Programa_Curric(); // Trae todos los programas activos
 
+// Mostrar mensajes de éxito/error
+if (isset($_SESSION['success'])) {
+    $mensajeExito = $_SESSION['success'];
+    unset($_SESSION['success']);
+}
+if (isset($_SESSION['error'])) {
+    $mensajeError = $_SESSION['error'];
+    unset($_SESSION['error']);
+}
+
+// Depuración: Verificar qué datos se están obteniendo
+// echo "<pre>";
+// var_dump($programas);
+// echo "</pre>";
 ?>
 <html lang="es">
 <head>
@@ -14,11 +30,7 @@ $programas = $modelo->consul_General_Programa_Curric(); // Trae todos los progra
     <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
     <link href="https://cdn.jsdelivr.net/npm/daisyui@5/themes.css" rel="stylesheet" type="text/css" />
     <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/uicons-regular-rounded/css/uicons-regular-rounded.css" />
-
-
-
-    <title>Parogramas curriculares</title>
-    
+    <title>Programas curriculares</title>
 </head>
 <body>
 
@@ -33,6 +45,25 @@ $programas = $modelo->consul_General_Programa_Curric(); // Trae todos los progra
 
     <!-- CONTENIDO -->
     <main class="flex-1 px-12 py-8">
+        <!-- Mostrar mensajes -->
+        <?php if (isset($mensajeExito)): ?>
+            <div class="alert alert-success mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" class="stroke-current shrink-0 h-6 w-6" fill="none" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span><?php echo $mensajeExito; ?></span>
+            </div>
+        <?php endif; ?>
+        
+        <?php if (isset($mensajeError)): ?>
+            <div class="alert alert-error mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" class="stroke-current shrink-0 h-6 w-6" fill="none" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span><?php echo $mensajeError; ?></span>
+            </div>
+        <?php endif; ?>
+
         <div class="flex flex-col gap-4">
             <!-- Encabezado de la sección -->
             <div class="flex justify-between items-center">
@@ -41,34 +72,58 @@ $programas = $modelo->consul_General_Programa_Curric(); // Trae todos los progra
                     <p class="text-sm text-gray-500">Crea, edita y gestiona los programas curriculares.</p>
                 </div>
                 <div class="flex justify-end mb-4">
-                    <label for="nuevo-programa" class="btn btn-primary"><i class="fi fi-rr-plus"></i>Nuevo programa</label>
+                    <label for="nuevo-programa" class="btn btn-primary"><i class="fi fi-rr-plus"></i> Nuevo programa</label>
                 </div>
             </div>        
             <!-- Filtros y búsqueda -->
-            <!-- <div class="flex flex-col md:flex-row gap-4 bg-base-100 p-4 rounded-box shadow-sm">
-                <div class="flex-1">
-                    <label class="input input-bordered flex items-center gap-2">
-                        <input type="text" class="grow" placeholder="Buscar..." />
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" class="w-4 h-4 opacity-70">
-                            <path fill-rule="evenodd" d="M9.965 11.026a5 5 0 1 1 1.06-1.06l2.755 2.754a.75.75 0 1 1-1.06 1.06l-2.755-2.754ZM10.5 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0Z" clip-rule="evenodd" />
-                        </svg>
-                    </label>
+            <div>
+                <div class="flex justify-end">
+                    <button id="btn-filtro" onclick="toggleFiltro()" class="btn btn-xs btn-soft btn-primary"><i class="fi fi-rr-filter"></i>Filtro</button> <!-- Botón para mostrar filtros -->
                 </div>
-                <div class="flex gap-2">
-                    <select class="select select-bordered w-full max-w-xs">
-                        <option disabled selected>Filtrar por rol</option>
-                        <option>Administrador</option>
-                        <option>Profesor</option>
-                        <option>Estudiante</option>
-                    </select>
-                    <select class="select select-bordered w-full max-w-xs">
-                        <option disabled selected>Filtrar por estado</option>
-                        <option>Activos</option>
-                        <option>Inactivos</option>
-                        <option>Todos</option>
-                    </select>
+
+                <div id="bloque-filtro" class="hidden transition-all duration-300 ease-in-out">
+                    <div class="flex flex-col md:flex-row gap-4 bg-base-100 p-3 rounded-box shadow-sm">
+                        <div class="flex-1">
+                            <label class="input input-bordered input-xs flex items-center gap-2">
+                                <input type="text" class="grow input-xs" placeholder="Buscar programa..." />
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" class="w-4 h-4 opacity-70">
+                                    <path fill-rule="evenodd" d="M9.965 11.026a5 5 0 1 1 1.06-1.06l2.755 2.754a.75.75 0 1 1-1.06 1.06l-2.755-2.754ZM10.5 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0Z" clip-rule="evenodd" />
+                                </svg>
+                            </label>
+                        </div>
+                        <div class="flex gap-2">
+                            <select class="select select-bordered select-xs w-full max-w-xs">
+                                <option disabled selected>Sede</option>
+                                <option value="bogota">Bogotá</option>
+                                <option value="medellin">Medellín</option>
+                                <option value="manizales">Manizales</option>
+                                <option value="palmira">Palmira</option>
+                                <option value="lapaz">La Paz</option>
+                                <option value="otro">Otro</option>
+                            </select>
+
+                            <select class="select select-bordered select-xs w-full max-w-xs">
+                                <option disabled selected>Facultad</option>
+                                <option value="ingenieria">Ingeniería</option>
+                                <option value="minas">Minas</option>
+                                <option value="ingyarqu">Ingeniería y arquitectura</option>
+                                <option value="ingyadmin">Ingeniería y administración</option>
+                                <option value="ciencias">Ciencias</option>
+                                <option value="otro">Otro</option>
+                            </select>
+
+                            <select class="select select-bordered select-xs w-full max-w-xs">
+                                <option disabled selected>Formación</option>
+                                <option value="pregrado">Pregrado</option>
+                                <option value="posgrado">Posgrado</option>
+                            </select>
+                        </div>
+
+                        <button onclick="cerrarFiltro()" class="btn btn-xs btn-soft btn-error"><i class="fi fi-rr-filter-slash"></i></button> <!-- Botón para ocultar filtros -->
+
+                    </div>
                 </div>
-            </div> -->
+            </div>
             <!-- Tabla de programas -->
             <div class="overflow-x-auto bg-base-100 rounded-box shadow-sm mt-6">
                 <table class="table">
@@ -85,57 +140,52 @@ $programas = $modelo->consul_General_Programa_Curric(); // Trae todos los progra
                         </tr>
                     </thead>
                     <tbody>
-                    <tr>
-                        <td>Cy Ganderton</td>
-                        <td>Cy Ganderton</td>
-                        <td>Quality Control Specialist</td>
-                        <td>Pregrado</td>
-                        <td>Littel, Schaden and Vandervort</td>
-                        <td>Canada</td>
-                        <td>12/16/2020</td>
-                        <td>
-                            <div class="flex gap-2">                                
-                                <div class="flex justify-end">
-                                    <label for="editar-programa" class="btn btn-sm btn-outline btn-info"><i class="fi fi-rr-pencil"></i></label>
-                                </div>                                 
-                                <div class="flex justify-end">
-                                    <label for="eliminar-programa" class="btn btn-sm btn-outline btn-error"><i class="fi fi-rr-trash"></i></label>
-                                </div>
-                            </div>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>Cy Ganderton</td>
-                        <td>Hart Hagerty</td>
-                        <td>Desktop Support Technician</td>
-                        <td>Posgrado</td>
-                        <td>Zemlak, Daniel and Leannon</td>
-                        <td>United States</td>
-                        <td>12/5/2020</td>
-                        <td>
-                            <div class="flex gap-2">                                
-                                <div class="flex justify-end">
-                                    <label for="editar-programa" class="btn btn-sm btn-outline btn-info"><i class="fi fi-rr-pencil"></i></label>
-                                </div>                                
-                                <div class="flex justify-end">
-                                    <label for="eliminar-programa" class="btn btn-sm btn-outline btn-error"><i class="fi fi-rr-trash"></i></label>
-                                </div>
-                            </div>
-                        </td>
-                    </tr>
+                        <?php if (is_array($programas) && count($programas) > 0): ?>
+                            <?php foreach ($programas as $programa): ?>
+                                <tr>
+                                    <td><?php echo htmlspecialchars($programa['Nombre_Programa_Curricular'] ?? ''); ?></td>
+                                    <td><?php echo htmlspecialchars($programa['Sede_Programa_Curricular'] ?? ''); ?></td>
+                                    <td><?php echo htmlspecialchars($programa['Facultad_Programa_Curricular'] ?? ''); ?></td>
+                                    <td><?php echo htmlspecialchars($programa['Nivel_formacion'] ?? ''); ?></td>
+                                    <td><?php echo htmlspecialchars($programa['Nombre_Coordinador_Curricular'] ?? ''); ?></td>
+                                    <td><?php echo htmlspecialchars($programa['Telefono_Coordinador_Curricular'] ?? ''); ?></td>
+                                    <td><?php echo htmlspecialchars($programa['Correo_Coordinador_Curricular'] ?? ''); ?></td>
+                                    <td>
+                                        <div class="flex gap-2">                                
+                                            <div class="flex justify-end">
+                                                <label for="editar-programa-<?php echo $programa['id_Programa_Curricular'] ?? ''; ?>" 
+                                                       class="btn btn-sm btn-outline btn-info">
+                                                    <i class="fi fi-rr-pencil"></i>
+                                                </label>
+                                            </div>                                 
+                                            <div class="flex justify-end">
+                                                <label for="eliminar-programa-<?php echo $programa['id_Programa_Curricular'] ?? ''; ?>" 
+                                                       class="btn btn-sm btn-outline btn-error">
+                                                    <i class="fi fi-rr-trash"></i>
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                            <?php endforeach; ?>
+                        <?php else: ?>
+                            <tr>
+                                <td colspan="8" class="text-center py-4">No hay programas curriculares registrados</td>
+                            </tr>
+                        <?php endif; ?>
                     </tbody>
-
                 </table>
             </div>
         
-        <!-- Paginación -->
-        <div class="flex justify-center">
-            <div class="join">
-                <button class="join-item btn">«</button>
-                <button class="join-item btn btn-active">1</button>
-                <button class="join-item btn">2</button>
-                <button class="join-item btn">3</button>
-                <button class="join-item btn">»</button>
+            <!-- Paginación -->
+            <div class="flex justify-center">
+                <div class="join">
+                    <button class="join-item btn">«</button>
+                    <button class="join-item btn btn-active">1</button>
+                    <button class="join-item btn">2</button>
+                    <button class="join-item btn">3</button>
+                    <button class="join-item btn">»</button>
+                </div>
             </div>
         </div>
     </main>
@@ -215,96 +265,105 @@ $programas = $modelo->consul_General_Programa_Curric(); // Trae todos los progra
     </div>
 </div>
 
-<!-- Modal para editar programa -->
-<input type="checkbox" id="editar-programa" class="modal-toggle"/>
-<div class="modal">
-    <div class="modal-box rounded-xl">
-        <h3 class="font-bold text-lg mb-4">Nuevo programa</h3>
-        <!-- Formulario de registro -->
-        <form class="flex flex-col gap-4" method="POST" action="../../../Controllers/Admin/Programas-curriculares/contr-progra-curric-Reg.php">
-            <div class="form-control">
-                <label class="label"><span class="label-text">Nombre del programa curricular</span></label>
-                <input type="text" class="input input-bordered w-full" name="programaCurri" required />
-            </div>
+<!-- Modales para editar programas (uno por cada programa) -->
+<?php if (is_array($programas) && count($programas) > 0): ?>
+    <?php foreach ($programas as $programa): ?>
+        <!-- Modal para editar programa -->
+        <input type="checkbox" id="editar-programa-<?php echo $programa['id_Programa_Curricular'] ?? ''; ?>" class="modal-toggle"/>
+        <div class="modal">
+            <div class="modal-box rounded-xl">
+                <h3 class="font-bold text-lg mb-4">Editar programa</h3>
+                <!-- Formulario de edición -->
+                <form class="flex flex-col gap-4" method="POST" action="../../../Controllers/Admin/Programas-curriculares/contr-progra-curric-editar.php">
+                    <input type="hidden" name="id" value="<?php echo $programa['id_Programa_Curricular'] ?? ''; ?>">
+                    
+                    <div class="form-control">
+                        <label class="label"><span class="label-text">Nombre del programa curricular</span></label>
+                        <input type="text" class="input input-bordered w-full" name="programa" 
+                               value="<?php echo htmlspecialchars($programa['Nombre_Programa_Curricular'] ?? ''); ?>" required />
+                    </div>
 
-            <div class="form-control">
-                <label class="label"><span class="label-text">Sede del programa curricular</span></label>
-                <select class="select select-bordered w-full" name="sedeCurri" required>
-                    <option value="" disabled selected>Selecciona</option>
-                    <option value="bogota">Bogotá</option>
-                    <option value="medellin">Medellín</option>
-                    <option value="manizales">Manizales</option>
-                    <option value="palmira">Palmira</option>
-                    <option value="lapaz">La Paz</option>
-                    <option value="otro">Otro</option>
-                </select>
-            </div>
+                    <div class="form-control">
+                        <label class="label"><span class="label-text">Sede del programa curricular</span></label>
+                        <select class="select select-bordered w-full" name="sede" required>
+                            <option value="bogota" <?php echo ($programa['Sede_Programa_Curricular'] ?? '') == 'bogota' ? 'selected' : ''; ?>>Bogotá</option>
+                            <option value="medellin" <?php echo ($programa['Sede_Programa_Curricular'] ?? '') == 'medellin' ? 'selected' : ''; ?>>Medellín</option>
+                            <option value="manizales" <?php echo ($programa['Sede_Programa_Curricular'] ?? '') == 'manizales' ? 'selected' : ''; ?>>Manizales</option>
+                            <option value="palmira" <?php echo ($programa['Sede_Programa_Curricular'] ?? '') == 'palmira' ? 'selected' : ''; ?>>Palmira</option>
+                            <option value="lapaz" <?php echo ($programa['Sede_Programa_Curricular'] ?? '') == 'lapaz' ? 'selected' : ''; ?>>La Paz</option>
+                            <option value="otro" <?php echo ($programa['Sede_Programa_Curricular'] ?? '') == 'otro' ? 'selected' : ''; ?>>Otro</option>
+                        </select>
+                    </div>
 
-            <div class="form-control">
-                <label class="label"><span class="label-text">Facultad del programa curricular</span></label>
-                <select class="select select-bordered w-full" name="facultadCurri" required>
-                    <option value="" disabled selected>Selecciona</option>
-                    <option value="ingenieria">Ingeniería</option>
-                    <option value="minas">Minas</option>
-                    <option value="ingyarqu">Ingeniería y arquitectura</option>
-                    <option value="ingyadmin">Ingeniería y administración</option>
-                    <option value="ciencias">Ciencias</option>
-                    <option value="otro">Otro</option>
-                </select>
-            </div>
+                    <div class="form-control">
+                        <label class="label"><span class="label-text">Facultad del programa curricular</span></label>
+                        <select class="select select-bordered w-full" name="facultad" required>
+                            <option value="ingenieria" <?php echo ($programa['Facultad_Programa_Curricular'] ?? '') == 'ingenieria' ? 'selected' : ''; ?>>Ingeniería</option>
+                            <option value="minas" <?php echo ($programa['Facultad_Programa_Curricular'] ?? '') == 'minas' ? 'selected' : ''; ?>>Minas</option>
+                            <option value="ingyarqu" <?php echo ($programa['Facultad_Programa_Curricular'] ?? '') == 'ingyarqu' ? 'selected' : ''; ?>>Ingeniería y arquitectura</option>
+                            <option value="ingyadmin" <?php echo ($programa['Facultad_Programa_Curricular'] ?? '') == 'ingyadmin' ? 'selected' : ''; ?>>Ingeniería y administración</option>
+                            <option value="ciencias" <?php echo ($programa['Facultad_Programa_Curricular'] ?? '') == 'ciencias' ? 'selected' : ''; ?>>Ciencias</option>
+                            <option value="otro" <?php echo ($programa['Facultad_Programa_Curricular'] ?? '') == 'otro' ? 'selected' : ''; ?>>Otro</option>
+                        </select>
+                    </div>
 
-            <div class="form-control">
-                <label class="label"><span class="label-text">Nivel de formación</span></label>
-                <select class="select select-bordered w-full" name="facultadCurri" required>
-                    <option value="" disabled selected>Selecciona</option>
-                    <option value="pregrado">Pregrado</option>
-                    <option value="posgrado">Posgrado</option>
-                </select>
-            </div>
+                    <div class="form-control">
+                        <label class="label"><span class="label-text">Nivel de formación</span></label>
+                        <select class="select select-bordered w-full" name="nivelformacion" required>
+                            <option value="pregrado" <?php echo ($programa['Nivel_formacion'] ?? '') == 'pregrado' ? 'selected' : ''; ?>>Pregrado</option>
+                            <option value="posgrado" <?php echo ($programa['Nivel_formacion'] ?? '') == 'posgrado' ? 'selected' : ''; ?>>Posgrado</option>
+                        </select>
+                    </div>
 
-            <div class="form-control">
-                <label class="label"><span class="label-text">Nombre del coordinador curricular</span></label>
-                <input type="text" class="input input-bordered w-full" name="coordinadorCurri" required />
-            </div>
+                    <div class="form-control">
+                        <label class="label"><span class="label-text">Nombre del coordinador curricular</span></label>
+                        <input type="text" class="input input-bordered w-full" name="coordinador" 
+                               value="<?php echo htmlspecialchars($programa['Nombre_Coordinador_Curricular'] ?? ''); ?>" required />
+                    </div>
 
-            <div class="form-control">
-                <label class="label"><span class="label-text">Teléfono del coordinador curricular</span></label>
-                <input type="text" class="input input-bordered w-full" name="telefonoCurri" required />
-            </div>
+                    <div class="form-control">
+                        <label class="label"><span class="label-text">Teléfono del coordinador curricular</span></label>
+                        <input type="text" class="input input-bordered w-full" name="telefono" 
+                               value="<?php echo htmlspecialchars($programa['Telefono_Coordinador_Curricular'] ?? ''); ?>" required />
+                    </div>
 
-            <div class="form-control">
-                <label class="label"><span class="label-text">Correo del coordinador curricular</span></label>
-                <input type="email" class="input input-bordered w-full" name="correoCurri" required />
-            </div>
+                    <div class="form-control">
+                        <label class="label"><span class="label-text">Correo del coordinador curricular</span></label>
+                        <input type="email" class="input input-bordered w-full" name="correo" 
+                               value="<?php echo htmlspecialchars($programa['Correo_Coordinador_Curricular'] ?? ''); ?>" required />
+                    </div>
 
-            <!-- Botones del modal -->
-            <div class="flex justify-end gap-2 mt-4">
-                <label for="editar-programa" class="btn btn-outline">Cancelar</label>
-                <button type="submit" class="btn btn-primary">Editar programa</button>
+                    <!-- Botones del modal -->
+                    <div class="flex justify-end gap-2 mt-4">
+                        <label for="editar-programa-<?php echo $programa['id_Programa_Curricular'] ?? ''; ?>" class="btn btn-outline">Cancelar</label>
+                        <button type="submit" class="btn btn-primary">Guardar cambios</button>
+                    </div>
+                </form>
             </div>
-        </form>
-    </div>
-</div>
-
-<!-- Modal para eliminar programa -->
-<input type="checkbox" id="eliminar-programa" class="modal-toggle"/>
-<div class="modal">
-    <div class="modal-box rounded-xl">
-        <h3 class="font-bold text-lg mb-4">Eliminar programa</h3>
-        <div class="py-4">
-            <p>¿Estás seguro que deseas eliminar este programa?</p>
-            <p class="text-sm text-error mt-2">Esta acción no se puede deshacer y todos los datos del programa serán eliminados.</p>
         </div>
-        <div class="flex justify-end gap-2 mt-4">
-            <label for="eliminar-programa" class="btn btn-outline">Cancelar</label>
-            <button type="submit" class="btn btn-error">Eliminar programa</button>
+
+        <!-- Modal para eliminar programa -->
+        <input type="checkbox" id="eliminar-programa-<?php echo $programa['id_Programa_Curricular'] ?? ''; ?>" class="modal-toggle"/>
+        <div class="modal">
+            <div class="modal-box rounded-xl">
+                <h3 class="font-bold text-lg mb-4">Eliminar programa</h3>
+                <div class="py-4">
+                    <p>¿Estás seguro que deseas eliminar el programa "<?php echo htmlspecialchars($programa['Nombre_Programa_Curricular'] ?? ''); ?>"?</p>
+                    <p class="text-sm text-error mt-2">Esta acción no se puede deshacer.</p>
+                </div>
+                <form method="POST" action="../../../Controllers/Admin/Programas-curriculares/contr-progra-curric-Elim.php">
+                    <input type="hidden" name="id" value="<?php echo $programa['id_Programa_Curricular'] ?? ''; ?>">
+                    <div class="flex justify-end gap-2 mt-4">
+                        <label for="eliminar-programa-<?php echo $programa['id_Programa_Curricular'] ?? ''; ?>" class="btn btn-outline">Cancelar</label>
+                        <button type="submit" class="btn btn-error">Eliminar programa</button>
+                    </div>
+                </form>
+            </div>
         </div>
-    </div>
-</div>
+    <?php endforeach; ?>
+<?php endif; ?>
 
 <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-
-
-
+<script src="../../Js/filtrobusqueda.js"></script>
 </body>
 </html>
