@@ -41,6 +41,13 @@ CREATE TABLE Rol (
     INDEX idx_fecha_actualizacion (fecha_actualizacion)   -- Índice para búsquedas por fecha de actualización
 ) ENGINE=InnoDB;
 
+
+INSERT INTO Rol (Nombre_Rol, Descripcion, Estado_Rol, usuario_creacion) VALUES 
+('Administrador', 'Acceso total al sistema', 'A', 'admin'),
+('Coordinador', 'Gestiona programas y convocatorias', 'A', 'admin'),
+('Estudiante', 'Usuario estudiante que aplica a intercambios', 'A', 'admin');
+
+
 /*
  * Tabla de usuarios del sistema
  * Contiene toda la información de las personas que interactúan con el sistema
