@@ -225,7 +225,7 @@
                         <label class="label">
                         <span class="label-text">Numero de Documento</span>
                         </label>
-                        <input type="number" placeholder="Numero de Documento" name="numero de documento" class="input input-bordered w-full" required />
+                        <input type="number" placeholder="Numero de Documento" name="numero_documento" class="input input-bordered w-full" required />
                     </div>
                 </div>            
                 <div class="form-control">

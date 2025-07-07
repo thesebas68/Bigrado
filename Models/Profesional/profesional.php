@@ -8,7 +8,7 @@ class crear_usuario {
             include_once '../../Models/Db/conexioDB.php'; 
             // Encriptar la contraseña
             $hash_contraseña = password_hash($contraseña, PASSWORD_BCRYPT);
-            $insertar = $conecDB->prepare("INSERT INTO Usuario (Nombres, Apellidos, Tipo_Identificacion, Numero_Identificacion, Correo_Electronico, Clave, Rol_usuario) VALUES (?, ?, ?, ?, ?)");
+            $insertar = $conecDB->prepare("INSERT INTO Usuario (Nombres, Apellidos, Tipo_Identificacion, Numero_Identificacion, Correo_Electronico, Clave, Rol_usuario) VALUES (?, ?, ?, ?, ?, ?, ?)");
             $insertar->execute([$nombre, $apellido,$tipo_documento,$numero_documento, $correo, $hash_contraseña, $rol]);
             $conecDB = null;
             return true;
