@@ -180,6 +180,15 @@ $programas = $modelo->consul_General_Programa_Curric(); // Trae todos los progra
             </div>
 
             <div class="form-control">
+                <label class="label"><span class="label-text">Nivel de formación</span></label>
+                <select class="select select-bordered w-full" name="facultadCurri" required>
+                    <option value="" disabled selected>Selecciona</option>
+                    <option value="pregrado">Pregrado</option>
+                    <option value="posgrado">Posgrado</option>
+                </select>
+            </div>
+
+            <div class="form-control">
                 <label class="label"><span class="label-text">Nombre del coordinador curricular</span></label>
                 <input type="text" class="input input-bordered w-full" name="coordinadorCurri" required />
             </div>
@@ -238,6 +247,15 @@ $programas = $modelo->consul_General_Programa_Curric(); // Trae todos los progra
                     <option value="ingyadmin">Ingeniería y administración</option>
                     <option value="ciencias">Ciencias</option>
                     <option value="otro">Otro</option>
+                </select>
+            </div>
+
+            <div class="form-control">
+                <label class="label"><span class="label-text">Nivel de formación</span></label>
+                <select class="select select-bordered w-full" name="facultadCurri" required>
+                    <option value="" disabled selected>Selecciona</option>
+                    <option value="pregrado">Pregrado</option>
+                    <option value="posgrado">Posgrado</option>
                 </select>
             </div>
 
