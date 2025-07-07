@@ -98,50 +98,75 @@
                                     <button class="btn btn-sm btn-outline btn-warning" onclick="document.getElementById('modal-desactivar').showModal()">
                                         <i class="fi fi-rr-ban"></i>
                                     </button>
-                                    <button class="btn btn-sm btn-outline btn-error" onclick="document.getElementById('modal-eliminar').showModal()">
+                                    <!-- <button class="btn btn-sm btn-outline btn-error" onclick="document.getElementById('modal-eliminar').showModal()">
                                         <i class="fi fi-rr-trash"></i>
-                                    </button>
+                                    </button> -->
                                 </div>
                             </td>
-                        </tr>                        
-                        <!-- Más filas de ejemplo -->
+                        </tr> 
+                        
                         <tr>
-                            <td>2</td>
-                            <td>Carlos López</td>
-                            <td>carlos@ejemplo.com</td>
-                            <td><span class="badge badge-secondary">Profesor</span></td>
+                            <td>1</td>
+                            <td>
+                                <div class="flex items-center gap-3">
+                                    <div class="avatar">
+                                    <div class="w-10 rounded-full">
+                                        <img src="https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp" alt="Avatar" />
+                                    </div>
+                                    </div>
+                                    <div>
+                                    <div class="font-bold">María González</div>
+                                    <div class="text-sm opacity-50">maria@ejemplo.com</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>maria@ejemplo.com</td>
+                            <td><span class="badge badge-primary">Administrador</span></td>
                             <td><span class="badge badge-success">Activo</span></td>
                             <td>
-                            <div class="flex gap-2">
-                                <button class="btn btn-sm btn-outline btn-info">
-                                    <i class="fi fi-rr-pencil"></i>
-                                </button>
-                                <button class="btn btn-sm btn-outline btn-warning">
-                                    <i class="fi fi-rr-ban"></i>
-                                </button>
-                                <button class="btn btn-sm btn-outline btn-error">
-                                    <i class="fi fi-rr-trash"></i>
-                                </button>
-                            </div>
-                            </td>
-                        </tr>                
-                        <tr>
-                            <td>3</td>
-                            <td>Ana Martínez</td>
-                            <td>ana@ejemplo.com</td>
-                            <td><span class="badge badge-accent">Estudiante</span></td>
-                            <td><span class="badge badge-error">Inactivo</span></td>
-                            <td>
                                 <div class="flex gap-2">
-                                    <button class="btn btn-sm btn-outline btn-info">
+                                    <button class="btn btn-sm btn-outline btn-info" onclick="document.getElementById('modal-editar').showModal()">
                                         <i class="fi fi-rr-pencil"></i>
                                     </button>
-                                    <button class="btn btn-sm btn-outline btn-success">
-                                        <i class="fi fi-rr-check"></i>
+                                    <button class="btn btn-sm btn-outline btn-warning" onclick="document.getElementById('modal-desactivar').showModal()">
+                                        <i class="fi fi-rr-ban"></i>
                                     </button>
-                                    <button class="btn btn-sm btn-outline btn-error">
+                                    <!-- <button class="btn btn-sm btn-outline btn-error" onclick="document.getElementById('modal-eliminar').showModal()">
                                         <i class="fi fi-rr-trash"></i>
+                                    </button> -->
+                                </div>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>1</td>
+                            <td>
+                                <div class="flex items-center gap-3">
+                                    <div class="avatar">
+                                    <div class="w-10 rounded-full">
+                                        <img src="https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp" alt="Avatar" />
+                                    </div>
+                                    </div>
+                                    <div>
+                                    <div class="font-bold">María González</div>
+                                    <div class="text-sm opacity-50">maria@ejemplo.com</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>maria@ejemplo.com</td>
+                            <td><span class="badge badge-primary">Administrador</span></td>
+                            <td><span class="badge badge-success">Activo</span></td>
+                            <td>
+                                <div class="flex gap-2">
+                                    <button class="btn btn-sm btn-outline btn-info" onclick="document.getElementById('modal-editar').showModal()">
+                                        <i class="fi fi-rr-pencil"></i>
                                     </button>
+                                    <button class="btn btn-sm btn-outline btn-warning" onclick="document.getElementById('modal-desactivar').showModal()">
+                                        <i class="fi fi-rr-ban"></i>
+                                    </button>
+                                    <!-- <button class="btn btn-sm btn-outline btn-error" onclick="document.getElementById('modal-eliminar').showModal()">
+                                        <i class="fi fi-rr-trash"></i>
+                                    </button> -->
                                 </div>
                             </td>
                         </tr>
@@ -228,8 +253,6 @@
                     </form>
                         <button class="btn btn-primary">Guardar</button>
                 </div>
-                <label for="nuevo-programa-modal" class="btn btn-outline">Cancelar</label>
-                <button type="submit" class="btn btn-primary">Crear programa</button>
             </form>
         </div>
         
