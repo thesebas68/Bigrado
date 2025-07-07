@@ -5,12 +5,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $nombre = $_POST['nombre'];
     $apellido = $_POST['apellido'];
     $correo = $_POST['correo'];
-    $contraseña = $_POST['contraseña'];
-    $confirmar_contraseña = $_POST['confirmar_contraseña'];
+    $contrasena = $_POST['contrasena'];
+    $confirmar_contrasena = $_POST['confirmar_contraseña'];
     $rol = $_POST['rol']; // Ej: Administrador, Profesional, Estudiante
 
     // Validar contraseñas
-    if ($contraseña !== $confirmar_contraseña) {
+    if ($contrasena !== $confirmar_contrasena) {
         echo "<script>
             alert('Las contraseñas no coinciden');
             location.href='../../Views/Page/Profesional/inicio_profesional.php';
@@ -31,12 +31,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         echo "<script>
             alert('Rol no válido');
             location.href='../../Views/Page/Profesional/inicio_profesional.php';
-        </script>";
+            </script>";
         exit();
     }
 
     $registrar = new crear_usuario();
-    $respuesta = $registrar->registrar($nombre, $apellido, $correo, $contraseña, $rol, null);
+    $respuesta = $registrar->registrar($nombre, $apellido, $correo, $contrasena, $id_rol);
+
 
     if ($respuesta instanceof Exception) {
         if ($respuesta->getCode() == 23000) {
