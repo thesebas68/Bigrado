@@ -6,7 +6,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $apellido = $_POST['apellido'];
     $correo = $_POST['correo'];
     $contrasena = $_POST['contrasena'];
-    $confirmar_contrasena = $_POST['confirmar_contraseña'];
+    $confirmar_contrasena = $_POST['confirmar_contrasena'];
     $rol = $_POST['rol']; // Ej: Administrador, Profesional, Estudiante
 
     // Validar contraseñas
