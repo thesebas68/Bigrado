@@ -213,7 +213,7 @@
                         <label class="label">
                         <span class="label-text">Numero de Documento</span>
                         </label>
-                        <select name="documento" class="select select-bordered w-full" required>
+                        <select name="tipo_documento" class="select select-bordered w-full" required>
                             <option disabled selected>Seleccione un tipo de documento</option>
                             <option value="Cédula de Ciudadanía">Cédula de Ciudadanía</option>
                             <option value="Cédula de Extranjería">Cédula de Extranjería</option>

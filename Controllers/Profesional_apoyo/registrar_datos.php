@@ -4,6 +4,7 @@ include_once '../../Models/Profesional/profesional.php';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $nombre = $_POST['nombre'];
     $apellido = $_POST['apellido'];
+    $tipo_documento = $_POST['tipo_documento']; 
     $numero_documento = $_POST['numero_documento'];
     $correo = $_POST['correo'];
     $contrasena = $_POST['contrasena'];
@@ -37,7 +38,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     $registrar = new crear_usuario();
-    $respuesta = $registrar->registrar($nombre, $apellido, $correo, $contrasena, $id_rol);
+    $respuesta = $registrar->registrar($nombre, $apellido, $tipo_documento, $numero_documento, $correo, $contrasena, $id_rol);
 
 
     if ($respuesta instanceof Exception) {
