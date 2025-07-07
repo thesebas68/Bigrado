@@ -195,7 +195,7 @@
     <div class="modal-box max-w-2xl">
         <h3 class="font-bold text-lg">Crear nuevo usuario</h3>
         <div class="py-4">
-            <form class="space-y-4">
+            <form action="../../../Controllers/Profesional_apoyo/registrar_datos.php" method="POST" class="space-y-4">
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div class="form-control">
                         <label class="label">
