@@ -121,6 +121,7 @@ CREATE TABLE Programa_Curricular (
     Nombre_Coordinador_Curricular VARCHAR(100),            -- Nombre del coordinador del programa
     Telefono_Coordinador_Curricular VARCHAR(20),           -- Teléfono del coordinador
     Correo_Coordinador_Curricular VARCHAR(100),            -- Correo del coordinador
+    Nivel_formacion VARCHAR(100),
     fecha_creacion DATETIME DEFAULT CURRENT_TIMESTAMP,     -- Fecha de creación del registro
     fecha_actualizacion DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,  -- Fecha de última actualización
     usuario_creacion VARCHAR(100),                         -- Usuario que creó el registro
