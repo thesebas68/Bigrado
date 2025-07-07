@@ -209,6 +209,24 @@
                         </label>
                         <input type="text" placeholder="Apellido" name="apellido" class="input input-bordered w-full" required />
                     </div>
+                    <div class="form-control">
+                        <label class="label">
+                        <span class="label-text">Numero de Documento</span>
+                        </label>
+                        <select name="documento" class="select select-bordered w-full" required>
+                            <option disabled selected>Seleccione un tipo de documento</option>
+                            <option value="Cédula de Ciudadanía">Cédula de Ciudadanía</option>
+                            <option value="Cédula de Extranjería">Cédula de Extranjería</option>
+                            <option value="Tarjeta de Identidad">Tarjeta de Identidad</option>
+                            <option value="Pasaporte">Pasaporte</option>
+                        </select>
+                    </div>
+                    <div class="form-control">
+                        <label class="label">
+                        <span class="label-text">Numero de Documento</span>
+                        </label>
+                        <input type="number" placeholder="Numero de Documento" name="numero de documento" class="input input-bordered w-full" required />
+                    </div>
                 </div>            
                 <div class="form-control">
                     <label class="label">

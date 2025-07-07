@@ -4,6 +4,7 @@ include_once '../../Models/Profesional/profesional.php';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $nombre = $_POST['nombre'];
     $apellido = $_POST['apellido'];
+    $numero_documento = $_POST['numero_documento'];
     $correo = $_POST['correo'];
     $contrasena = $_POST['contrasena'];
     $confirmar_contrasena = $_POST['confirmar_contrasena'];
