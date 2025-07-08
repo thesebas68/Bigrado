@@ -67,7 +67,7 @@ try {
         if ($_SESSION["Rol_usuario"] == 1 && $_SESSION["Estado_usuario"] == "A") {
             header("Location: ../../Views/Page/Admin/inicio.php");
         } elseif ($_SESSION["Rol_usuario"] == 2 && $_SESSION["Estado_usuario"] == "A") {
-            header("Location: ../../Views/Page/Profesional/Profesional.php");
+            header("Location: ../../Views/Page/Profesional/inicio_profesional.php");
         } else {
             header("Location: ../../Views/Page/estudiante/estudiante.html");
         }
