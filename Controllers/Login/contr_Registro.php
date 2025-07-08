@@ -44,7 +44,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
             $_SESSION['tipo'] = "exito";
             // Redirigir a la página de inicio de sesión
             header("Location:../../Views/Page/Login/login.php");
-            //header("Location: https://google.com");
+            
             exit();
         }
         else {
