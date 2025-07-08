@@ -66,7 +66,7 @@ if (isset($_SESSION['error'])) {
 
         <div class="flex flex-col gap-4">
             <!-- Encabezado de la sección -->
-            <div class="flex justify-between items-center">
+            <div class="flex justify-between items-center mb-4">
                 <div>
                     <h1 class="text-2xl font-bold mb-3">Programas curriculares</h1>
                     <p class="text-sm text-gray-500">Crea, edita y gestiona los programas curriculares.</p>
@@ -125,7 +125,7 @@ if (isset($_SESSION['error'])) {
                 </div>
             </div>
             <!-- Tabla de programas -->
-            <div class="overflow-x-auto bg-base-100 rounded-box shadow-sm mt-6">
+            <div class="overflow-x-auto bg-base-100 rounded-box shadow-sm">
                 <table class="table">
                     <thead>
                         <tr>
@@ -197,7 +197,7 @@ if (isset($_SESSION['error'])) {
 <!-- Modal para crear programa -->
 <input type="checkbox" id="nuevo-programa" class="modal-toggle"/>
 <div class="modal">
-    <div class="modal-box rounded-xl">
+    <div class="modal-box rounded-xl max-h-[85vh] overflow-y-auto">
         <h3 class="font-bold text-lg mb-4">Nuevo programa</h3>
         <!-- Formulario de registro -->
         <form class="flex flex-col gap-4" method="POST" action="../../../Controllers/Admin/Programas-curriculares/contr-progra-curric-Reg.php">
@@ -258,7 +258,7 @@ if (isset($_SESSION['error'])) {
 
             <!-- Botones del modal -->
             <div class="flex justify-end gap-2 mt-4">
-                <label for="nuevo-programa" class="btn btn-outline">Cancelar</label>
+                <label for="nuevo-programa" class="btn">Cancelar</label>
                 <button type="submit" class="btn btn-primary">Crear programa</button>
             </div>
         </form>
@@ -335,7 +335,7 @@ if (isset($_SESSION['error'])) {
 
                     <!-- Botones del modal -->
                     <div class="flex justify-end gap-2 mt-4">
-                        <label for="editar-programa-<?php echo $programa['id_Programa_Curricular'] ?? ''; ?>" class="btn btn-outline">Cancelar</label>
+                        <label for="editar-programa-<?php echo $programa['id_Programa_Curricular'] ?? ''; ?>" class="btn">Cancelar</label>
                         <button type="submit" class="btn btn-primary">Guardar cambios</button>
                     </div>
                 </form>
@@ -348,13 +348,13 @@ if (isset($_SESSION['error'])) {
             <div class="modal-box rounded-xl">
                 <h3 class="font-bold text-lg mb-4">Eliminar programa</h3>
                 <div class="py-4">
-                    <p>¿Estás seguro que deseas eliminar el programa "<?php echo htmlspecialchars($programa['Nombre_Programa_Curricular'] ?? ''); ?>"?</p>
+                    <p>¿Estás seguro que deseas eliminar el programa de <?php echo htmlspecialchars($programa['Nombre_Programa_Curricular'] ?? ''); ?>?</p>
                     <p class="text-sm text-error mt-2">Esta acción no se puede deshacer.</p>
                 </div>
                 <form method="POST" action="../../../Controllers/Admin/Programas-curriculares/contr-progra-curric-Elim.php">
                     <input type="hidden" name="id" value="<?php echo $programa['id_Programa_Curricular'] ?? ''; ?>">
                     <div class="flex justify-end gap-2 mt-4">
-                        <label for="eliminar-programa-<?php echo $programa['id_Programa_Curricular'] ?? ''; ?>" class="btn btn-outline">Cancelar</label>
+                        <label for="eliminar-programa-<?php echo $programa['id_Programa_Curricular'] ?? ''; ?>" class="btn">Cancelar</label>
                         <button type="submit" class="btn btn-error">Eliminar programa</button>
                     </div>
                 </form>
