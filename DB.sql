@@ -75,6 +75,9 @@ CREATE TABLE Usuario (
     fecha_actualizacion DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,  -- Fecha de última actualización
     usuario_creacion VARCHAR(100),                        -- Usuario que creó el registro
     usuario_actualizacion VARCHAR(100),                   -- Usuario que actualizó por última vez
+    token_recuperacion VARCHAR(255) DEFAULT NULL,
+    token_expiracion DATETIME DEFAULT NULL,
+    INDEX idx_token_recuperacion (token_recuperacion),          -- Índice para búsquedas por token de recuperación
     INDEX idx_estado_usuario (Estado_usuario),            -- Índice para búsquedas por estado
     INDEX idx_genero_usuario (Genero),                    -- Índice para búsquedas por género
     INDEX idx_dep_ciudad (Departamento, Ciudad),          -- Índice compuesto para búsquedas por ubicación
