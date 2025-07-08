@@ -1,13 +1,19 @@
 <?php
+
+// =======================================================
+// INCLUSIÓN DEL MODELO Y OBTENCIÓN DE USUARIOS
+// =======================================================
 include_once '../../../Models/Profesional/profesional.php';
 $usuario = new crear_usuario();
-$listaUsuarios = $usuario->obtenerTodosLosUsuarios(); // Este método debes agregarlo si no lo tienes
+$listaUsuarios = $usuario->obtenerTodosLosUsuarios();
 ?>
 
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <!-- METADATOS Y ESTILOS PRINCIPALES -->
+    <!-- ===================================================
+         METADATOS Y ESTILOS PRINCIPALES
+    =================================================== -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" href="../../Img/lOGO-BIGRADO_AZUL.png" type="image/x-icon">
@@ -18,21 +24,31 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios(); // Este método debes agre
 </head>
 <body>
 
-<!-- CONTENEDOR PRINCIPAL CON SIDEBAR Y CONTENIDO -->
+<!-- ===================================================
+     CONTENEDOR PRINCIPAL CON SIDEBAR Y CONTENIDO
+=================================================== -->
 <div class="drawer lg:drawer-open">
     <input id="drawer-toggle" type="checkbox" class="drawer-toggle" />
 
-    <!-- CONTENIDO PRINCIPAL -->
+    <!-- ===============================================
+         CONTENIDO PRINCIPAL
+    =============================================== -->
     <div class="drawer-content flex flex-col bg-base-200 min-h-screen">
 
-        <!-- HEADER SUPERIOR -->
+        <!-- ===========================================
+             HEADER SUPERIOR
+        ============================================ -->
         <?php include ("topbar_profesional.php") ?>
 
-        <!-- SECCIÓN PRINCIPAL -->
+        <!-- ===========================================
+             SECCIÓN PRINCIPAL
+        ============================================ -->
         <main class="flex-1 p-4">
             <div class="flex flex-col gap-4">
 
-                <!-- ENCABEZADO DE LA SECCIÓN -->
+                <!-- ===================================
+                     ENCABEZADO DE LA SECCIÓN
+                =================================== -->
                 <div class="flex justify-between items-center">
                     <h1 class="text-2xl font-bold">Bienvenido [Nombre]</h1>
                     <button class="btn btn-primary" onclick="document.getElementById('modal-crear').showModal()">
@@ -41,7 +57,9 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios(); // Este método debes agre
                     </button>
                 </div>        
 
-                <!-- FILTROS Y BÚSQUEDA -->
+                <!-- ===================================
+                     FILTROS Y BÚSQUEDA
+                =================================== -->
                 <div class="flex flex-col md:flex-row gap-4 bg-base-100 p-4 rounded-box shadow-sm">
                     <div class="flex-1">
                         <label class="input input-bordered flex items-center gap-2">
@@ -67,7 +85,9 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios(); // Este método debes agre
                     </div>
                 </div>        
 
-                <!-- TABLA DE USUARIOS -->
+                <!-- ===================================
+                     TABLA DE USUARIOS
+                =================================== -->
                 <div class="overflow-x-auto bg-base-100 rounded-box shadow-sm">
                     <table class="table">
                         <thead>
@@ -81,55 +101,56 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios(); // Este método debes agre
                             </tr>
                         </thead>
                         <tbody>
-<?php foreach ($listaUsuarios as $u): ?>
-    <tr>
-        <td><?= htmlspecialchars($u['Id_Usuario']) ?></td>
-        <td>
-            <div class="flex items-center gap-3">
-                <div class="avatar">
-                    <div class="w-10 rounded-full">
-                        <img src="https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp" alt="Avatar" />
-                    </div>
-                </div>
-                <div>
-                    <div class="font-bold"><?= htmlspecialchars($u['Nombres'] . ' ' . $u['Apellidos']) ?></div>
-                    <div class="text-sm opacity-50"><?= htmlspecialchars($u['Correo_Electronico']) ?></div>
-                </div>
-            </div>
-        </td>
-        <td><?= htmlspecialchars($u['Correo_Electronico']) ?></td>
-        <td><span class="badge badge-primary"><?= htmlspecialchars($u['Rol_usuario']) ?></span></td>
-        <td>
-            <span class="badge <?= $u['Estado_usuario'] == 'Activo' ? 'badge-success' : 'badge-error' ?>">
-                <?= htmlspecialchars($u['Estado_usuario']) ?>
-            </span>
-        </td>
-        <td>
-            <div class="flex gap-2">
-                <button 
-                    class="btn btn-sm btn-outline btn-info btn-editar"
-                    data-id="<?= $u['Id_Usuario'] ?>"
-                    data-nombre="<?= htmlspecialchars($u['Nombres']) ?>"
-                    data-apellido="<?= htmlspecialchars($u['Apellidos']) ?>"
-                    data-correo="<?= htmlspecialchars($u['Correo_Electronico']) ?>"
-                    data-rol="<?= htmlspecialchars($u['Rol_usuario']) ?>"
-                    onclick="document.getElementById('modal-editar').showModal()"
-                >
-                    <i class="fi fi-rr-pencil"></i>
-                </button>
-                <button class="btn btn-sm btn-outline btn-warning" onclick="document.getElementById('modal-desactivar').showModal()">
-                    <i class="fi fi-rr-ban"></i>
-                </button>
-            </div>
-        </td>
-    </tr>
-<?php endforeach; ?>
-</tbody>
-
+                        <?php foreach ($listaUsuarios as $u): ?>
+                            <tr>
+                                <td><?= htmlspecialchars($u['Id_Usuario']) ?></td>
+                                <td>
+                                    <div class="flex items-center gap-3">
+                                        <div class="avatar">
+                                            <div class="w-10 rounded-full">
+                                                <img src="https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp" alt="Avatar" />
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <div class="font-bold"><?= htmlspecialchars($u['Nombres'] . ' ' . $u['Apellidos']) ?></div>
+                                            <div class="text-sm opacity-50"><?= htmlspecialchars($u['Correo_Electronico']) ?></div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><?= htmlspecialchars($u['Correo_Electronico']) ?></td>
+                                <td><span class="badge badge-primary"><?= htmlspecialchars($u['Rol_usuario']) ?></span></td>
+                                <td>
+                                    <span class="badge <?= $u['Estado_usuario'] == 'Activo' ? 'badge-success' : 'badge-error' ?>">
+                                        <?= htmlspecialchars($u['Estado_usuario']) ?>
+                                    </span>
+                                </td>
+                                <td>
+                                    <div class="flex gap-2">
+                                        <button 
+                                            class="btn btn-sm btn-outline btn-info btn-editar"
+                                            data-id="<?= $u['Id_Usuario'] ?>"
+                                            data-nombre="<?= htmlspecialchars($u['Nombres']) ?>"
+                                            data-apellido="<?= htmlspecialchars($u['Apellidos']) ?>"
+                                            data-correo="<?= htmlspecialchars($u['Correo_Electronico']) ?>"
+                                            data-rol="<?= htmlspecialchars($u['Rol_usuario']) ?>"
+                                            onclick="document.getElementById('modal-editar').showModal()"
+                                        >
+                                            <i class="fi fi-rr-pencil"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-outline btn-warning" onclick="document.getElementById('modal-desactivar').showModal()">
+                                            <i class="fi fi-rr-ban"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        <?php endforeach; ?>
+                        </tbody>
                     </table>
                 </div>
             
-                <!-- PAGINACIÓN -->
+                <!-- ===================================
+                     PAGINACIÓN
+                =================================== -->
                 <div class="flex justify-center">
                     <div class="join">
                         <button class="join-item btn">«</button>
@@ -143,11 +164,15 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios(); // Este método debes agre
         </main>
     </div>
 
-    <!-- SIDEBAR LATERAL -->
+    <!-- ===============================================
+         SIDEBAR LATERAL
+    =============================================== -->
     <?php include ("sidebar_profesional.php") ?>
 </div>
 
-<!-- MODALES PARA ACCIONES DE USUARIO -->
+<!-- ===================================================
+     MODALES PARA ACCIONES DE USUARIO
+=================================================== -->
 
 <!-- MODAL: CREAR USUARIO -->
 <dialog id="modal-crear" class="modal">
@@ -313,10 +338,11 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios(); // Este método debes agre
     </div>
 </dialog>
 
-<!-- SCRIPTS JS PARA FUNCIONALIDAD DE MODALES Y BOTONES -->
+<!-- ===================================================
+     SCRIPTS JS PARA FUNCIONALIDAD DE MODALES Y BOTONES
+=================================================== -->
 <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 <script>
-// Esperar a que el DOM cargue
 document.addEventListener("DOMContentLoaded", function () {
     // Seleccionar todos los botones de editar
     const botonesEditar = document.querySelectorAll('.btn-editar');

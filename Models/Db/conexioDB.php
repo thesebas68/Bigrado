@@ -1,19 +1,19 @@
 <?php
 require_once __DIR__ . '/variablesDB.php';
 
-// require "../../Models/Db/variablesDB.php";
-// Asegúrate de que define $host, $bd, $usuario, $contrasena
-
 try {
-    $conecDB = new PDO("mysql:host=$host_Dev;dbname=$bd_Dev;charset=utf8", $usuario_Dev, $contrasena_Dev);
+    // Puedes incluir el puerto si lo necesitas: ;port=$port_Dev
+    $dsn = "mysql:host=$host_Dev;dbname=$bd_Dev;charset=utf8";
+    $conecDB = new PDO($dsn, $usuario_Dev, $contrasena_Dev);
+    
+    // Opcional: establecer modo de error
+    $conecDB->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
-    // ;port=$port_Dev
-    // Puedes eliminar esta línea en producción
-    //echo "DB conectada correctamente"; 
-} 
-catch (PDOException $e) {
-    // Mensaje genérico para el usuario
-    die("Ocurrió un error al conectar con la base de datos. $e");
+} catch (PDOException $e) {
+    // Muestra un error genérico (no sensible)
+    die("Ocurrió un error al conectar con la base de datos.");
+    
+    // Solo para desarrollo, puedes descomentar esto:
+    // die("Error: " . $e->getMessage());
 }
-
 ?>
