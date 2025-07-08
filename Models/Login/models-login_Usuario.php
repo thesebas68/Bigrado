@@ -20,7 +20,7 @@ class LoginUsuario {
         require "../../Models/Db/conexioDB.php";
         try {
             $register_user = $conecDB->prepare("INSERT INTO Usuario (Nombres, Apellidos,Correo_Electronico, Clave_hash,Rol_usuario) VALUES (?,?,?,?,?)");
-            $register_user->execute([$nombres,$apellidos,$Correo_Electronico,$Clave,4]);	
+            $register_user->execute([$nombres,$apellidos,$Correo_Electronico,$Clave,3]);	
             return true ;
         } catch (PDOException $e) {
              // Mensaje genérico para el usuario
