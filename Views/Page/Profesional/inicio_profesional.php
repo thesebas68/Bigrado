@@ -11,9 +11,7 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <!-- ===================================================
-         METADATOS Y ESTILOS PRINCIPALES
-    =================================================== -->
+    <!-- ======METADATOS Y ESTILOS PRINCIPALES==== -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" href="../../Img/lOGO-BIGRADO_AZUL.png" type="image/x-icon">
@@ -103,7 +101,7 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
                         <tbody>
                         <?php foreach ($listaUsuarios as $u): ?>
                             <tr>
-                                <td><?= htmlspecialchars($u['Id_Usuario']) ?></td>
+                                <td><?= htmlspecialchars($u['id']) ?></td>
                                 <td>
                                     <div class="flex items-center gap-3">
                                         <div class="avatar">
@@ -128,7 +126,7 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
                                     <div class="flex gap-2">
                                         <button 
                                             class="btn btn-sm btn-outline btn-info btn-editar"
-                                            data-id="<?= $u['Id_Usuario'] ?>"
+                                            data-id="<?= $u['id'] ?>"
                                             data-nombre="<?= htmlspecialchars($u['Nombres']) ?>"
                                             data-apellido="<?= htmlspecialchars($u['Apellidos']) ?>"
                                             data-correo="<?= htmlspecialchars($u['Correo_Electronico']) ?>"

@@ -16,7 +16,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $usuario = new crear_usuario();
 
     // 3. Ejecutar la actualización
-    $respuesta = $usuario->actualizar($id_usuario, $nombre, $apellido, $correo, $rol);
+    $respuesta = $usuario->actualizar($id, $nombre, $apellido, $correo, $rol);
 
     // 4. Validar la respuesta
     if ($respuesta instanceof Exception) {

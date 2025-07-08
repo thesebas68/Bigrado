@@ -4,13 +4,13 @@ class crear_usuario {
     // Método para registrar un nuevo usuario
     public function registrar($nombre, $apellido, $tipo_documento, $numero_documento, $correo, $contraseña, $rol = null) {
         try {
-            include_once __DIR__ . '/../Db/conexioDB.php'; 
+            include_once '../../Models/Db/conexioDB.php'; 
 
             // Encriptar la contraseña
             $hash_contraseña = password_hash($contraseña, PASSWORD_BCRYPT);
 
             // Preparar sentencia SQL
-            $insertar = $conecDB->prepare("INSERT INTO Usuario (Nombres, Apellidos, Tipo_Identificacion, Numero_Identificacion, Correo_Electronico, Clave, Rol_usuario) VALUES (?, ?, ?, ?, ?, ?, ?)");
+            $insertar = $conecDB->prepare("INSERT INTO Usuario (Nombres, Apellidos, Tipo_Identificacion, Numero_Identificacion, Correo_Electronico,  Clave_hash, Rol_usuario) VALUES (?, ?, ?, ?, ?, ?, ?)");
             
             // Ejecutar la consulta
             $insertar->execute([$nombre, $apellido, $tipo_documento, $numero_documento, $correo, $hash_contraseña, $rol]);
@@ -30,7 +30,7 @@ class crear_usuario {
             include_once '../../Models/Db/conexioDB.php';
 
             // Preparar sentencia SQL
-            $actualizar = $conecDB->prepare("UPDATE Usuario SET Nombres = ?, Apellidos = ?, Correo_Electronico = ?, Rol_usuario = ? WHERE Id_Usuario = ?");
+            $actualizar = $conecDB->prepare("UPDATE Usuario SET Nombres = ?, Apellidos = ?, Correo_Electronico = ?, Rol_usuario = ? WHERE id = ?");
             
             // Ejecutar la consulta
             $actualizar->execute([$nombre, $apellido, $correo, $rol, $id]);
