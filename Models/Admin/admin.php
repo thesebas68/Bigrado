@@ -50,6 +50,22 @@ public function actualizar($id, $nombre, $apellido, $correo, $rol = null) {
     }
 }
 
+// Método para desactivar un usuario
+public function desactivarUsuario($id_usuario) {
+    try {
+        include_once __DIR__ . '/../Db/conexioDB.php';
+
+        $consulta = $conecDB->prepare("UPDATE Usuario SET Estado_usuario = 'I' WHERE id_Usuario = ?");
+        $consulta->execute([$id_usuario]);
+
+        $conecDB = null;
+        return true;
+    } catch (Exception $e) {
+        return $e;
+    }
+}
+
+
 
     // Método para obtener los datos de un usuario por su ID
     public function ObtenerDatosUsuario($id_usuario) {

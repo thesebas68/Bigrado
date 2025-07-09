@@ -121,9 +121,12 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
                                         >
                                             <i class="fi fi-rr-pencil"></i>
                                         </button>
-                                        <button class="btn btn-sm btn-outline btn-warning" onclick="document.getElementById('modal-desactivar').showModal()">
-                                            <i class="fi fi-rr-ban"></i>
-                                        </button>
+                                       <form method="POST" action="../../../Controllers/Admin/Usuarios/desactivar_usuario.php" onsubmit="return confirm('¿Estás seguro de desactivar este usuario?')">
+                                            <input type="hidden" name="id_usuario" value="<?= $u['id_Usuario'] ?>">
+                                                <button type="submit" class="btn btn-sm btn-outline btn-warning">
+                                                    <i class="fi fi-rr-ban"></i>
+                                                </button>
+                                        </form>
                                     </div>
                                 </td>
                             </tr>
@@ -275,8 +278,8 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
                     </label>
                     <select name="rol" class="select select-bordered w-full" required>
                         <option value="Administrador">Administrador</option>
-                        <option value="Profesor">Profesor</option>
-                        <option value="Estudiante"  >Estudiante</option>
+                        <option value="Profesional">Profesional</option>
+                        <option value="Estudiante">Estudiante</option>
                     </select>
                 </div>
                 <!-- Estado (solo visual) -->

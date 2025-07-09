@@ -23,18 +23,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($respuesta->getCode() == 23000) {
             echo "<script>
                 alert('El usuario ya existe. Verifique el correo electrónico.');
-                location.href='../../Views/Page/Profesional/inicio_profesional.php';
+                location.href='../../Views/Page/Admin/inicio.php';
             </script>";
         } else {
             echo "<script>
                 alert('Error de conexión, intente más tarde.');
-                location.href='../../Views/Page/Profesional/inicio_profesional.php';
+                location.href='../../Views/Page/Admin/inicio.php';
             </script>";
         }
     } elseif ($respuesta === true) {
         echo "<script>
             alert('Datos actualizados correctamente.');
-            location.href='../../Views/Page/Profesional/inicio_profesional.php';
+            location.href='../../Views/Page/Admin/inicio.php';
         </script>";
     }
 }
