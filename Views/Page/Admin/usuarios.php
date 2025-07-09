@@ -1,3 +1,11 @@
+<?php
+
+// INCLUSIÓN DEL MODELO Y OBTENCIÓN DE USUARIOS
+// include_once '../../../Models/Admin/models-usuarios.php';
+// $usuario = new crear_usuario();
+// $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
+?>
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -204,15 +212,15 @@
         <h3 class="font-bold text-lg mb-4">Crear nuevo usuario</h3>
         <!-- Formulario de registro -->
         <div class="py-4">
-            <form class="space-y-4" method="POST" action="">
+            <form class="space-y-4" method="POST" enctype="multipart/form-data" action="../../../Controllers/Admin/Usuarios/registrar_datos.php">
                 <div class="form-control">
                     <h2 class="mb-3">Tipo de usuario</h2>
                     <label class="label"><span class="label-text">Rol</span></label>
-                    <select class="select select-bordered w-full" required>
-                        <option disabled selected>Seleccione un rol</option>
-                        <option>Administrador</option>
-                        <option>Profesional</option>
-                        <option>Estudiante</option>
+                    <select class="select select-bordered w-full" name="rol" required>
+                        <option value="" disabled selected>Seleccione un rol</option>
+                        <option value="Administrador">Administrador</option>
+                        <option value="Profesional">Profesional</option>
+                        <option value="Estudiante">Estudiante</option>
                     </select>
                 </div>
                 
@@ -226,18 +234,18 @@
                             </div>
                             <label for="fotoInput" class="cursor-pointer relative w-32 h-32 mx-auto">
                                 <img id="preview" src="../../Img/character.png" class="w-32 h-32 object-cover rounded-full border hover:opacity-80 transition-opacity duration-200 border-base-300" />
-                                <input type="file" id="fotoInput" accept="image/*" class="hidden" />
-                            </label> 
-                        </div>                       
+                                <input type="file" id="fotoInput" name="fotoInput" accept="image/*" class="hidden" />
+                            </label>
+                        </div>
                     </div>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-2">
                         <div class="form-control">
                             <label class="label"><span class="label-text">Nombre</span></label>
-                            <input type="text" class="input input-bordered w-full" required />
+                            <input type="text" class="input input-bordered w-full" name="nombre" required />
                         </div>
                         <div class="form-control">
                             <label class="label"><span class="label-text">Apellido</span></label>
-                            <input type="text" class="input input-bordered w-full" required />
+                            <input type="text" class="input input-bordered w-full" name="apellido" required />
                         </div>
                     </div>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-2">
@@ -320,16 +328,16 @@
                     <h2 class="mb-3 mt-3">Contacto de emergencia</h2>
                     <div class="form-control mb-2">
                         <label class="label"><span class="label-text">Nombre</span></label>
-                        <input type="text" class="input input-bordered w-full" name="nombre_emergencia" required/>
+                        <input type="text" class="input input-bordered w-full" name="nombre_emergencia" /> <!-- required -->
                     </div>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-2">                        
                         <div class="form-control">
                             <label class="label"><span class="label-text">Parentesco</span></label>
-                            <input type="text" class="input input-bordered w-full" name="parentesco" required/>
+                            <input type="text" class="input input-bordered w-full" name="parentesco" /> <!-- required -->
                         </div>
                         <div class="form-control">
                             <label class="label"><span class="label-text">Teléfono</span></label>
-                            <input type="text" class="input input-bordered w-full" name="telefono_emergencia" required/>
+                            <input type="text" class="input input-bordered w-full" name="telefono_emergencia" /> <!-- required -->
                         </div>
                     </div>
                 </div>
@@ -343,6 +351,10 @@
                         <div class="form-control">
                             <label class="label"><span class="label-text">Contraseña</span></label>
                             <input type="password" class="input input-bordered w-full" name="password" required />
+                        </div>
+                        <div class="form-control">
+                            <label class="label"><span class="label-text">Confirmar contraseña</span></label>
+                            <input type="password" class="input input-bordered w-full" name="c_password" required />
                         </div>
                     </div>  
                 </div>
