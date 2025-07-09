@@ -365,5 +365,29 @@ if (isset($_SESSION['error'])) {
 
 <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 <script src="../../Js/filtrobusqueda.js"></script>
+<!-- SweetAlert2 CDN -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<?php if (isset($_SESSION['alerta'])): ?>
+<script>
+    const Toast = Swal.mixin({
+        toast: true,
+        position: 'top-end',
+        showConfirmButton: false,
+        timer: 2000,
+        timerProgressBar: true,
+        background: '#ffffff',
+        didOpen: (toast) => {
+            toast.addEventListener('mouseenter', Swal.stopTimer)
+            toast.addEventListener('mouseleave', Swal.resumeTimer)
+        }
+    });
+
+    Toast.fire({
+        icon: '<?= $_SESSION['alerta']['tipo'] ?>',    // success, error, warning, etc.
+        title: '<?= $_SESSION['alerta']['mensaje'] ?>' // Solo mostramos el mensaje como título
+    });
+</script>
+<?php unset($_SESSION['alerta']); endif; ?>
 </body>
 </html>
