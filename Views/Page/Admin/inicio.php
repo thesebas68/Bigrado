@@ -119,7 +119,7 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
                                         >
                                             <i class="fi fi-rr-pencil"></i>
                                         </button>
-                                       <form method="POST" action="../../../Controllers/Admin/Usuarios/desactivar_usuario.php" onsubmit="return confirm('¿Estás seguro de desactivar este usuario?')">
+                                        <form method="POST" action="../../../Controllers/Admin/Usuarios/desactivar_usuario.php" class="form-desactivar">
                                             <input type="hidden" name="id" value="<?= $u['id'] ?>">
                                                 <button type="submit" class="btn btn-sm btn-outline btn-warning">
                                                     <i class="fi fi-rr-ban"></i>
@@ -347,16 +347,29 @@ document.addEventListener("DOMContentLoaded", function () {
 </script>
 <!-- SweetAlert2 CDN -->
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
 <?php if (isset($_SESSION['alerta'])): ?>
 <script>
-    Swal.fire({
-        icon: '<?= $_SESSION['alerta']['tipo'] ?>',
-        title: '<?= $_SESSION['alerta']['titulo'] ?>',
-        text: '<?= $_SESSION['alerta']['mensaje'] ?>',
-        confirmButtonColor: '#3085d6'
+    const Toast = Swal.mixin({
+        toast: true,
+        position: 'top-end',
+        showConfirmButton: false,
+        timer: 3000,
+        timerProgressBar: true,
+        background: '#ffffff',
+        didOpen: (toast) => {
+            toast.addEventListener('mouseenter', Swal.stopTimer)
+            toast.addEventListener('mouseleave', Swal.resumeTimer)
+        }
+    });
+
+    Toast.fire({
+        icon: '<?= $_SESSION['alerta']['tipo'] ?>',    // success, error, warning, etc.
+        title: '<?= $_SESSION['alerta']['mensaje'] ?>' // Solo mostramos el mensaje como título
     });
 </script>
 <?php unset($_SESSION['alerta']); endif; ?>
+
 
 </body>
 </html>
