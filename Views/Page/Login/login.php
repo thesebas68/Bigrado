@@ -36,7 +36,7 @@
             <button type="submit" class="login-button" >INICIAR SESIÓN</button>
             <div class="extra-options">
                 <label><input type="checkbox" id="remember"> Recordarme</label>
-                <a href="../login/Restablecer-pass.php">¿Olvidaste tu contraseña?</a>
+                <a href="../login/Recuperar.php">¿Olvidaste tu contraseña?</a>
             </div>
             <div class="extra-options">
                 <a href="#" target="_blank" rel="noopener noreferrer">Política de datos</a>

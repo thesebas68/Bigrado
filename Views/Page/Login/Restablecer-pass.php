@@ -1,5 +1,6 @@
 <?php
 session_start();
+$token = $_GET['token'] ?? '';
 ?>
 
 <!DOCTYPE html>
@@ -14,32 +15,40 @@ session_start();
 <body>
     <div class="login-container">
         <h2>Restablecer Contraseña</h2>
-        <form method="post" action="../../../Controllers/Login/contr_envio_correo.php" id="login-form">
-            <div class="input-group">
-                <input type="email" id="email" name="Correo_Electronico" placeholder=" " required>
-                <label for="email">Correo electrónico</label>
-                <div class="error-message" id="email-error"></div>
-            </div>
-            <!-- Mostrar errores de validación -->
-
-            <?php
-                if (isset($_SESSION['error'])):
-            ?>
-            <h2>
-                <?php
-                echo $_SESSION['error'];
-                ?>
-            </h2>
-            <?php
-                unset($_SESSION['error']);
-                endif;  
-            ?>
-            <!-- <button type="reset" class="login-button"> <a href="../Login/login.html">Cancelar</a></button> -->
-            <button type="submit" class="login-button" name="send" >Restablecer Contraseña</button>
-        </form>
         
+        <?php if (isset($_SESSION['error'])): ?>
+            <div class="error-message"><?= $_SESSION['error'] ?></div>
+            <?php unset($_SESSION['error']); ?>
+        <?php endif; ?>
+        
+        <form method="POST" action="../../../Controllers/Login/guardar_nueva_clave.php">
+            <input type="hidden" name="token" value="<?= htmlspecialchars($token) ?>">
+            
+            <div class="input-group">
+                <input type="password" id="clave" name="clave" placeholder=" " required>
+                <label for="clave">Nueva contraseña:</label>
+            </div>
+            
+            <div class="input-group">
+                <input type="password" id="confirmar_clave" name="confirmar_clave" placeholder=" " required>
+                <label for="confirmar_clave">Confirmar contraseña:</label>
+            </div>
+            
+            <button type="submit" class="login-button">Cambiar contraseña</button>
+        </form>
     </div>
 
-    <script src="../../Js/login.js"></script>
+    <script>
+        // Validación para que las contraseñas coincidan
+        document.querySelector('form').addEventListener('submit', function(e) {
+            const clave = document.getElementById('clave').value;
+            const confirmar = document.getElementById('confirmar_clave').value;
+            
+            if (clave !== confirmar) {
+                e.preventDefault();
+                alert('Las contraseñas no coinciden');
+            }
+        });
+    </script>
 </body>
 </html>

@@ -41,18 +41,54 @@ class LoginUsuario {
 
 
 
-
-
+    // Para guardar el token de restablecimiento de contraseña
+    
     public function guardarTokenRecuperacion($correo, $token) {
-    require "../../Models/Db/conexioDB.php";
-    try {
-        $sql = "UPDATE Usuario SET token_recuperacion = ? WHERE Correo_Electronico = ? And ";
-        $correoRecupe = $conecDB->prepare($sql);
-        return $correoRecupe->execute([$token, $correo]);
-    } catch (PDOException $e) {
-        throw new Exception("Error al guardar el token: " . $e->getMessage());
+        require "../../Models/Db/conexioDB.php";
+        try {
+            $sql = "UPDATE Usuario 
+                    SET token_recuperacion = ?, 
+                        token_expiracion = DATE_ADD(NOW(), INTERVAL 1 HOUR)
+                    WHERE Correo_Electronico = ? AND Estado_usuario = 'A'";
+            $correoRecupe = $conecDB->prepare($sql);
+            return $correoRecupe->execute([$token, $correo]);
+        } catch (PDOException $e) {
+            throw new Exception("Error al guardar el token: " . $e->getMessage());
+        }
     }
-}
+
+    public function verificarToken($token) {
+        require "../../Models/Db/conexioDB.php";
+        try {
+            $sql = "SELECT id, Correo_Electronico 
+                    FROM Usuario 
+                    WHERE token_recuperacion = ? 
+                    AND token_expiracion > NOW()
+                    AND Estado_usuario = 'A'";
+            $stmt = $conecDB->prepare($sql);
+            $stmt->execute([$token]);
+            return $stmt->fetch(PDO::FETCH_ASSOC);
+        } catch (PDOException $e) {
+            throw new Exception("Error al verificar el token: " . $e->getMessage());
+        }
+    }
+
+    public function actualizarContraseña($correo, $nuevaClave) {
+        require "../../Models/Db/conexioDB.php";
+        try {
+            $sql = "UPDATE Usuario 
+                    SET Clave_hash = ?, 
+                        token_recuperacion = NULL,
+                        token_expiracion = NULL
+                    WHERE Correo_Electronico = ?
+                    AND Estado_usuario = 'A'";
+            $stmt = $conecDB->prepare($sql);
+            return $stmt->execute([$nuevaClave, $correo]);
+        } catch (PDOException $e) {
+            throw new Exception("Error al actualizar la contraseña: " . $e->getMessage());
+        }
+    }
+
 
 }
 
