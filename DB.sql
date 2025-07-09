@@ -44,7 +44,7 @@ CREATE TABLE Rol (
 
 INSERT INTO Rol (Nombre_Rol, Descripcion, Estado_Rol, usuario_creacion) VALUES 
 ('Administrador', 'Acceso total al sistema', 'A', 'admin'),
-('Coordinador', 'Gestiona programas y convocatorias', 'A', 'admin'),
+('Profesional de apoyo', 'Gestiona programas y convocatorias', 'A', 'admin'),
 ('Estudiante', 'Usuario estudiante que aplica a intercambios', 'A', 'admin');
 
 
