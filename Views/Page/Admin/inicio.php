@@ -3,7 +3,7 @@
 // =======================================================
 // INCLUSIÓN DEL MODELO Y OBTENCIÓN DE USUARIOS
 // =======================================================
-include_once '../../../Models/Profesional/profesional.php';
+include_once '../../../Models/Admin/admin.php';
 $usuario = new crear_usuario();
 $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
 ?>
@@ -102,7 +102,7 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
                                     </div>
                                 </td>
                                 <td><?= htmlspecialchars($u['Correo_Electronico']) ?></td>
-                                <td><span class="badge badge-primary"><?= htmlspecialchars($u['Rol_usuario']) ?></span></td>
+                                <td><span class="badge badge-primary"><?= htmlspecialchars($u['Nombre_Rol']) ?></span></td>
                                 <td>
                                     <span class="badge <?= $u['Estado_usuario'] == 'Activo' ? 'badge-success' : 'badge-error' ?>">
                                         <?= htmlspecialchars($u['Estado_usuario']) ?>
@@ -160,7 +160,7 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
     <div class="modal-box max-w-2xl">
         <h3 class="font-bold text-lg">Crear nuevo usuario</h3>
         <div class="py-4">
-            <form action="../../../Controllers/Profesional_apoyo/registrar_datos.php" method="POST" class="space-y-4">
+            <form action="../../../Controllers/Admin/Usuarios/registrar_datos.php" method="POST" class="space-y-4">
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div class="form-control">
                         <label class="label">
@@ -246,7 +246,7 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
     <div class="modal-box max-w-2xl">
         <h3 class="font-bold text-lg">Editar Usuario</h3>
         <div class="py-4">
-            <form action="../../../Controllers/Profesional_apoyo/actualizar_datos.php" method="POST" class="space-y-4">
+            <form action="../../../Controllers/Admin/Usuarios/actualizar_datos.php" method="POST" class="space-y-4">
                 <!-- ID oculto del usuario -->
                 <input type="hidden" name="id_usuario" id="editar-id-usuario" />
                 <!-- Nombre y Apellido -->
@@ -312,7 +312,7 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
             <p>Estado: <span class="font-semibold">Activo</span></p>
         </div>
         <div class="modal-action">
-            <form action="../../../Controllers/Profesional_apoyo/consultar_datos.php" method="POST">
+            <form action="../../../Controllers/Admin/Usuarios/consultar_datos.php" method="POST">
                 <button class="btn">Cerrar</button>
             </form>
         </div>

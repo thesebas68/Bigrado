@@ -1,5 +1,5 @@
 <?php
-include_once '../../Models/Admin/admin.php';
+include_once '../../../Models/Admin/admin.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $nombre = $_POST['nombre'];
@@ -15,7 +15,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($contrasena !== $confirmar_contrasena) {
         echo "<script>
             alert('Las contraseñas no coinciden');
-            location.href='../../Views/Page/Admin/inicio.php';
+            location.href='../../../Views/Page/Admin/inicio.php';
         </script>";
         exit();
     }
@@ -32,7 +32,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!$id_rol) {
         echo "<script>
             alert('Rol no válido');
-            location.href='../../Views/Page/Admin/inicio.php';
+            location.href='../../../Views/Page/Admin/inicio.php';
             </script>";
         exit();
     }
@@ -45,18 +45,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($respuesta->getCode() == 23000) {
             echo "<script>
                 alert('El usuario ya existe, verifique cédula o correo electrónico');
-                location.href='../../Views/Page/Admin/inicio.php';
+                location.href='../../../Views/Page/Admin/inicio.php';
             </script>";
         } else {
             echo "<script>
                 alert('Error de conexión, intente más tarde');
-                location.href='../../Views/Page/Admin/inicio.php';
+                location.href='../../../Views/Page/Admin/inicio.php';
             </script>";
         }
     } elseif ($respuesta === true) {
         echo "<script>
             alert('Registro exitoso, datos registrados correctamente');
-            location.href='../../Views/Page/Admin/inicio.php';
+            location.href='../../../Views/Page/Admin/inicio.php';
         </script>";
     }
 }
