@@ -1,6 +1,6 @@
 <?php
 
-include_once '../../Models/Admin/admin.php';
+include_once '../../../Models/Admin/admin.php';
 
 // Verificar que la petición sea POST
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -23,18 +23,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($respuesta->getCode() == 23000) {
             echo "<script>
                 alert('El usuario ya existe. Verifique el correo electrónico.');
-                location.href='../../Views/Page/Admin/inicio.php';
+                location.href='../../../Views/Page/Admin/inicio.php';
             </script>";
         } else {
             echo "<script>
                 alert('Error de conexión, intente más tarde.');
-                location.href='../../Views/Page/Admin/inicio.php';
+                location.href='../../../Views/Page/Admin/inicio.php';
             </script>";
         }
     } elseif ($respuesta === true) {
         echo "<script>
             alert('Datos actualizados correctamente.');
-            location.href='../../Views/Page/Admin/inicio.php';
+            location.href='../../../Views/Page/Admin/inicio.php';
         </script>";
     }
 }
