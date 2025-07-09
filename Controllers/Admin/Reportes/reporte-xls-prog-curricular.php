@@ -18,13 +18,13 @@ $respuesta = $progCurric-> consul_General_Programa_Curric();
 echo "<meta http-equiv='Content-Type' content='text/html; charset=ISO-8859-1'>";
 echo "<table>
         <tr>
-                <th>Nombre</th>
-                <th>Sede</th>
-                <th>Facultad</th>
-                <th>Nivel de formacion</th>
-                <th>Coordinador</th>
-                <th>Teléfono</th>
-                <th>Correo</th>
+                <th>".utf8_decode("Nombre")."</th>
+                <th>".utf8_decode("Sede")."</th>
+                <th>".utf8_decode("Facultad")."</th>
+                <th>".utf8_decode("Nivel de formación")."</th>
+                <th>".utf8_decode("Coordinador")."</th>
+                <th>".utf8_decode("Teléfono")."</th>
+                <th>".utf8_decode("Correo")."</th>
         </tr>";
 
 foreach($respuesta as $fila){
