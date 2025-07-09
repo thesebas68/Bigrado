@@ -1,9 +1,9 @@
 <?php
-if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["id_usuario"])) {
+if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["id"])) {
     include_once "../../../Models/Admin/admin.php";
     $usuario = new crear_usuario();
 
-    $id = $_POST["id_usuario"];
+    $id = $_POST["id"];
     $resultado = $usuario->desactivarUsuario($id);
 
     if ($resultado === true) {

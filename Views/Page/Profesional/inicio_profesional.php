@@ -332,7 +332,7 @@ document.addEventListener("DOMContentLoaded", function () {
             const rol = this.dataset.rol;
 
             // Llenar los campos del modal
-            document.querySelector('#editar-id-usuario').value = id;
+            document.querySelector('#editar-id').value = id;
             document.querySelector('#modal-editar input[name="nombre"]').value = nombre;
             document.querySelector('#modal-editar input[name="apellido"]').value = apellido;
             document.querySelector('#modal-editar input[name="correo"]').value = correo;
