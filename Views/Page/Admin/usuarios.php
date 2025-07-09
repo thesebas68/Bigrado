@@ -49,8 +49,8 @@
                 </div>
 
                 <div id="bloque-filtro" class="hidden transition-all duration-300 ease-in-out">
-                    <div class="flex flex-col md:flex-row gap-4 bg-base-100 p-3 rounded-box shadow-sm">
-                        <div class="flex-1">
+                    <form class="flex flex-col md:flex-row gap-4 bg-base-100 p-3 rounded-box shadow-sm">
+                        <div class="flex flex-1">
                             <label class="input input-bordered input-xs flex items-center gap-2">
                                 <input type="text" class="grow input-xs" placeholder="Buscar usuario..." />
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" class="w-4 h-4 opacity-70">
@@ -58,7 +58,7 @@
                                 </svg>
                             </label>
                         </div>
-                        <div class="flex gap-2">
+                        <div class="flex flex-1 gap-2">
                             <select class="select select-bordered select-xs w-full max-w-xs">
                                 <option disabled selected>Rol</option>
                                 <option value="administrador">Administrador</option>
@@ -73,10 +73,11 @@
                                 <option value="todos">Todos</option>
                             </select>
                         </div>
-
-                        <button onclick="cerrarFiltro()" class="btn btn-xs btn-soft btn-error"><i class="fi fi-rr-filter-slash"></i></button> <!-- Botón para ocultar filtros -->
-
-                    </div>
+                        <div class="flex flex-1 justify-end gap-2">
+                            <button type="submit" class="btn btn-xs btn-soft btn-primary"><i class="fi fi-rr-search"></i>Consultar</button> <!-- Botón para consultas específicas -->
+                            <button onclick="cerrarFiltro()" class="btn btn-xs btn-soft btn-error"><i class="fi fi-rr-filter-slash"></i></button> <!-- Botón para ocultar y resetear filtros -->
+                        </div>
+                    </form>
                 </div>
             </div>
 

@@ -1,5 +1,5 @@
 <?php
-require_once '../../fpdf/fpdf.php'; //Ruta de acceso a la clase fpdf.php, clase externa
+require_once '../../lib/fpdf/fpdf.php'; //Ruta de acceso a la clase fpdf.php, clase externa
 
 require_once "../../../Models/Programa_Curricular/models-Programa_curricular.php";
 $progCurric = new Programa_curricular();
