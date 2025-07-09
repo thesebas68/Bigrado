@@ -1,6 +1,17 @@
+<?php
+
+// =======================================================
+// INCLUSIÓN DEL MODELO Y OBTENCIÓN DE USUARIOS
+// =======================================================
+include_once '../../../Models/Profesional/profesional.php';
+$usuario = new crear_usuario();
+$listaUsuarios = $usuario->obtenerTodosLosUsuarios();
+?>
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
+    <!-- ======METADATOS Y ESTILOS PRINCIPALES==== -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" href="../../Img/lOGO-BIGRADO_AZUL.png" type="image/x-icon">
@@ -8,212 +19,206 @@
     <link href="https://cdn.jsdelivr.net/npm/daisyui@5/themes.css" rel="stylesheet" type="text/css" />
     <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/uicons-regular-rounded/css/uicons-regular-rounded.css" />
     <title>Bigrado</title>
-    
 </head>
 <body>
 
+<!-- ======================CONTENEDOR PRINCIPAL CON SIDEBAR Y CONTENIDO======= -->
 <div class="drawer lg:drawer-open">
     <input id="drawer-toggle" type="checkbox" class="drawer-toggle" />
-    
-    <!-- CONTENIDO PRINCIPAL -->
+
+    <!-- ==================CONTENIDO PRINCIPAL================ -->
     <div class="drawer-content flex flex-col bg-base-200 min-h-screen">
 
-    <!-- HEADER -->
-    <?php include ("topbar-adm.php") ?>
+        <!-- ==============HEADER SUPERIOR============= -->
+        <?php include ("topbar_admin.php") ?>
 
-    <!-- CONTENIDO -->
-    <main class="flex-1 p-4">
-        <div class="flex flex-col gap-4">
-            <!-- Encabezado de la sección -->
-            <div class="flex justify-between items-center">
-                <h1 class="text-2xl font-bold">Bienvenido [Nombre]</h1>
-                <button class="btn btn-primary" onclick="document.getElementById('modal-crear').showModal()">
-                    <i class="fi fi-rr-plus"></i>
-                    Crear Usuario
-                </button>
-            </div>        
-            <!-- Filtros y búsqueda -->
-            <div class="flex flex-col md:flex-row gap-4 bg-base-100 p-4 rounded-box shadow-sm">
-                <div class="flex-1">
-                    <label class="input input-bordered flex items-center gap-2">
-                        <input type="text" class="grow" placeholder="Buscar..." />
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" class="w-4 h-4 opacity-70">
-                            <path fill-rule="evenodd" d="M9.965 11.026a5 5 0 1 1 1.06-1.06l2.755 2.754a.75.75 0 1 1-1.06 1.06l-2.755-2.754ZM10.5 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0Z" clip-rule="evenodd" />
-                        </svg>
-                    </label>
+        <!-- =============SECCIÓN PRINCIPAL=========== -->
+        <main class="flex-1 p-4">
+            <div class="flex flex-col gap-4">
+
+                <!-- ============ENCABEZADO DE LA SECCIÓN================ -->
+                <div class="flex justify-between items-center">
+                    <h1 class="text-2xl font-bold">Bienvenido [Nombre]</h1>
+                    <button class="btn btn-primary" onclick="document.getElementById('modal-crear').showModal()">
+                        <i class="fi fi-rr-plus"></i>
+                        Crear Usuario
+                    </button>
+                </div>        
+
+                <!-- ======FILTROS Y BÚSQUEDA======== -->
+                <div class="flex flex-col md:flex-row gap-4 bg-base-100 p-4 rounded-box shadow-sm">
+                    <div class="flex-1">
+                        <label class="input input-bordered flex items-center gap-2">
+                            <input type="text" class="grow" placeholder="Buscar..." />
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" class="w-4 h-4 opacity-70">
+                                <path fill-rule="evenodd" d="M9.965 11.026a5 5 0 1 1 1.06-1.06l2.755 2.754a.75.75 0 1 1-1.06 1.06l-2.755-2.754ZM10.5 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0Z" clip-rule="evenodd" />
+                            </svg>
+                        </label>
+                    </div>
+                    <div class="flex gap-2">
+                        <select class="select select-bordered w-full max-w-xs">
+                            <option disabled selected>Filtrar por rol</option>
+                            <option>Administrador</option>
+                            <option>Profesor</option>
+                            <option>Estudiante</option>
+                        </select>
+                        <select class="select select-bordered w-full max-w-xs">
+                            <option disabled selected>Filtrar por estado</option>
+                            <option>Activos</option>
+                            <option>Inactivos</option>
+                            <option>Todos</option>
+                        </select>
+                    </div>
+                </div>        
+
+                <!-- ==================TABLA DE USUARIOS============= -->
+                <div class="overflow-x-auto bg-base-100 rounded-box shadow-sm">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nombre</th>
+                                <th>Email</th>
+                                <th>Rol</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        <?php foreach ($listaUsuarios as $u): ?>
+                            <tr>
+                                <td><?= htmlspecialchars($u['id_Usuario']) ?></td>
+                                <td>
+                                    <div class="flex items-center gap-3">
+                                        <div class="avatar">
+                                            <div class="w-10 rounded-full">
+                                                <img src="https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp" alt="Avatar" />
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <div class="font-bold"><?= htmlspecialchars($u['Nombres'] . ' ' . $u['Apellidos']) ?></div>
+                                            <div class="text-sm opacity-50"><?= htmlspecialchars($u['Correo_Electronico']) ?></div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><?= htmlspecialchars($u['Correo_Electronico']) ?></td>
+                                <td><span class="badge badge-primary"><?= htmlspecialchars($u['Rol_usuario']) ?></span></td>
+                                <td>
+                                    <span class="badge <?= $u['Estado_usuario'] == 'Activo' ? 'badge-success' : 'badge-error' ?>">
+                                        <?= htmlspecialchars($u['Estado_usuario']) ?>
+                                    </span>
+                                </td>
+                                <td>
+                                    <div class="flex gap-2">
+                                        <button 
+                                            class="btn btn-sm btn-outline btn-info btn-editar"
+                                            data-id="<?= $u['id_Usuario'] ?>"
+                                            data-nombre="<?= htmlspecialchars($u['Nombres']) ?>"
+                                            data-apellido="<?= htmlspecialchars($u['Apellidos']) ?>"
+                                            data-correo="<?= htmlspecialchars($u['Correo_Electronico']) ?>"
+                                            data-rol="<?= htmlspecialchars($u['Rol_usuario']) ?>"
+                                            onclick="document.getElementById('modal-editar').showModal()"
+                                        >
+                                            <i class="fi fi-rr-pencil"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-outline btn-warning" onclick="document.getElementById('modal-desactivar').showModal()">
+                                            <i class="fi fi-rr-ban"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        <?php endforeach; ?>
+                        </tbody>
+                    </table>
                 </div>
-                <div class="flex gap-2">
-                    <select class="select select-bordered w-full max-w-xs">
-                        <option disabled selected>Filtrar por rol</option>
-                        <option>Administrador</option>
-                        <option>Profesor</option>
-                        <option>Estudiante</option>
-                    </select>
-                    <select class="select select-bordered w-full max-w-xs">
-                        <option disabled selected>Filtrar por estado</option>
-                        <option>Activos</option>
-                        <option>Inactivos</option>
-                        <option>Todos</option>
-                    </select>
+            
+                <!-- ================PAGINACIÓN================== -->
+                <div class="flex justify-center">
+                    <div class="join">
+                        <button class="join-item btn">«</button>
+                        <button class="join-item btn btn-active">1</button>
+                        <button class="join-item btn">2</button>
+                        <button class="join-item btn">3</button>
+                        <button class="join-item btn">»</button>
+                    </div>
                 </div>
-            </div>        
-            <!-- Tabla de usuarios -->
-            <div class="overflow-x-auto bg-base-100 rounded-box shadow-sm">
-                <table class="table">
-                    <thead>
-                        <tr>
-                        <th>ID</th>
-                        <th>Nombre</th>
-                        <th>Email</th>
-                        <th>Rol</th>
-                        <th>Estado</th>
-                        <th>Acciones</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <!-- Ejemplo de fila de usuario -->
-                        <tr>
-                            <td>1</td>
-                            <td>
-                                <div class="flex items-center gap-3">
-                                    <div class="avatar">
-                                    <div class="w-10 rounded-full">
-                                        <img src="https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp" alt="Avatar" />
-                                    </div>
-                                    </div>
-                                    <div>
-                                    <div class="font-bold">María González</div>
-                                    <div class="text-sm opacity-50">maria@ejemplo.com</div>
-                                    </div>
-                                </div>
-                            </td>
-                            <td>maria@ejemplo.com</td>
-                            <td><span class="badge badge-primary">Administrador</span></td>
-                            <td><span class="badge badge-success">Activo</span></td>
-                            <td>
-                                <div class="flex gap-2">
-                                    <button class="btn btn-sm btn-outline btn-info" onclick="document.getElementById('modal-editar').showModal()">
-                                        <i class="fi fi-rr-pencil"></i>
-                                    </button>
-                                    <button class="btn btn-sm btn-outline btn-warning" onclick="document.getElementById('modal-desactivar').showModal()">
-                                        <i class="fi fi-rr-ban"></i>
-                                    </button>
-                                    <button class="btn btn-sm btn-outline btn-error" onclick="document.getElementById('modal-eliminar').showModal()">
-                                        <i class="fi fi-rr-trash"></i>
-                                    </button>
-                                </div>
-                            </td>
-                        </tr>                        
-                        <!-- Más filas de ejemplo -->
-                        <tr>
-                            <td>2</td>
-                            <td>Carlos López</td>
-                            <td>carlos@ejemplo.com</td>
-                            <td><span class="badge badge-secondary">Profesor</span></td>
-                            <td><span class="badge badge-success">Activo</span></td>
-                            <td>
-                            <div class="flex gap-2">
-                                <button class="btn btn-sm btn-outline btn-info">
-                                    <i class="fi fi-rr-pencil"></i>
-                                </button>
-                                <button class="btn btn-sm btn-outline btn-warning">
-                                    <i class="fi fi-rr-ban"></i>
-                                </button>
-                                <button class="btn btn-sm btn-outline btn-error">
-                                    <i class="fi fi-rr-trash"></i>
-                                </button>
-                            </div>
-                            </td>
-                        </tr>                
-                        <tr>
-                            <td>3</td>
-                            <td>Ana Martínez</td>
-                            <td>ana@ejemplo.com</td>
-                            <td><span class="badge badge-accent">Estudiante</span></td>
-                            <td><span class="badge badge-error">Inactivo</span></td>
-                            <td>
-                                <div class="flex gap-2">
-                                    <button class="btn btn-sm btn-outline btn-info">
-                                        <i class="fi fi-rr-pencil"></i>
-                                    </button>
-                                    <button class="btn btn-sm btn-outline btn-success">
-                                        <i class="fi fi-rr-check"></i>
-                                    </button>
-                                    <button class="btn btn-sm btn-outline btn-error">
-                                        <i class="fi fi-rr-trash"></i>
-                                    </button>
-                                </div>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
             </div>
-        
-        <!-- Paginación -->
-        <div class="flex justify-center">
-            <div class="join">
-                <button class="join-item btn">«</button>
-                <button class="join-item btn btn-active">1</button>
-                <button class="join-item btn">2</button>
-                <button class="join-item btn">3</button>
-                <button class="join-item btn">»</button>
-            </div>
-        </div>
-    </main>
+        </main>
+    </div>
+
+    <!-- ============SIDEBAR LATERAL=============== -->
+    <?php include ("sidebar_admin.php") ?>
 </div>
 
-<!-- SIDEBAR -->
-<?php include ("sidebar-adm.php") ?>
+<!-- =======================MODALES PARA ACCIONES DE USUARIO============== -->
 
-<!-- Modal para crear usuario -->
+<!-- MODAL: CREAR USUARIO -->
 <dialog id="modal-crear" class="modal">
     <div class="modal-box max-w-2xl">
         <h3 class="font-bold text-lg">Crear nuevo usuario</h3>
         <div class="py-4">
-            <form class="space-y-4">
+            <form action="../../../Controllers/Profesional_apoyo/registrar_datos.php" method="POST" class="space-y-4">
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div class="form-control">
                         <label class="label">
                             <span class="label-text">Nombre</span>
                         </label>
-                        <input type="text" placeholder="Nombre" class="input input-bordered w-full" required />
+                        <input type="text" placeholder="Nombre" name="nombre" class="input input-bordered w-full" required />
                     </div>
                     <div class="form-control">
                         <label class="label">
                         <span class="label-text">Apellido</span>
                         </label>
-                        <input type="text" placeholder="Apellido" class="input input-bordered w-full" required />
+                        <input type="text" placeholder="Apellido" name="apellido" class="input input-bordered w-full" required />
+                    </div>
+                    <div class="form-control">
+                        <label class="label">
+                        <span class="label-text">Numero de Documento</span>
+                        </label>
+                        <select name="tipo_documento" class="select select-bordered w-full" required>
+                            <option disabled selected>Seleccione un tipo de documento</option>
+                            <option value="Cédula de Ciudadanía">Cédula de Ciudadanía</option>
+                            <option value="Cédula de Extranjería">Cédula de Extranjería</option>
+                            <option value="Tarjeta de Identidad">Tarjeta de Identidad</option>
+                            <option value="Pasaporte">Pasaporte</option>
+                        </select>
+                    </div>
+                    <div class="form-control">
+                        <label class="label">
+                        <span class="label-text">Numero de Documento</span>
+                        </label>
+                        <input type="number" placeholder="Numero de Documento" name="numero_documento" class="input input-bordered w-full" required />
                     </div>
                 </div>            
                 <div class="form-control">
                     <label class="label">
                         <span class="label-text">Email</span>
                     </label>
-                    <input type="email" placeholder="Email" class="input input-bordered w-full" required />
+                    <input type="email" placeholder="Email" name="correo" class="input input-bordered w-full" required />
                 </div>            
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div class="form-control">
                         <label class="label">
                         <span class="label-text">Contraseña</span>
                         </label>
-                        <input type="password" placeholder="Contraseña" class="input input-bordered w-full" required />
+                        <input type="password" placeholder="Contraseña" name="contrasena" class="input input-bordered w-full" required />
                     </div>
                     <div class="form-control">
                         <label class="label">
                         <span class="label-text">Confirmar Contraseña</span>
                         </label>
-                        <input type="password" placeholder="Confirmar Contraseña" class="input input-bordered w-full" required />
+                        <input type="password" placeholder="Confirmar Contraseña" name="confirmar_contrasena"class="input input-bordered w-full" required />
                     </div>
                 </div>            
                 <div class="form-control">
                     <label class="label">
                         <span class="label-text">Rol</span>
                     </label>
-                    <select class="select select-bordered w-full" required>
+                    <select class="select select-bordered w-full" name="rol" required>
                         <option disabled selected>Seleccione un rol</option>
-                        <option>Administrador</option>
-                        <option>Profesional</option>
-                        <option>Estudiante</option>
+                        <option value="Administrador">Administrador</option>
+                        <option value="Profesional">Profesional</option>
+                        <option value="Estudiante">Estudiante</option>
                     </select>
                 </div>
                 <div class="form-control">
@@ -228,108 +233,117 @@
                     </form>
                         <button class="btn btn-primary">Guardar</button>
                 </div>
-                <label for="nuevo-programa-modal" class="btn btn-outline">Cancelar</label>
-                <button type="submit" class="btn btn-primary">Crear programa</button>
             </form>
         </div>
-        
     </div>
 </dialog>
 
-<!-- Modal para editar usuario -->
+<!-- MODAL: EDITAR USUARIO -->
 <dialog id="modal-editar" class="modal">
-<div class="modal-box max-w-2xl">
-    <h3 class="font-bold text-lg">Editar Usuario</h3>
-    <div class="py-4">
-    <form class="space-y-4">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="form-control">
-            <label class="label">
-            <span class="label-text">Nombre</span>
-            </label>
-            <input type="text" value="María" class="input input-bordered w-full" required />
+    <div class="modal-box max-w-2xl">
+        <h3 class="font-bold text-lg">Editar Usuario</h3>
+        <div class="py-4">
+            <form action="../../../Controllers/Profesional_apoyo/actualizar_datos.php" method="POST" class="space-y-4">
+                <!-- ID oculto del usuario -->
+                <input type="hidden" name="id_usuario" id="editar-id-usuario" />
+                <!-- Nombre y Apellido -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="form-control">
+                        <label class="label">
+                            <span class="label-text">Nombre</span>
+                        </label>
+                        <input name="nombre" type="text" class="input input-bordered w-full" required />
+                    </div>
+                    <div class="form-control">
+                        <label class="label">
+                            <span class="label-text">Apellido</span>
+                        </label>
+                        <input name="apellido" type="text" class="input input-bordered w-full" required />
+                    </div>
+                </div>
+                <!-- Correo -->
+                <div class="form-control">
+                    <label class="label">
+                        <span class="label-text">Email</span>
+                    </label>
+                     <input name="correo" type="email" class="input input-bordered w-full" required />
+                </div>
+                <!-- Rol -->
+                <div class="form-control">
+                    <label class="label">
+                        <span class="label-text">Rol</span>
+                    </label>
+                    <select name="rol" class="select select-bordered w-full" required>
+                        <option value="Administrador">Administrador</option>
+                        <option value="Profesor">Profesor</option>
+                        <option value="Estudiante"  >Estudiante</option>
+                    </select>
+                </div>
+                <!-- Estado (solo visual) -->
+                <div class="form-control">
+                    <label class="label cursor-pointer justify-start gap-2">
+                        <input type="checkbox" checked class="checkbox checkbox-primary" disabled />
+                        <span class="label-text">Usuario activo</span>
+                    </label>
+                </div>
+                <!-- Botones -->
+                <div class="modal-action">
+                    <form method="dialog">
+                        <button class="btn">Cancelar</button>
+                    </form>
+                    <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+                </div>
+            </form>
         </div>
-        <div class="form-control">
-            <label class="label">
-            <span class="label-text">Apellido</span>
-            </label>
-            <input type="text" value="González" class="input input-bordered w-full" required />
-        </div>
-        </div>
-        
-        <div class="form-control">
-            <label class="label">
-            <span class="label-text">Email</span>
-            </label>
-            <input type="email" value="maria@ejemplo.com" class="input input-bordered w-full" required />
-        </div>
-        
-        <div class="form-control">
-            <label class="label">
-            <span class="label-text">Rol</span>
-            </label>
-            <select class="select select-bordered w-full" required>
-            <option>Administrador</option>
-            <option selected>Profesor</option>
-            <option>Estudiante</option>
-            </select>
-        </div>
-        
-        <div class="form-control">
-            <label class="label cursor-pointer justify-start gap-2">
-            <input type="checkbox" checked class="checkbox checkbox-primary" />
-            <span class="label-text">Usuario activo</span>
-            </label>
-        </div>
-        </form>
-    </div>
-    <div class="modal-action">
-        <form method="dialog">
-        <button class="btn">Cancelar</button>
-        </form>
-        <button class="btn btn-primary">Guardar Cambios</button>
-    </div>
     </div>
 </dialog>
 
-<!-- Modal para desactivar usuario -->
-<dialog id="modal-desactivar" class="modal">
+<!-- MODAL: CONSULTAR USUARIO -->
+<dialog id="modal-consultar" class="modal">
     <div class="modal-box">
-    <h3 class="font-bold text-lg">Desactivar Usuario</h3>
-    <div class="py-4">
-        <p>¿Estás seguro que deseas desactivar a <span class="font-semibold">María González</span>?</p>
-        <p class="text-sm text-warning mt-2">El usuario no podrá acceder al sistema pero sus datos se mantendrán.</p>
-    </div>
-    <div class="modal-action">
-        <form method="dialog">
-        <button class="btn">Cancelar</button>
-        </form>
-        <button class="btn btn-warning">Desactivar</button>
-    </div>
-    </div>
-</dialog>
-
-<!-- Modal para eliminar usuario -->
-<dialog id="modal-eliminar" class="modal">
-    <div class="modal-box">
-    <h3 class="font-bold text-lg">Eliminar Usuario</h3>
-    <div class="py-4">
-        <p>¿Estás seguro que deseas eliminar permanentemente a <span class="font-semibold">María González</span>?</p>
-        <p class="text-sm text-error mt-2">Esta acción no se puede deshacer y todos los datos del usuario serán eliminados.</p>
-    </div>
-    <div class="modal-action">
-        <form method="dialog">
-        <button class="btn">Cancelar</button>
-        </form>
-        <button class="btn btn-error">Eliminar</button>
-    </div>
+        <h3 class="font-bold text-lg">Consultar Usuario</h3>
+        <div class="py-4">
+            <p>Nombre: <span class="font-semibold">María González</span></p>
+            <p>Email: <span class="font-semibold">maria.gonzalez@example.com</span></p>
+            <p>Rol: <span class="font-semibold">Profesor</span></p>
+            <p>Estado: <span class="font-semibold">Activo</span></p>
+        </div>
+        <div class="modal-action">
+            <form action="../../../Controllers/Profesional_apoyo/consultar_datos.php" method="POST">
+                <button class="btn">Cerrar</button>
+            </form>
+        </div>
     </div>
 </dialog>
 
+<!-- ===================================================
+     SCRIPTS JS PARA FUNCIONALIDAD DE MODALES Y BOTONES
+=================================================== -->
 <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 <script>
-// Aquí puedes agregar cualquier lógica JavaScript necesaria
-// Por ejemplo, para manejar los formularios y las acciones
+document.addEventListener("DOMContentLoaded", function () {
+    // Seleccionar todos los botones de editar
+    const botonesEditar = document.querySelectorAll('.btn-editar');
+
+    botonesEditar.forEach(boton => {
+        boton.addEventListener('click', function () {
+            // Obtener datos del botón
+            const id = this.dataset.id;
+            const nombre = this.dataset.nombre;
+            const apellido = this.dataset.apellido;
+            const correo = this.dataset.correo;
+            const rol = this.dataset.rol;
+
+            // Llenar los campos del modal
+            document.querySelector('#editar-id-usuario').value = id;
+            document.querySelector('#modal-editar input[name="nombre"]').value = nombre;
+            document.querySelector('#modal-editar input[name="apellido"]').value = apellido;
+            document.querySelector('#modal-editar input[name="correo"]').value = correo;
+            document.querySelector('#modal-editar select[name="rol"]').value = rol;
+        });
+    });
+});
 </script>
+
 </body>
 </html>

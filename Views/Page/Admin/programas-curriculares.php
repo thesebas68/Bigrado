@@ -41,7 +41,7 @@ if (isset($_SESSION['error'])) {
     <div class="drawer-content flex flex-col bg-base-200 min-h-screen">
 
     <!-- HEADER -->
-    <?php include ("topbar-adm.php") ?>
+    <?php include ("topbar_admin.php") ?>
 
     <!-- CONTENIDO -->
     <main class="flex-1 px-12 py-8">
@@ -192,7 +192,7 @@ if (isset($_SESSION['error'])) {
 </div>
 
 <!-- SIDEBAR -->
-<?php include ("sidebar-adm.php") ?>
+<?php include ("sidebar_admin.php") ?>
 
 <!-- Modal para crear programa -->
 <input type="checkbox" id="nuevo-programa" class="modal-toggle"/>
