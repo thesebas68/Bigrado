@@ -58,31 +58,31 @@ class Programa_curricular {
     //     try {
     //         require_once __DIR__ . "/../Db/conexioDB.php";
     //         $sql = "UPDATE Programa_Curricular 
-    //             SET estado = 'inactivo', 
+    //             SET estado = 'I', 
     //                 usuario_actualizacion = ?,
     //                 fecha_actualizacion = NOW()
     //             WHERE id_Programa_Curricular = ?";
-    //         $eliminar = $conecDB->prepare($sql);
-    //         $eliminar->execute([$usuario_actualizacion, $id]);
+    //         $deshabilitar = $conecDB->prepare($sql);
+    //         $deshabilitar ->execute([$usuario_actualizacion, $id]);
     //         $conecDB = null;
     //         return true;
     //     } catch (Exception $e) {
     //         return $e;
     //     }
     // }
-    // public function elim_Programa_Curric($id,) {
-    //     try {
-    //         require_once __DIR__ . "/../Db/conexioDB.php";
-    //         $sql = "DELETE FROM Programa_Curricular 
-    //            WHERE id_Programa_Curricular = ?";
-    //         $eliminar = $conecDB->prepare($sql);
-    //         $eliminar->execute([$id]);
-    //         $conecDB = null;
-    //         return true;
-    //     } catch (Exception $e) {
-    //         return $e;
-    //     }
-    // }
+    public function elim_Programa_Curric($id,) {
+        try {
+            require_once __DIR__ . "/../Db/conexioDB.php";
+            $sql = "DELETE FROM Programa_Curricular 
+               WHERE id_Programa_Curricular = ?";
+            $eliminar = $conecDB->prepare($sql);
+            $eliminar->execute([$id]);
+            $conecDB = null;
+            return true;
+        } catch (Exception $e) {
+            return $e;
+        }
+    }
 
     /**
      * Consulta General de programas curriculares
