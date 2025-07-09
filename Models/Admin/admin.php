@@ -30,7 +30,7 @@ public function actualizar($id, $nombre, $apellido, $correo, $rol = null) {
         require_once __DIR__ . "/../Db/conexioDB.php";
 
         // Verificar si el correo ya existe para otro usuario
-        $verificar = $conecDB->prepare("SELECT id_Usuario FROM Usuario WHERE Correo_Electronico = ? AND id_Usuario != ?");
+        $verificar = $conecDB->prepare("SELECT id FROM Usuario WHERE Correo_Electronico = ? AND id != ?");
         $verificar->execute([$correo, $id]);
         $existe = $verificar->fetch(PDO::FETCH_ASSOC);
 
@@ -40,7 +40,7 @@ public function actualizar($id, $nombre, $apellido, $correo, $rol = null) {
         }
 
         // Actualizar usuario
-        $actualizar = $conecDB->prepare("UPDATE Usuario SET Nombres = ?, Apellidos = ?, Correo_Electronico = ?, Rol_usuario = ? WHERE id_Usuario = ?");
+        $actualizar = $conecDB->prepare("UPDATE Usuario SET Nombres = ?, Apellidos = ?, Correo_Electronico = ?, Rol_usuario = ? WHERE id = ?");
         $actualizar->execute([$nombre, $apellido, $correo, $rol, $id]);
 
         $conecDB = null;
@@ -55,7 +55,7 @@ public function desactivarUsuario($id_usuario) {
     try {
         include_once __DIR__ . '/../Db/conexioDB.php';
 
-        $consulta = $conecDB->prepare("UPDATE Usuario SET Estado_usuario = 'I' WHERE id_Usuario = ?");
+        $consulta = $conecDB->prepare("UPDATE Usuario SET Estado_usuario = 'I' WHERE id = ?");
         $consulta->execute([$id_usuario]);
 
         $conecDB = null;
@@ -73,7 +73,7 @@ public function desactivarUsuario($id_usuario) {
             include_once '../../Models/Db/conexioDB.php';
 
             // Preparar y ejecutar consulta
-            $consulta = $conecDB->prepare("SELECT * FROM Usuario WHERE Id_Usuario = ?");
+            $consulta = $conecDB->prepare("SELECT * FROM Usuario WHERE id = ?");
             $consulta->execute([$id_usuario]);
 
             // Obtener los datos
