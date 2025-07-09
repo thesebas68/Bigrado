@@ -80,7 +80,6 @@ CREATE TABLE Usuario (
     intentos_recuperacion INT DEFAULT 0,
     ultimo_intento_recuperacion DATETIME DEFAULT NULL,
     INDEX idx_token_recuperacion (token_recuperacion),          -- Índice para búsquedas por token de recuperación
-    INDEX idx_token_recuperacion (token_recuperacion),
     INDEX idx_token_expiracion (token_expiracion),
     INDEX idx_estado_usuario (Estado_usuario),            -- Índice para búsquedas por estado
     INDEX idx_genero_usuario (Genero),                    -- Índice para búsquedas por género
