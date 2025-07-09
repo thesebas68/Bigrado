@@ -102,7 +102,7 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
                                     </div>
                                 </td>
                                 <td><?= htmlspecialchars($u['Correo_Electronico']) ?></td>
-                                <td><span class="badge badge-primary"><?= htmlspecialchars($u['Rol_usuario']) ?></span></td>
+                                <td><span class="badge badge-primary"><?= htmlspecialchars($u['Nombre_Rol']) ?></span></td>
                                 <td>
                                     <span class="badge <?= $u['Estado_usuario'] == 'Activo' ? 'badge-success' : 'badge-error' ?>">
                                         <?= htmlspecialchars($u['Estado_usuario']) ?>

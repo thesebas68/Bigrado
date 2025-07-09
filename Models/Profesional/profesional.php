@@ -75,8 +75,14 @@ public function actualizar($id, $nombre, $apellido, $correo, $rol = null) {
     // Método para obtener todos los usuarios
     public function obtenerTodosLosUsuarios() {
     try {
-        include_once __DIR__ . '/../Db/conexioDB.php'; 
-        $consulta = $conecDB->query("SELECT * FROM Usuario");
+        include_once __DIR__ . '/../Db/conexioDB.php';
+
+        $consulta = $conecDB->query("
+            SELECT u.*, r.Nombre_Rol 
+            FROM Usuario u
+            LEFT JOIN Rol r ON u.Rol_usuario = r.id
+        ");
+
         $resultado = $consulta->fetchAll(PDO::FETCH_ASSOC);
         $conecDB = null;
         return $resultado;
