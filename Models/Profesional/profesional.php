@@ -25,24 +25,31 @@ class crear_usuario {
     }
 
     // Método para actualizar un usuario existente
-    public function actualizar($id, $nombre, $apellido, $correo, $rol = null) {
-        try {
-            include_once '../../Models/Db/conexioDB.php';
+public function actualizar($id, $nombre, $apellido, $correo, $rol = null) {
+    try {
+        require_once __DIR__ . "/../Db/conexioDB.php";
 
-            // Preparar sentencia SQL
-            $actualizar = $conecDB->prepare("UPDATE Usuario SET Nombres = ?, Apellidos = ?, Correo_Electronico = ?, Rol_usuario = ? WHERE id = ?");
-            
-            // Ejecutar la consulta
-            $actualizar->execute([$nombre, $apellido, $correo, $rol, $id]);
+        // Verificar si el correo ya existe para otro usuario
+        $verificar = $conecDB->prepare("SELECT id_Usuario FROM Usuario WHERE Correo_Electronico = ? AND id_Usuario != ?");
+        $verificar->execute([$correo, $id]);
+        $existe = $verificar->fetch(PDO::FETCH_ASSOC);
 
-            // Cerrar conexión
-            $conecDB = null;
-
-            return true;
-        } catch (Exception $e) {
-            return $e;
+        if ($existe) {
+            // Ya existe otro usuario con ese correo
+            return new Exception("Correo duplicado", 23000);
         }
+
+        // Actualizar usuario
+        $actualizar = $conecDB->prepare("UPDATE Usuario SET Nombres = ?, Apellidos = ?, Correo_Electronico = ?, Rol_usuario = ? WHERE id_Usuario = ?");
+        $actualizar->execute([$nombre, $apellido, $correo, $rol, $id]);
+
+        $conecDB = null;
+        return true;
+    } catch (Exception $e) {
+        return $e;
     }
+}
+
 
     // Método para obtener los datos de un usuario por su ID
     public function ObtenerDatosUsuario($id_usuario) {

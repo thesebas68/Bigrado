@@ -87,7 +87,7 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
                         <tbody>
                         <?php foreach ($listaUsuarios as $u): ?>
                             <tr>
-                                <td><?= htmlspecialchars($u['id']) ?></td>
+                                <td><?= htmlspecialchars($u['id_Usuario']) ?></td>
                                 <td>
                                     <div class="flex items-center gap-3">
                                         <div class="avatar">
@@ -112,7 +112,7 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
                                     <div class="flex gap-2">
                                         <button 
                                             class="btn btn-sm btn-outline btn-info btn-editar"
-                                            data-id="<?= $u['id'] ?>"
+                                            data-id="<?= $u['id_Usuario'] ?>"
                                             data-nombre="<?= htmlspecialchars($u['Nombres']) ?>"
                                             data-apellido="<?= htmlspecialchars($u['Apellidos']) ?>"
                                             data-correo="<?= htmlspecialchars($u['Correo_Electronico']) ?>"
@@ -245,20 +245,20 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
         <div class="py-4">
             <form action="../../../Controllers/Profesional_apoyo/actualizar_datos.php" method="POST" class="space-y-4">
                 <!-- ID oculto del usuario -->
-                <input type="hidden" name="id_usuario" value="1" /> 
+                <input type="hidden" name="id_usuario" id="editar-id-usuario" />
                 <!-- Nombre y Apellido -->
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div class="form-control">
                         <label class="label">
                             <span class="label-text">Nombre</span>
                         </label>
-                        <input name="nombre" type="text" value="María" class="input input-bordered w-full" required />
+                        <input name="nombre" type="text" class="input input-bordered w-full" required />
                     </div>
                     <div class="form-control">
                         <label class="label">
                             <span class="label-text">Apellido</span>
                         </label>
-                        <input name="apellido" type="text" value="González" class="input input-bordered w-full" required />
+                        <input name="apellido" type="text" class="input input-bordered w-full" required />
                     </div>
                 </div>
                 <!-- Correo -->
@@ -266,7 +266,7 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
                     <label class="label">
                         <span class="label-text">Email</span>
                     </label>
-                    <input name="correo" type="email" value="maria@ejemplo.com" class="input input-bordered w-full" required />
+                     <input name="correo" type="email" class="input input-bordered w-full" required />
                 </div>
                 <!-- Rol -->
                 <div class="form-control">
@@ -274,9 +274,9 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
                         <span class="label-text">Rol</span>
                     </label>
                     <select name="rol" class="select select-bordered w-full" required>
-                        <option>Administrador</option>
-                        <option selected>Profesor</option>
-                        <option>Estudiante</option>
+                        <option value="Administrador">Administrador</option>
+                        <option value="Profesor">Profesor</option>
+                        <option value="Estudiante"  >Estudiante</option>
                     </select>
                 </div>
                 <!-- Estado (solo visual) -->
@@ -335,7 +335,7 @@ document.addEventListener("DOMContentLoaded", function () {
             const rol = this.dataset.rol;
 
             // Llenar los campos del modal
-            document.querySelector('#modal-editar input[name="id_usuario"]').value = id;
+            document.querySelector('#editar-id-usuario').value = id;
             document.querySelector('#modal-editar input[name="nombre"]').value = nombre;
             document.querySelector('#modal-editar input[name="apellido"]').value = apellido;
             document.querySelector('#modal-editar input[name="correo"]').value = correo;
