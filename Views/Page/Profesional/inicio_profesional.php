@@ -121,9 +121,6 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
                                         >
                                             <i class="fi fi-rr-pencil"></i>
                                         </button>
-                                        <button class="btn btn-sm btn-outline btn-warning" onclick="document.getElementById('modal-desactivar').showModal()">
-                                            <i class="fi fi-rr-ban"></i>
-                                        </button>
                                     </div>
                                 </td>
                             </tr>
