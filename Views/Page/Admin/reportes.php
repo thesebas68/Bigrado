@@ -34,7 +34,7 @@
             <!-- Cards de reportes -->
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
                 <!-- Card: Usuarios -->
-                <label for="modal-fechas" 
+                <label for="modal-usuarios"
                         class="bg-white px-6 py-7 flex items-center gap-4 rounded-box shadow-sm hover:bg-gray-100 transition cursor-pointer">
                     <i class="fi fi-rr-users"></i>
                     <span class="label-text">Usuarios</span>
@@ -47,29 +47,30 @@
                 </label>
                 
                 <!-- Card: Convenios -->
-                <label for="modal-fechas" class="bg-white px-6 py-7 flex items-center gap-3 rounded-box shadow-sm hover:bg-gray-100 transition cursor-pointer">
+                <label for="modal-convenios" class="bg-white px-6 py-7 flex items-center gap-3 rounded-box shadow-sm hover:bg-gray-100 transition cursor-pointer">
                     <i class="fi fi-rr-school"></i>
                     <span class="label-text">Convenios</span>
                 </label>
 
                 <!-- Card: Convocatorias -->
-                <label for="modal-fechas" class="bg-white px-6 py-7 flex items-center gap-3 rounded-box shadow-sm hover:bg-gray-100 transition cursor-pointer">
+                <label for="modal-convocatorias" class="bg-white px-6 py-7 flex items-center gap-3 rounded-box shadow-sm hover:bg-gray-100 transition cursor-pointer">
                     <i class="fi fi-rr-calendar"></i>
                     <span class="label-text">Convocatorias</span>
                 </label>
 
                 <!-- Card: Inscripciones -->
-                <label for="modal-fechas" class="bg-white px-6 py-7 flex items-center gap-3 rounded-box shadow-sm hover:bg-gray-100 transition cursor-pointer">
+                <label for="modal-inscripciones" class="bg-white px-6 py-7 flex items-center gap-3 rounded-box shadow-sm hover:bg-gray-100 transition cursor-pointer">
                     <i class="fi fi-rr-blog-pencil"></i>
                     <span class="label-text">Inscripciones</span>
                 </label>
 
                 <!-- Card: Seguimientos -->
-                <label for="modal-fechas" class="bg-white px-6 py-7 flex items-center gap-3 rounded-box shadow-sm hover:bg-gray-100 transition cursor-pointer">
+                <label for="modal-seguimientos" class="bg-white px-6 py-7 flex items-center gap-3 rounded-box shadow-sm hover:bg-gray-100 transition cursor-pointer">
                     <i class="fi fi-rr-list-timeline"></i>
                     <span class="label-text">Seguimientos</span>
                 </label>
             </div>
+        </div>
     </main>
 </div>
 
@@ -87,9 +88,8 @@
         </div>
 
         <!-- Formulario de fechas -->
+        <!-- <form class="flex flex-col gap-4" method="POST" action=""> -->
         <div class="flex flex-col gap-4">
-        
-
             <!-- <div class="form-control">
                 <label class="label"><span class="label-text">Desde</span></label>
                 <input type="date" class="input input-bordered w-full" name="desde" required />
@@ -104,8 +104,8 @@
                 <a href="../../../Controllers/Admin/Reportes/reporte-pdf-prog-curricular.php" class="btn btn-primary">PDF</a>
                 <a href="../../../Controllers/Admin/Reportes/reporte-xls-prog-curricular.php" class="btn btn-primary">Excel</a>
             </div>
-        
         </div>
+        <!-- </form> -->
     </div>
 </div>
 
