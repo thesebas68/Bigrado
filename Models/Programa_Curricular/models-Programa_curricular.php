@@ -5,7 +5,7 @@ class Programa_curricular {
     /**
      * Agrega un nuevo programa curricular a la base de datos
      */
-   public function insert_Programa_Curric($nombre, $sede, $facultad, $coordinador, $telefono, $correo,$nivel_formacion, $usuario_creacion) {
+    public function insert_Programa_Curric($nombre, $sede, $facultad, $coordinador, $telefono, $correo,$nivel_formacion, $usuario_creacion) {
     try {
         require_once __DIR__ . "/../Db/conexioDB.php";
 

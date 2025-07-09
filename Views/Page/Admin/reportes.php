@@ -35,48 +35,37 @@
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
                 <!-- Card: Usuarios -->
                 <label for="modal-fechas" 
-                        class="bg-white px-6 py-7 flex items-center gap-4 rounded-box shadow-sm hover:bg-gray-100 transition cursor-pointer"
-                        data-reporte="Usuarios" onclick="seleccionarReporte(this)">
+                        class="bg-white px-6 py-7 flex items-center gap-4 rounded-box shadow-sm hover:bg-gray-100 transition cursor-pointer">
                     <i class="fi fi-rr-users"></i>
                     <span class="label-text">Usuarios</span>
                 </label>
 
                 <!-- Card: Programas curriculares -->
-                <label for="modal-fechas" 
-                        class="bg-white px-6 py-7 flex items-center gap-3 rounded-box shadow-sm hover:bg-gray-100 transition cursor-pointer"
-                        data-reporte="Programas curriculares" onclick="seleccionarReporte(this)">
+                <label for="modal-prog-curri" class="bg-white px-6 py-7 flex items-center gap-3 rounded-box shadow-sm hover:bg-gray-100 transition cursor-pointer">
                     <i class="fi fi-rr-table-list"></i>
                     <span class="label-text">Programas curriculares</span>
                 </label>
                 
                 <!-- Card: Convenios -->
-                <label for="modal-fechas" 
-                        class="bg-white px-6 py-7 flex items-center gap-3 rounded-box shadow-sm hover:bg-gray-100 transition cursor-pointer"
-                        data-reporte="Convenios" onclick="seleccionarReporte(this)">
+                <label for="modal-fechas" class="bg-white px-6 py-7 flex items-center gap-3 rounded-box shadow-sm hover:bg-gray-100 transition cursor-pointer">
                     <i class="fi fi-rr-school"></i>
                     <span class="label-text">Convenios</span>
                 </label>
 
                 <!-- Card: Convocatorias -->
-                <label for="modal-fechas" 
-                        class="bg-white px-6 py-7 flex items-center gap-3 rounded-box shadow-sm hover:bg-gray-100 transition cursor-pointer"
-                        data-reporte="Convocatorias" onclick="seleccionarReporte(this)">
+                <label for="modal-fechas" class="bg-white px-6 py-7 flex items-center gap-3 rounded-box shadow-sm hover:bg-gray-100 transition cursor-pointer">
                     <i class="fi fi-rr-calendar"></i>
                     <span class="label-text">Convocatorias</span>
                 </label>
 
                 <!-- Card: Inscripciones -->
-                <label for="modal-fechas" 
-                        class="bg-white px-6 py-7 flex items-center gap-3 rounded-box shadow-sm hover:bg-gray-100 transition cursor-pointer"
-                        data-reporte="Inscripciones" onclick="seleccionarReporte(this)">
+                <label for="modal-fechas" class="bg-white px-6 py-7 flex items-center gap-3 rounded-box shadow-sm hover:bg-gray-100 transition cursor-pointer">
                     <i class="fi fi-rr-blog-pencil"></i>
                     <span class="label-text">Inscripciones</span>
                 </label>
 
                 <!-- Card: Seguimientos -->
-                <label for="modal-fechas" 
-                        class="bg-white px-6 py-7 flex items-center gap-3 rounded-box shadow-sm hover:bg-gray-100 transition cursor-pointer"
-                        data-reporte="Seguimientos" onclick="seleccionarReporte(this)">
+                <label for="modal-fechas" class="bg-white px-6 py-7 flex items-center gap-3 rounded-box shadow-sm hover:bg-gray-100 transition cursor-pointer">
                     <i class="fi fi-rr-list-timeline"></i>
                     <span class="label-text">Seguimientos</span>
                 </label>
@@ -87,20 +76,21 @@
 <!-- SIDEBAR -->
 <?php include ("sidebar-adm.php") ?>
 
-<!-- Modal para exportar el reporte -->
-<input type="checkbox" id="modal-fechas" class="modal-toggle"/>
+<!-- Modal para exportar el reporte de programas curriculares -->
+<input type="checkbox" id="modal-prog-curri" class="modal-toggle"/>
 <div class="modal">
     <div class="modal-box rounded-xl max-w-sm">
+        
         <div class="flex justify-between items-center mb-4">
             <h3 class="font-bold text-lg">Generar reporte</h3>
-            <label for="modal-fechas" class="cursor-pointer text-xl">✕</label>
+            <label for="modal-prog-curri" class="cursor-pointer text-xl">✕</label>
         </div>
 
         <!-- Formulario de fechas -->
-        <form class="flex flex-col gap-4" method="POST" action="">
-            <input type="hidden" name="reporte" id="reporteSeleccionado" />
+        <div class="flex flex-col gap-4">
+        
 
-            <div class="form-control">
+            <!-- <div class="form-control">
                 <label class="label"><span class="label-text">Desde</span></label>
                 <input type="date" class="input input-bordered w-full" name="desde" required />
             </div>
@@ -108,21 +98,17 @@
             <div class="form-control">
                 <label class="label"><span class="label-text">Hasta</span></label>
                 <input type="date" class="input input-bordered w-full" name="hasta" required />
-            </div>
+            </div> -->
 
             <div class="flex justify-end gap-2 mt-4">
-                <button type="submit" class="btn btn-primary">Generar reporte</button>
+                <a href="../../../Controllers/Admin/Reportes/reporte-pdf-prog-curricular.php" class="btn btn-primary">PDF</a>
+                <a href="../../../Controllers/Admin/Reportes/reporte-xls-prog-curricular.php" class="btn btn-primary">Excel</a>
             </div>
-        </form>
+        
+        </div>
     </div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-<script>
-function seleccionarReporte(elemento) {
-    const reporte = elemento.getAttribute('data-reporte');
-    document.getElementById('reporteSeleccionado').value = reporte;
-}
-</script>
 </body>
 </html>

@@ -210,12 +210,12 @@ if (isset($_SESSION['error'])) {
                 <label class="label"><span class="label-text">Sede del programa curricular</span></label>
                 <select class="select select-bordered w-full" name="sedeCurri" required>
                     <option value="" disabled selected>Selecciona</option>
-                    <option value="bogota">Bogotá</option>
-                    <option value="medellin">Medellín</option>
-                    <option value="manizales">Manizales</option>
-                    <option value="palmira">Palmira</option>
-                    <option value="lapaz">La Paz</option>
-                    <option value="otro">Otro</option>
+                    <option value="Bogotá">Bogotá</option>
+                    <option value="Medellín">Medellín</option>
+                    <option value="Manizales">Manizales</option>
+                    <option value="Palmira">Palmira</option>
+                    <option value="La Paz">La Paz</option>
+                    <option value="Otro">Otro</option>
                 </select>
             </div>
 
@@ -223,12 +223,12 @@ if (isset($_SESSION['error'])) {
                 <label class="label"><span class="label-text">Facultad del programa curricular</span></label>
                 <select class="select select-bordered w-full" name="facultadCurri" required>
                     <option value="" disabled selected>Selecciona</option>
-                    <option value="ingenieria">Ingeniería</option>
-                    <option value="minas">Minas</option>
-                    <option value="ingyarqu">Ingeniería y arquitectura</option>
-                    <option value="ingyadmin">Ingeniería y administración</option>
-                    <option value="ciencias">Ciencias</option>
-                    <option value="otro">Otro</option>
+                    <option value="Ingeniería">Ingeniería</option>
+                    <option value="Minas">Minas</option>
+                    <option value="Ingeniería y arquitectura">Ingeniería y arquitectura</option>
+                    <option value="Ingeniería y administración">Ingeniería y administración</option>
+                    <option value="Ciencias">Ciencias</option>
+                    <option value="Otro">Otro</option>
                 </select>
             </div>
 
@@ -236,8 +236,8 @@ if (isset($_SESSION['error'])) {
                 <label class="label"><span class="label-text">Nivel de formación</span></label>
                 <select class="select select-bordered w-full" name="nivelformacion" required>
                     <option value="" disabled selected>Selecciona</option>
-                    <option value="pregrado">Pregrado</option>
-                    <option value="posgrado">Posgrado</option>
+                    <option value="Pregrado">Pregrado</option>
+                    <option value="Posgrado">Posgrado</option>
                 </select>
             </div>
 
