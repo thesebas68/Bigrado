@@ -70,19 +70,19 @@ class Programa_curricular {
     //         return $e;
     //     }
     // }
-    public function elim_Programa_Curric($id,) {
-        try {
-            require_once __DIR__ . "/../Db/conexioDB.php";
-            $sql = "DELETE FROM Programa_Curricular 
-               WHERE id_Programa_Curricular = ?";
-            $eliminar = $conecDB->prepare($sql);
-            $eliminar->execute([$id]);
-            $conecDB = null;
-            return true;
-        } catch (Exception $e) {
-            return $e;
-        }
-    }
+    // public function elim_Programa_Curric($id,) {
+    //     try {
+    //         require_once __DIR__ . "/../Db/conexioDB.php";
+    //         $sql = "DELETE FROM Programa_Curricular 
+    //            WHERE id_Programa_Curricular = ?";
+    //         $eliminar = $conecDB->prepare($sql);
+    //         $eliminar->execute([$id]);
+    //         $conecDB = null;
+    //         return true;
+    //     } catch (Exception $e) {
+    //         return $e;
+    //     }
+    // }
 
     /**
      * Consulta General de programas curriculares
