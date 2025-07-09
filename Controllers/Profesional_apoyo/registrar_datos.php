@@ -1,4 +1,5 @@
 <?php
+session_start();
 include_once '../../Models/Profesional/profesional.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -9,14 +10,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $correo = $_POST['correo'];
     $contrasena = $_POST['contrasena'];
     $confirmar_contrasena = $_POST['confirmar_contrasena'];
-    $rol = $_POST['rol']; // Ej: Administrador, Profesional, Estudiante
+    $rol = $_POST['rol'];
 
     // Validar contraseñas
     if ($contrasena !== $confirmar_contrasena) {
-        echo "<script>
-            alert('Las contraseñas no coinciden');
-            location.href='../../Views/Page/Profesional/inicio_profesional.php';
-        </script>";
+        $_SESSION['alerta'] = [
+            'tipo' => 'error',
+            'titulo' => 'Contraseña no coincide',
+            'mensaje' => 'Las contraseñas ingresadas no coinciden.'
+        ];
+        header('Location: ../../Views/Page/Profesional/inicio_profesional.php');
         exit();
     }
 
@@ -30,34 +33,46 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $id_rol = $roles[$rol] ?? null;
 
     if (!$id_rol) {
-        echo "<script>
-            alert('Rol no válido');
-            location.href='../../Views/Page/Profesional/inicio_profesional.php';
-            </script>";
+        $_SESSION['alerta'] = [
+            'tipo' => 'warning',
+            'titulo' => 'Rol no válido',
+            'mensaje' => 'Seleccione un rol válido para continuar.'
+        ];
+        header('Location: ../../Views/Page/Profesional/inicio_profesional.php');
         exit();
     }
 
-    $registrar = new crear_usuario();
-    $respuesta = $registrar->registrar($nombre, $apellido, $tipo_documento, $numero_documento, $correo, $contrasena, $id_rol);
+    try {
+        $registrar = new crear_usuario();
+        $respuesta = $registrar->registrar($nombre, $apellido, $tipo_documento, $numero_documento, $correo, $contrasena, $id_rol);
 
-
-    if ($respuesta instanceof Exception) {
-        if ($respuesta->getCode() == 23000) {
-            echo "<script>
-                alert('El usuario ya existe, verifique cédula o correo electrónico');
-                location.href='../../Views/Page/Profesional/inicio_profesional.php';
-            </script>";
+        if ($respuesta === true) {
+            $_SESSION['alerta'] = [
+                'tipo' => 'success',
+                'titulo' => 'Registro exitoso',
+                'mensaje' => 'Usuario creado correctamente.'
+            ];
         } else {
-            echo "<script>
-                alert('Error de conexión, intente más tarde');
-                location.href='../../Views/Page/Profesional/inicio_profesional.php';
-            </script>";
+            $_SESSION['alerta'] = [
+                'tipo' => 'error',
+                'titulo' => 'Error',
+                'mensaje' => 'No se pudo registrar el usuario. Intente nuevamente.'
+            ];
         }
-    } elseif ($respuesta === true) {
-        echo "<script>
-            alert('Registro exitoso, datos registrados correctamente');
-            location.href='../../Views/Page/Profesional/inicio_profesional.php';
-        </script>";
+
+    } catch (PDOException $e) {
+        $mensaje = ($e->getCode() == 23000)
+            ? 'El usuario ya existe. Verifique cédula o correo.'
+            : 'Error en la base de datos.';
+
+        $_SESSION['alerta'] = [
+            'tipo' => 'error',
+            'titulo' => 'Error al registrar',
+            'mensaje' => $mensaje
+        ];
     }
+
+    header('Location: ../../Views/Page/Profesional/inicio_profesional.php');
+    exit();
 }
 ?>

@@ -1,12 +1,10 @@
 <?php
-
-// =======================================================
-// INCLUSIÓN DEL MODELO Y OBTENCIÓN DE USUARIOS
-// =======================================================
+session_start();
 include_once '../../../Models/Admin/admin.php';
 $usuario = new crear_usuario();
 $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
 ?>
+
 
 <!DOCTYPE html>
 <html lang="es">
@@ -347,6 +345,18 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 });
 </script>
+<!-- SweetAlert2 CDN -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<?php if (isset($_SESSION['alerta'])): ?>
+<script>
+    Swal.fire({
+        icon: '<?= $_SESSION['alerta']['tipo'] ?>',
+        title: '<?= $_SESSION['alerta']['titulo'] ?>',
+        text: '<?= $_SESSION['alerta']['mensaje'] ?>',
+        confirmButtonColor: '#3085d6'
+    });
+</script>
+<?php unset($_SESSION['alerta']); endif; ?>
 
 </body>
 </html>
