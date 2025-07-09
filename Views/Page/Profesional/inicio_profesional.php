@@ -22,31 +22,21 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
 </head>
 <body>
 
-<!-- ===================================================
-     CONTENEDOR PRINCIPAL CON SIDEBAR Y CONTENIDO
-=================================================== -->
+<!-- ======================CONTENEDOR PRINCIPAL CON SIDEBAR Y CONTENIDO======= -->
 <div class="drawer lg:drawer-open">
     <input id="drawer-toggle" type="checkbox" class="drawer-toggle" />
 
-    <!-- ===============================================
-         CONTENIDO PRINCIPAL
-    =============================================== -->
+    <!-- ==================CONTENIDO PRINCIPAL================ -->
     <div class="drawer-content flex flex-col bg-base-200 min-h-screen">
 
-        <!-- ===========================================
-             HEADER SUPERIOR
-        ============================================ -->
+        <!-- ==============HEADER SUPERIOR============= -->
         <?php include ("topbar_profesional.php") ?>
 
-        <!-- ===========================================
-             SECCIÓN PRINCIPAL
-        ============================================ -->
+        <!-- =============SECCIÓN PRINCIPAL=========== -->
         <main class="flex-1 p-4">
             <div class="flex flex-col gap-4">
 
-                <!-- ===================================
-                     ENCABEZADO DE LA SECCIÓN
-                =================================== -->
+                <!-- ============ENCABEZADO DE LA SECCIÓN================ -->
                 <div class="flex justify-between items-center">
                     <h1 class="text-2xl font-bold">Bienvenido [Nombre]</h1>
                     <button class="btn btn-primary" onclick="document.getElementById('modal-crear').showModal()">
@@ -55,9 +45,7 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
                     </button>
                 </div>        
 
-                <!-- ===================================
-                     FILTROS Y BÚSQUEDA
-                =================================== -->
+                <!-- ======FILTROS Y BÚSQUEDA======== -->
                 <div class="flex flex-col md:flex-row gap-4 bg-base-100 p-4 rounded-box shadow-sm">
                     <div class="flex-1">
                         <label class="input input-bordered flex items-center gap-2">
@@ -83,9 +71,7 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
                     </div>
                 </div>        
 
-                <!-- ===================================
-                     TABLA DE USUARIOS
-                =================================== -->
+                <!-- ==================TABLA DE USUARIOS============= -->
                 <div class="overflow-x-auto bg-base-100 rounded-box shadow-sm">
                     <table class="table">
                         <thead>
@@ -146,9 +132,7 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
                     </table>
                 </div>
             
-                <!-- ===================================
-                     PAGINACIÓN
-                =================================== -->
+                <!-- ================PAGINACIÓN================== -->
                 <div class="flex justify-center">
                     <div class="join">
                         <button class="join-item btn">«</button>
@@ -162,15 +146,11 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
         </main>
     </div>
 
-    <!-- ===============================================
-         SIDEBAR LATERAL
-    =============================================== -->
+    <!-- ============SIDEBAR LATERAL=============== -->
     <?php include ("sidebar_profesional.php") ?>
 </div>
 
-<!-- ===================================================
-     MODALES PARA ACCIONES DE USUARIO
-=================================================== -->
+<!-- =======================MODALES PARA ACCIONES DE USUARIO============== -->
 
 <!-- MODAL: CREAR USUARIO -->
 <dialog id="modal-crear" class="modal">
@@ -236,9 +216,9 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
                     </label>
                     <select class="select select-bordered w-full" name="rol" required>
                         <option disabled selected>Seleccione un rol</option>
-                        <option>Administrador</option>
-                        <option>Profesional</option>
-                        <option>Estudiante</option>
+                        <option value="Administrador">Administrador</option>
+                        <option value="Profesional">Profesional</option>
+                        <option value="Estudiante">Estudiante</option>
                     </select>
                 </div>
                 <div class="form-control">
