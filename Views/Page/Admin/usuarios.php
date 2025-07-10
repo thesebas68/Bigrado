@@ -170,9 +170,18 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
                                             data-nombre="<?= htmlspecialchars($u['Nombres']) ?>"
                                             data-apellido="<?= htmlspecialchars($u['Apellidos']) ?>"
                                             data-correo="<?= htmlspecialchars($u['Correo_Electronico']) ?>"
-                                            data-tipo-documento="<?= htmlspecialchars($u['Tipo_Documento'] ?? '') ?>"
-                                            data-numero-documento="<?= htmlspecialchars($u['Numero_Documento'] ?? '') ?>"
-                                            data-rol="<?= htmlspecialchars($u['Rol_usuario']) ?>">
+                                            data-tipo-documento="<?= htmlspecialchars($u['Tipo_Identificacion']) ?>"
+                                            data-numero-documento="<?= htmlspecialchars($u['Numero_Identificacion']) ?>"
+                                            data-foto="<?= htmlspecialchars($u['Foto_Perfil'] ?? '') ?>"
+                                            data-rol="<?= htmlspecialchars($u['Rol_usuario']) ?>"
+                                            data-fecha-nac="<?= htmlspecialchars($u['Fecha_Nacimiento']) ?>"
+                                            data-lugar-nac="<?= htmlspecialchars($u['Lugar_Nacimiento']) ?>"
+                                            data-genero="<?= htmlspecialchars($u['Genero']) ?>"
+                                            data-nacionalidad="<?= htmlspecialchars($u['Nacionalidad']) ?>"
+                                            data-direccion="<?= htmlspecialchars($u['Direccion']) ?>"
+                                            data-ciudad="<?= htmlspecialchars($u['Ciudad']) ?>"
+                                            data-departamento="<?= htmlspecialchars($u['Departamento']) ?>"
+                                            data-telefono="<?= htmlspecialchars($u['Telefono']) ?>">
                                             <i class="fi fi-rr-pencil"></i>
                                         </label>
                                         
@@ -537,15 +546,18 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
         <h3 class="font-bold text-lg mb-4">Editar usuario</h3>
         <!-- Formulario de registro -->
         <div class="py-4">
-            <form class="space-y-4" method="POST" action="">
+            <form class="space-y-4" method="POST" action="../../../Controllers/Admin/Usuarios/contr-usuarios-Edit.php" enctype="multipart/form-data">
+                <input type="hidden" name="id_usuario" id="id_usuario">
+                <input type="hidden" name="foto_actual" id="foto_actual">
+                
                 <div class="form-control">
                     <h2 class="mb-3">Tipo de usuario</h2>
                     <label class="label"><span class="label-text">Rol</span></label>
-                    <select class="select select-bordered w-full" name="rol" required>
-                        <option disabled selected>Seleccione un rol</option>
-                        <option>Administrador</option>
-                        <option>Profesional</option>
-                        <option>Estudiante</option>
+                    <select class="select select-bordered w-full" name="rol" id="rol" required>
+                        <option disabled value="">Seleccione un rol</option>
+                        <option value="Administrador">Administrador</option>
+                        <option value="Profesional">Profesional</option>
+                        <option value="Estudiante">Estudiante</option>
                     </select>
                 </div>
                 
@@ -554,29 +566,29 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
                     <div class="flex justify-center mb-4">
                         <div class="form-control">
                             <div class="flex justify-between items-center mb-2">
-                                <label class="label" name="foto" ><span class="label-text">Foto de perfil</span></label>
+                                <label class="label"><span class="label-text">Foto de perfil</span></label>
                                 <label id="resetButton" class="cursor-pointer label"><i class="fi fi-rr-replace"></i></label>
                             </div>
                             <label for="fotoInput" class="cursor-pointer relative w-32 h-32 mx-auto">
                                 <img id="preview" src="../../Img/character.png" class="w-32 h-32 object-cover rounded-full border hover:opacity-80 transition-opacity duration-200 border-base-300" />
-                                <input type="file" id="fotoInput" accept="image/*" class="hidden" />
+                                <input type="file" id="fotoInput" name="foto" accept="image/*" class="hidden" />
                             </label> 
                         </div>
                     </div>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-2">
                         <div class="form-control">
                             <label class="label"><span class="label-text">Nombre</span></label>
-                            <input type="text" class="input input-bordered w-full" required />
+                            <input type="text" name="nombre" id="nombre" class="input input-bordered w-full" required />
                         </div>
                         <div class="form-control">
                             <label class="label"><span class="label-text">Apellido</span></label>
-                            <input type="text" class="input input-bordered w-full" required />
+                            <input type="text" name="apellido" id="apellido" class="input input-bordered w-full" required />
                         </div>
                     </div>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-2">
                         <div class="form-control">
                             <label class="label"><span class="label-text">Tipo de identificación</span></label>
-                            <select class="select select-bordered w-full" name="tipo_id" required>
+                            <select class="select select-bordered w-full" name="tipo_id" id="tipo_id" required>
                                 <option value="" disabled selected>Selecciona una opción</option>
                                 <option value="CC">Cédula</option>
                                 <option value="TI">Tarjeta de identidad</option>
@@ -585,23 +597,23 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
                         </div>
                         <div class="form-control">
                             <label class="label"><span class="label-text">Número de identificación</span></label>
-                            <input type="text" class="input input-bordered w-full" name="numero_id" required />
+                            <input type="text" name="numero_id" id="numero_id" class="input input-bordered w-full" required />
                         </div>
                     </div>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-2">
                         <div class="form-control">
                             <label class="label"><span class="label-text">Fecha de nacimiento</span></label>
-                            <input type="date" class="input input-bordered w-full" name="fecha_nac" required />
+                            <input type="date" name="fecha_nac" id="fecha_nac" class="input input-bordered w-full" required />
                         </div>
                         <div class="form-control">
                             <label class="label"><span class="label-text">Lugar de nacimiento</span></label>
-                            <input type="text" class="input input-bordered w-full" name="lugar_nac" required />
+                            <input type="text" name="lugar_nac" id="lugar_nac" class="input input-bordered w-full" required />
                         </div>
                     </div>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-2">
                         <div class="form-control">
                             <label class="label"><span class="label-text">Género</span></label>
-                            <select class="select select-bordered w-full" name="genero" required>
+                            <select class="select select-bordered w-full" name="genero" id="genero" required>
                                 <option value="" disabled selected>Selecciona</option>
                                 <option value="M">Masculino</option>
                                 <option value="F">Femenino</option>
@@ -610,7 +622,7 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
                         </div>
                         <div class="form-control">
                             <label class="label"><span class="label-text">Nacionalidad</span></label>
-                            <input type="text" class="input input-bordered w-full" name="nacionalidad" required />
+                            <input type="text" name="nacionalidad" id="nacionalidad" class="input input-bordered w-full" required />
                         </div>
                     </div>
                 </div>
@@ -622,26 +634,26 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
                     <h2 class="mb-3 mt-3">Información de contacto</h2>
                     <div class="form-control mb-2">
                         <label class="label"><span class="label-text">Dirección</span></label>
-                        <input type="text" class="input input-bordered w-full" name="direccion" required/>
+                        <input type="text" name="direccion" id="direccion" class="input input-bordered w-full" required/>
                     </div>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-2">                        
                         <div class="form-control">
                             <label class="label"><span class="label-text">Ciudad</span></label>
-                            <input type="text" class="input input-bordered w-full" name="ciudad" required/>
+                            <input type="text" name="ciudad" id="ciudad" class="input input-bordered w-full" required/>
                         </div>
                         <div class="form-control">
                             <label class="label"><span class="label-text">Departamento</span></label>
-                            <input type="text" class="input input-bordered w-full" name="departamento" required/>
+                            <input type="text" name="departamento" id="departamento" class="input input-bordered w-full" required/>
                         </div>
                     </div>
                     <div class="form-control mb-2">
                         <label class="label"><span class="label-text">Correo electrónico</span></label>
-                        <input type="email" class="input input-bordered w-full" name="correo" required/>
+                        <input type="email" name="correo" id="correo" class="input input-bordered w-full" required/>
                     </div>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-2">
                         <div class="form-control">
                             <label class="label"><span class="label-text">Teléfono</span></label>
-                            <input type="text" class="input input-bordered w-full" name="telefono" required/>
+                            <input type="text" name="telefono" id="telefono" class="input input-bordered w-full" required/>
                         </div>                        
                     </div>
                 </div>   
@@ -653,16 +665,16 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
                     <h2 class="mb-3 mt-3">Contacto de emergencia</h2>
                     <div class="form-control mb-2">
                         <label class="label"><span class="label-text">Nombre</span></label>
-                        <input type="text" class="input input-bordered w-full" name="nombre_emergencia" required/>
+                        <input type="text" name="nombre_emergencia" id="nombre_emergencia" class="input input-bordered w-full" />
                     </div>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-2">                        
                         <div class="form-control">
                             <label class="label"><span class="label-text">Parentesco</span></label>
-                            <input type="text" class="input input-bordered w-full" name="parentesco" required/>
+                            <input type="text" name="parentesco" id="parentesco" class="input input-bordered w-full" />
                         </div>
                         <div class="form-control">
                             <label class="label"><span class="label-text">Teléfono</span></label>
-                            <input type="text" class="input input-bordered w-full" name="telefono_emergencia" required/>
+                            <input type="text" name="telefono_emergencia" id="telefono_emergencia" class="input input-bordered w-full" />
                         </div>
                     </div>
                 </div>
