@@ -1,10 +1,9 @@
 <?php
 session_start();
 
-include_once '../../../Models/Admin/models-usuarios.php';
+require_once '../../../Models/Admin/models-usuarios.php';
 
 if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["id"])) {
-    include_once "../../../Models/Admin/usuarios.php";
     $usuario = new crear_usuario();
 
     $id = $_POST["id"];
