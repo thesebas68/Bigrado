@@ -22,17 +22,67 @@ document.addEventListener("DOMContentLoaded", function () {
     const botonesConsultar = document.querySelectorAll('.btn-consultar');
     botonesConsultar.forEach(boton => {
         boton.addEventListener('click', function() {
-            const nombre = this.dataset.nombre;
-            const apellido = this.dataset.apellido;
-            const correo = this.dataset.correo;
-            const rol = this.dataset.rol;
-            const estado = this.dataset.estado;
+            // Obtener todos los datos del botón
+            const datos = {
+                rol: this.getAttribute('data-rol'),
+                foto: this.getAttribute('data-foto'),
+                nombre: this.getAttribute('data-nombre'),
+                apellido: this.getAttribute('data-apellido'),
+                tipoIdentificacion: this.getAttribute('data-tipo-identificacion'),
+                numeroIdentificacion: this.getAttribute('data-numero-identificacion'),
+                fechaNacimiento: this.getAttribute('data-fecha-nacimiento'),
+                lugarNacimiento: this.getAttribute('data-lugar-nacimiento'),
+                genero: this.getAttribute('data-genero'),
+                nacionalidad: this.getAttribute('data-nacionalidad'),
+                direccion: this.getAttribute('data-direccion'),
+                ciudad: this.getAttribute('data-ciudad'),
+                departamento: this.getAttribute('data-departamento'),
+                correo: this.getAttribute('data-correo'),
+                nombreContacto: this.getAttribute('data-nombre-contacto'),
+                parentescoContacto: this.getAttribute('data-parentesco-contacto'),
+                telefonoContacto: this.getAttribute('data-telefono-contacto'),
+                estado: this.getAttribute('data-estado')
+            };
 
-            // Llenar modal de consulta
-            document.querySelector('#detalle-usuario + .modal input[name="nombre"]').value = nombre + ' ' + apellido;
-            document.querySelector('#detalle-usuario + .modal input[name="correo"]').value = correo;
-            document.querySelector('#detalle-usuario + .modal select[name="rol"]').value = rol;
-            // Puedes agregar más campos según necesites
+            // Llenar el modal con los datos
+            // Foto de perfil
+            const fotoPerfil = document.getElementById('foto-perfil');
+            if (datos.foto) {
+                fotoPerfil.src = datos.foto;
+                fotoPerfil.onerror = function() {
+                    this.src = '../../Img/character.png';
+                };
+            }
+
+            // Información básica
+            document.getElementById('rol-usuario').value = datos.rol || 'N/A';
+            document.getElementById('nombre-usuario').value = datos.nombre || 'N/A';
+            document.getElementById('apellido-usuario').value = datos.apellido || 'N/A';
+            
+            // Documentos
+            document.getElementById('tipo-identificacion').value = datos.tipoIdentificacion || 'N/A';
+            document.getElementById('numero-identificacion').value = datos.numeroIdentificacion || 'N/A';
+            
+            // Datos personales
+            document.getElementById('fecha-nacimiento').value = datos.fechaNacimiento || '';
+            document.getElementById('lugar-nacimiento').value = datos.lugarNacimiento || 'N/A';
+            document.getElementById('genero-usuario').value = datos.genero || '';
+            document.getElementById('nacionalidad-usuario').value = datos.nacionalidad || 'N/A';
+            
+            // Contacto
+            document.getElementById('direccion-usuario').value = datos.direccion || 'N/A';
+            document.getElementById('ciudad-usuario').value = datos.ciudad || 'N/A';
+            document.getElementById('departamento-usuario').value = datos.departamento || 'N/A';
+            document.getElementById('correo-usuario').value = datos.correo || 'N/A';
+            document.getElementById('telefono-usuario').value = datos.telefono || 'N/A';
+            
+            // Contacto emergencia
+            document.getElementById('nombre-emergencia').value = datos.nombreContacto || 'N/A';
+            document.getElementById('parentesco-emergencia').value = datos.parentescoContacto || 'N/A';
+            document.getElementById('telefono-emergencia').value = datos.telefonoContacto || 'N/A';
+            
+            // Estado
+            document.getElementById('estado-usuario').value = datos.estado || 'N/A';
         });
     });
 
