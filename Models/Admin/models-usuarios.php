@@ -3,26 +3,46 @@ class crear_usuario {
 
     // Método para registrar un nuevo usuario
     public function registrar($rol, $foto, $nombre, $apellido, $tipo_id, $numero_id, $fecha_nac, $lugar_nac, $genero, $nacionalidad, $direccion, $ciudad, $departamento, $correo, $telefono, $password) {
-        try {
-            require_once __DIR__ . "/../Db/conexioDB.php";
+    try {
+        require_once __DIR__ . "/../Db/conexioDB.php";
 
-            // Encriptar la contraseña
-            $hash_contraseña = password_hash($password, PASSWORD_BCRYPT);
+        // Encriptar la contraseña
+        $hash_contraseña = password_hash($password, PASSWORD_BCRYPT);
 
-            // Preparar sentencia SQL
-            $insertar = $conecDB->prepare("INSERT INTO Usuario (Rol_usuario, Foto_Perfil, Nombres, Apellidos, Tipo_Identificacion, Numero_Identificacion, Fecha_Nacimiento, Lugar_Nacimiento, Genero, Nacionalidad, Direccion, Ciudad, Departamento, Correo_Electronico, Telefono, Clave_hash) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
-            
-            // Ejecutar la consulta
-            $insertar->execute([$rol, $foto, $nombre, $apellido, $tipo_id, $numero_id, $fecha_nac, $lugar_nac, $genero, $nacionalidad, $direccion, $ciudad, $departamento, $correo, $telefono, $hash_contraseña]);
+        // Preparar sentencia SQL con nombres de columnas explícitos
+        $sql = "INSERT INTO Usuario (
+            Rol_usuario, Foto_Perfil, Nombres, Apellidos, 
+            Tipo_Identificacion, Numero_Identificacion, 
+            Fecha_Nacimiento, Lugar_Nacimiento, Genero, 
+            Nacionalidad, Direccion, Ciudad, Departamento, 
+            Correo_Electronico, Telefono, Clave_hash
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        
+        $insertar = $conecDB->prepare($sql);
+        
+        // Ejecutar la consulta con todos los parámetros
+        $resultado = $insertar->execute([
+            $rol, $foto, $nombre, $apellido, 
+            $tipo_id, $numero_id, 
+            $fecha_nac, $lugar_nac, $genero, 
+            $nacionalidad, $direccion, $ciudad, $departamento, 
+            $correo, $telefono, $hash_contraseña
+        ]);
 
-            // Cerrar conexión
-            $conecDB = null;
-
+        // Verificar si se insertó correctamente
+        if ($resultado && $insertar->rowCount() > 0) {
             return true;
-        } catch (Exception $e) {
-            return $e;
+        } else {
+            // Obtener información del error si hay alguno
+            $errorInfo = $insertar->errorInfo();
+            throw new Exception("Error al registrar: " . $errorInfo[2]);
         }
+    } catch (Exception $e) {
+        // Registrar el error en logs
+        error_log("Error en registrar(): " . $e->getMessage());
+        throw $e; // Relanzar la excepción para manejarla en el controlador
     }
+}
 
 
     // Método para actualizar un usuario existente
