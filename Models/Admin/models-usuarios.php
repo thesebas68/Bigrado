@@ -46,30 +46,60 @@ class crear_usuario {
 
 
     // Método para actualizar un usuario existente
-public function editar($id, $foto, $nombre, $apellido, $tipo_id, $numero_id, $fecha_nac, $lugar_nac, $genero, $nacionalidad, $direccion, $ciudad, $departamento, $correo, $telefono, $password) {
+    public function editar($id, $foto, $nombre, $apellido, $tipo_id, $numero_id, $fecha_nac, $lugar_nac, $genero, $nacionalidad, $direccion, $ciudad, $departamento, $correo, $telefono, $password) {
     try {
         require_once __DIR__ . "/../Db/conexioDB.php";
 
-        // Verificar si el correo ya existe para otro usuario
-        $verificar = $conecDB->prepare("SELECT id FROM Usuario WHERE Correo_Electronico = ? AND id != ?");
-        $verificar->execute([$correo, $id]);
+        // Verificar si el correo o número de ID ya existen para otro usuario
+        $verificar = $conecDB->prepare("SELECT id FROM Usuario WHERE (Correo_Electronico = ? OR Numero_Identificacion = ?) AND id != ?");
+        $verificar->execute([$correo, $numero_id, $id]);
         $existe = $verificar->fetch(PDO::FETCH_ASSOC);
 
         if ($existe) {
-            // Ya existe otro usuario con ese correo
-            return new Exception("Correo duplicado", 23000);
+            // Ya existe otro usuario con ese correo o número de identificación
+            return new Exception("Correo o número de identificación duplicado", 23000);
         }
 
-        // Actualizar usuario
-        $actualizar = $conecDB->prepare("UPDATE Usuario SET Rol_usuario = ?, Foto_Perfil = ?, Nombres = ?, Apellidos = ?, Tipo_Identificacion = ?, Numero_Identificacion = ?, Fecha_Nacimiento = ?, Lugar_Nacimiento = ?, Genero = ?, Nacionalidad = ?, Direccion = ?, Ciudad = ?, Departamento = ?, Correo_Electronico = ?, Telefono = ?, Clave_hash = ? WHERE id = ?");
-        $actualizar->execute([$id, $foto, $nombre, $apellido, $tipo_id, $numero_id, $fecha_nac, $lugar_nac, $genero, $nacionalidad, $direccion, $ciudad, $departamento, $correo, $telefono, $password]);
+        // Construir la consulta SQL
+        $sql = "UPDATE Usuario SET 
+                Foto_Perfil = ?, 
+                Nombres = ?, 
+                Apellidos = ?, 
+                Tipo_Identificacion = ?, 
+                Numero_Identificacion = ?, 
+                Fecha_Nacimiento = ?, 
+                Lugar_Nacimiento = ?, 
+                Genero = ?, 
+                Nacionalidad = ?, 
+                Direccion = ?, 
+                Ciudad = ?, 
+                Departamento = ?, 
+                Correo_Electronico = ?, 
+                Telefono = ? 
+                WHERE id = ?";
+        
+        $params = [
+            $foto, $nombre, $apellido, $tipo_id, $numero_id, 
+            $fecha_nac, $lugar_nac, $genero, $nacionalidad, 
+            $direccion, $ciudad, $departamento, $correo, $telefono, 
+            $id
+        ];
 
-        $conecDB = null;
-        return true;
-    } catch (Exception $e) {
-        return $e;
+            // Si se proporciona contraseña, actualizarla también
+            if ($password !== null) {
+                $sql = str_replace("WHERE id = ?", "Clave_hash = ?, WHERE id = ?", $sql);
+                array_splice($params, -1, 0, [$password]);
+            }
+
+            // Actualizar usuario
+            $actualizar = $conecDB->prepare($sql);
+            $actualizar->execute($params);
+
+            return true;
+            } catch (Exception $e) {
+            return $e;
+            }
     }
-}
 
 // Método para desactivar un usuario
 public function cambiarEstadoUsuario($id, $nuevoEstado) {
