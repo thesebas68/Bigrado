@@ -1,9 +1,10 @@
 <?php
 
 // INCLUSIÓN DEL MODELO Y OBTENCIÓN DE USUARIOS
-// include_once '../../../Models/Admin/models-usuarios.php';
-// $usuario = new crear_usuario();
-// $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
+session_start();
+include_once '../../../Models/Admin/models-usuarios.php';
+$usuario = new crear_usuario();
+$listaUsuarios = $usuario->obtenerTodosLosUsuarios();
 ?>
 
 <!DOCTYPE html>
@@ -87,7 +88,8 @@
                     <thead>
                         <tr>
                             <th>ID</th>
-                            <th>Nombre</th>                            
+                            <th>Nombre</th>
+                            <th>Correo electrónico</th>
                             <th>Identificación</th>
                             <th>Rol</th>
                             <th>Estado</th>
@@ -95,97 +97,105 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <!-- Ejemplo de de datos estáticos -->
-                        <tr>
-                            <td>1</td>
-                            <td>
-                                <div class="flex items-center gap-3">                                    
-                                    <div>
-                                        <div class="font-bold">{{ Nombre }} {{ Apellido }}</div> <!-- Intentar manejar nombre y apellido como datos independientes, si no es posible, manejar un solo campo -->
-                                        <div class="text-sm opacity-50">maria@ejemplo.com</div>
+                        <?php foreach ($listaUsuarios as $u): ?>
+                            <tr>
+                                <td><?= htmlspecialchars($u['id']) ?></td>
+                                <td>
+                                    <div class="flex items-center gap-3">
+                                         <!-- Mostrar la imagen del usuario  -->
+
+                                        <div class="avatar">
+                                            <div class="w-10 h-10 rounded-full ring-1 ring-gray-200">
+                                                <?php 
+                                                // Verificar si existe la imagen y es accesible
+                                                $rutaImagen = !empty($u['ruta_foto']) ? 
+                                                    str_replace('../../../Assets', '../../Assets', $u['ruta_foto']) : 
+                                                    '../../Img/character.png';
+                                                
+                                                $rutaCompleta = str_replace('../../', '../../../', $rutaImagen);
+                                                ?>
+                                                
+                                                <?php if (!empty($u['ruta_foto']) && file_exists($rutaCompleta)): ?>
+                                                    <img src="<?= htmlspecialchars($rutaImagen) ?>" 
+                                                        alt="Foto de <?= htmlspecialchars($u['Nombres'] . ' ' . $u['Apellidos']) ?>"
+                                                        class="object-cover w-full h-full"
+                                                        loading="lazy"
+                                                        onerror="this.src='../../Img/character.png'" />
+                                                <?php else: ?>
+                                                    <!-- Mostrar iniciales como fallback elegante -->
+                                                    <div class="bg-neutral text-neutral-content w-full h-full flex items-center justify-center rounded-full">
+                                                        <span class="text-xs font-bold">
+                                                            <?= strtoupper(substr($u['Nombres'], 0, 1) . substr($u['Apellidos'], 0, 1)) ?>
+                                                        </span>
+                                                    </div>
+                                                <?php endif; ?>
+                                            </div>
+                                        </div>
+                                        <!-- Mostrar el nombre del usuario y el correo electrónico -->
+                                        <div>
+                                            <div class="font-bold"><?= htmlspecialchars($u['Nombres'] . ' ' . $u['Apellidos']) ?></div>
+                                            <div class="text-sm opacity-50"><?= htmlspecialchars($u['Correo_Electronico']) ?></div>
+                                        </div>
                                     </div>
-                                </div>
-                            </td>
-                            <td>1022123456</td>
-                            <td><span class="badge bg-indigo-100 text-indigo-700 border-0">Administrador</span></td>
-                            <td><span class="badge bg-emerald-100 text-emerald-700 border-0">Activo</span></td>
-                            <td>
-                                <div class="flex gap-2">
-                                    <div class="flex justify-end">
-                                        <label for="detalle-usuario" class="btn btn-sm btn-outline btn-success"><i class="fi fi-rr-search"></i></label>
+                                </td>
+                                <td><?= htmlspecialchars($u['Correo_Electronico']) ?></td>
+                                <td>
+                                    <strong><?= htmlspecialchars($u['Tipo_Identificacion'] ?? ' ') ?> :</strong> <?= htmlspecialchars($u['Numero_Identificacion'] ?? '') ?>
+                                </td>
+                                <td><span class="badge <?= 
+                                    $u['Nombre_Rol'] == 'Administrador' ? 'bg-indigo-100 text-indigo-700' : 
+                                    ($u['Nombre_Rol'] == 'Profesor' ? 'bg-pink-100 text-pink-700' : 'bg-cyan-100 text-cyan-700') 
+                                    ?> border-0"><?= htmlspecialchars($u['Nombre_Rol']) ?></span></td>
+                                <td><span class="badge <?= $u['Estado_usuario'] == 'Activo' ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700' ?> border-0">
+                                    <?= htmlspecialchars($u['Estado_usuario']) ?>
+                                </span></td>
+                                <td>
+                                    <div class="flex gap-2">
+                                        <!-- Botón Consultar -->
+                                        <label for="detalle-usuario" class="btn btn-sm btn-outline btn-success btn-consultar"
+                                            data-id="<?= $u['id'] ?>"
+                                            data-nombre="<?= htmlspecialchars($u['Nombres']) ?>"
+                                            data-apellido="<?= htmlspecialchars($u['Apellidos']) ?>"
+                                            data-correo="<?= htmlspecialchars($u['Correo_Electronico']) ?>"
+                                            data-tipo-documento="<?= htmlspecialchars($u['Tipo_Documento'] ?? '') ?>"
+                                            data-numero-documento="<?= htmlspecialchars($u['Numero_Documento'] ?? '') ?>"
+                                            data-rol="<?= htmlspecialchars($u['Nombre_Rol']) ?>"
+                                            data-estado="<?= htmlspecialchars($u['Estado_usuario']) ?>">
+                                            <i class="fi fi-rr-search"></i>
+                                        </label>
+                                        
+                                        <!-- Botón Editar -->
+                                        <label for="editar-usuario" class="btn btn-sm btn-outline btn-info btn-editar"
+                                            data-id="<?= $u['id'] ?>"
+                                            data-nombre="<?= htmlspecialchars($u['Nombres']) ?>"
+                                            data-apellido="<?= htmlspecialchars($u['Apellidos']) ?>"
+                                            data-correo="<?= htmlspecialchars($u['Correo_Electronico']) ?>"
+                                            data-tipo-documento="<?= htmlspecialchars($u['Tipo_Documento'] ?? '') ?>"
+                                            data-numero-documento="<?= htmlspecialchars($u['Numero_Documento'] ?? '') ?>"
+                                            data-rol="<?= htmlspecialchars($u['Rol_usuario']) ?>">
+                                            <i class="fi fi-rr-pencil"></i>
+                                        </label>
+                                        
+                                        <!-- Botón Desactivar/Activar -->
+                                        <button type="button" onclick="confirmarCambioEstado(this)" 
+                                        class="btn btn-sm btn-outline btn-warning"
+                                        data-id="<?= $u['id'] ?>"
+                                        data-nombre="<?= htmlspecialchars($u['Nombres'].' '.$u['Apellidos']) ?>"
+                                        data-estado="<?= $u['Estado_usuario'] === 'Activo' ? 'Desactivar' : 'Activar' ?>">
+                                        <i class="fi fi-rr-circle"></i>
+                                        </button>
+
+                                        <!-- Botón Eliminar -->
+                                        <button type="button" onclick="confirmarEliminacion(this)" 
+                                        class="btn btn-sm btn-outline btn-error"
+                                        data-id="<?= $u['id'] ?>"
+                                        data-nombre="<?= htmlspecialchars($u['Nombres'].' '.$u['Apellidos']) ?>">
+                                        <i class="fi fi-rr-trash"></i>
+                                        </button>
                                     </div>
-                                    <div class="flex justify-end">
-                                        <label for="editar-usuario" class="btn btn-sm btn-outline btn-info"><i class="fi fi-rr-pencil"></i></label>
-                                    </div>
-                                    <div class="flex justify-end">
-                                        <label for="desactivar-usuario" class="btn btn-sm btn-outline btn-warning"><i class="fi fi-rr-circle"></i></label>
-                                    </div>  
-                                    <div class="flex justify-end">
-                                        <label for="eliminar-usuario" class="btn btn-sm btn-outline btn-error"><i class="fi fi-rr-trash"></i></label>
-                                    </div>
-                                </div>
-                            </td>
-                        </tr>                
-                        <tr>
-                            <td>1</td>
-                            <td>
-                                <div class="flex items-center gap-3">                                    
-                                    <div>
-                                        <div class="font-bold">{{ Nombre }} {{ Apellido }}</div> <!-- Intentar manejar nombre y apellido como datos independientes, si no es posible, manejar un solo campo -->
-                                        <div class="text-sm opacity-50">camilo@ejemplo.com</div>
-                                    </div>
-                                </div>
-                            </td>
-                            <td>1065189324</td>
-                            <td><span class="badge bg-pink-100 text-pink-700 border-0">Profesor</span></td>
-                            <td><span class="badge bg-emerald-100 text-emerald-700 border-0">Activo</span></td>
-                            <td>
-                                <div class="flex gap-2">
-                                    <div class="flex justify-end">
-                                        <label for="detalle-usuario" class="btn btn-sm btn-outline btn-success"><i class="fi fi-rr-search"></i></label>
-                                    </div>
-                                    <div class="flex justify-end">
-                                        <label for="editar-usuario" class="btn btn-sm btn-outline btn-info"><i class="fi fi-rr-pencil"></i></label>
-                                    </div>
-                                    <div class="flex justify-end">
-                                        <label for="desactivar-usuario" class="btn btn-sm btn-outline btn-warning"><i class="fi fi-rr-circle"></i></label>
-                                    </div>  
-                                    <div class="flex justify-end">
-                                        <label for="eliminar-usuario" class="btn btn-sm btn-outline btn-error"><i class="fi fi-rr-trash"></i></label>
-                                    </div>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>1</td>
-                            <td>
-                                <div class="flex items-center gap-3">                                    
-                                    <div>
-                                        <div class="font-bold">{{ Nombre }} {{ Apellido }}</div> <!-- Intentar manejar nombre y apellido como datos independientes, si no es posible, manejar un solo campo -->
-                                        <div class="text-sm opacity-50">pedro@ejemplo.com</div>
-                                    </div>
-                                </div>
-                            </td>
-                            <td>1023258417</td>
-                            <td><span class="badge bg-cyan-100 text-cyan-700 border-0">Estudiante</span></td>
-                            <td><span class="badge bg-rose-100 text-rose-700 border-0">Inactivo</span></td>
-                            <td>
-                                <div class="flex gap-2">
-                                    <div class="flex justify-end">
-                                        <label for="detalle-usuario" class="btn btn-sm btn-outline btn-success"><i class="fi fi-rr-search"></i></label>
-                                    </div>
-                                    <div class="flex justify-end">
-                                        <label for="editar-usuario" class="btn btn-sm btn-outline btn-info"><i class="fi fi-rr-pencil"></i></label>
-                                    </div>
-                                    <div class="flex justify-end">
-                                        <label for="desactivar-usuario" class="btn btn-sm btn-outline btn-warning"><i class="fi fi-rr-circle"></i></label>
-                                    </div>  
-                                    <div class="flex justify-end">
-                                        <label for="eliminar-usuario" class="btn btn-sm btn-outline btn-error"><i class="fi fi-rr-trash"></i></label>
-                                    </div>
-                                </div>
-                            </td>
-                        </tr>
+                                </td>
+                            </tr>
+                        <?php endforeach; ?>
                     </tbody>
                 </table>
             </div>
@@ -213,7 +223,7 @@
         <h3 class="font-bold text-lg mb-4">Crear nuevo usuario</h3>
         <!-- Formulario de registro -->
         <div class="py-4">
-            <form class="space-y-4" method="POST" enctype="multipart/form-data" action="../../../Controllers/Admin/Usuarios/registrar_datos.php">
+            <form class="space-y-4" method="POST" enctype="multipart/form-data" action="../../../Controllers/Admin/Usuarios/contr-usuarios-Reg.php">
                 <div class="form-control">
                     <h2 class="mb-3">Tipo de usuario</h2>
                     <label class="label"><span class="label-text">Rol</span></label>
@@ -701,7 +711,35 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<script src="../../Js/Admin-Usuarios.js"></script>
 <script src="../../Js/filtrobusqueda.js"></script>
 <script src="../../Js/fotousuario.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<?php if (isset($_SESSION['alerta'])): ?>
+<script>
+    const Toast = Swal.mixin({
+        toast: true,
+        position: 'top-end',
+        showConfirmButton: false,
+        timer: 3000,
+        timerProgressBar: true,
+        background: '#ffffff',
+        didOpen: (toast) => {
+            toast.addEventListener('mouseenter', Swal.stopTimer)
+            toast.addEventListener('mouseleave', Swal.resumeTimer)
+        }
+    });
+
+    Toast.fire({
+        icon: '<?= $_SESSION['alerta']['tipo'] ?>',
+        title: '<?= $_SESSION['alerta']['titulo'] ?>',
+        text: '<?= $_SESSION['alerta']['mensaje'] ?>'
+    });
+</script>
+<?php 
+unset($_SESSION['alerta']); 
+endif; 
+?>
 </body>
 </html>
