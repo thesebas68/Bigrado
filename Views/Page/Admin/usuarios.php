@@ -177,12 +177,14 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
                                         </label>
                                         
                                         <!-- Botón Desactivar/Activar -->
+                                        
                                         <button type="button" onclick="confirmarCambioEstado(this)" 
-                                        class="btn btn-sm btn-outline btn-warning"
-                                        data-id="<?= $u['id'] ?>"
-                                        data-nombre="<?= htmlspecialchars($u['Nombres'].' '.$u['Apellidos']) ?>"
-                                        data-estado="<?= $u['Estado_usuario'] === 'Activo' ? 'Desactivar' : 'Activar' ?>">
-                                        <i class="fi fi-rr-circle"></i>
+                                            class="btn btn-sm btn-outline <?= $u['Estado_usuario'] === 'A' ? 'btn-warning' : 'btn-success' ?>"
+                                            data-id="<?= $u['id'] ?>"
+                                            data-nombre="<?= htmlspecialchars($u['Nombres'].' '.$u['Apellidos']) ?>"
+                                            data-estado="<?= $u['Estado_usuario'] === 'A' ? 'Desactivar' : 'Activar' ?>"
+                                            title="<?= $u['Estado_usuario'] === 'A' ? 'Desactivar usuario' : 'Activar usuario' ?>">
+                                            <i class="fi fi-rr-circle"></i>
                                         </button>
 
                                         <!-- Botón Eliminar -->
