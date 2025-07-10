@@ -160,7 +160,19 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
                                             data-tipo-identificacion="<?= htmlspecialchars($u['Tipo_Identificacion'] ?? '') ?>"
                                             data-numero-identificacion="<?= htmlspecialchars($u['Numero_Identificacion'] ?? '') ?>"
                                             data-rol="<?= htmlspecialchars($u['Nombre_Rol']) ?>"
-                                            data-estado="<?= htmlspecialchars($u['Estado_usuario']) ?>">
+                                            data-estado="<?= htmlspecialchars($u['Estado_usuario']) ?>"
+                                            data-foto="<?= htmlspecialchars($u['Foto_Perfil'] ?? '') ?>"
+                                            data-fecha-nac="<?= htmlspecialchars($u['Fecha_Nacimiento'] ?? '') ?>"
+                                            data-lugar-nac="<?= htmlspecialchars($u['Lugar_Nacimiento'] ?? '') ?>"
+                                            data-genero="<?= htmlspecialchars($u['Genero'] ?? '') ?>"
+                                            data-nacionalidad="<?= htmlspecialchars($u['Nacionalidad'] ?? '') ?>"
+                                            data-direccion="<?= htmlspecialchars($u['Direccion'] ?? '') ?>"
+                                            data-ciudad="<?= htmlspecialchars($u['Ciudad'] ?? '') ?>"
+                                            data-departamento="<?= htmlspecialchars($u['Departamento'] ?? '') ?>"
+                                            data-telefono="<?= htmlspecialchars($u['Telefono'] ?? '') ?>"
+                                            data-nombre-emergencia="<?= htmlspecialchars($u['Nombre_Emergencia'] ?? '') ?>"
+                                            data-parentesco="<?= htmlspecialchars($u['Parentesco_Emergencia'] ?? '') ?>"
+                                            data-telefono-emergencia="<?= htmlspecialchars($u['Telefono_Emergencia'] ?? '') ?>">
                                             <i class="fi fi-rr-search"></i>
                                         </label>
                                         
