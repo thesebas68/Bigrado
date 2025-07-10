@@ -52,7 +52,7 @@ public function editar($id, $foto, $nombre, $apellido, $tipo_id, $numero_id, $fe
 }
 
 // Método para desactivar un usuario
-public function desactivar($id) {
+public function desactivarUsuario($id) {
     try {
         include_once __DIR__ . '/../Db/conexioDB.php';
 
@@ -89,8 +89,48 @@ public function desactivar($id) {
         }
     }
 
+    // // Método para obtener todos los usuarios
+    // public function consultar() {
+    // try {
+    //     include_once __DIR__ . '/../Db/conexioDB.php';
+
+    //     $consulta = $conecDB->query("
+    //         SELECT u.*, r.Nombre_Rol 
+    //         FROM Usuario u
+    //         LEFT JOIN Rol r ON u.Rol_usuario = r.id
+    //     ");
+
+    //     $resultado = $consulta->fetchAll(PDO::FETCH_ASSOC);
+    //     $conecDB = null;
+    //     return $resultado;
+    // } catch (Exception $e) {
+    //     return [];
+    // }
+    // }
+
+    // Método para obtener los datos de un usuario por su ID
+    public function ObtenerDatosUsuario($id_usuario) {
+        try {
+            include_once '../../Models/Db/conexioDB.php';
+
+            // Preparar y ejecutar consulta
+            $consulta = $conecDB->prepare("SELECT * FROM Usuario WHERE id = ?");
+            $consulta->execute([$id_usuario]);
+
+            // Obtener los datos
+            $datos = $consulta->fetch(PDO::FETCH_ASSOC);
+
+            // Cerrar conexión
+            $conecDB = null;
+
+            return $datos;
+        } catch (Exception $e) {
+            return $e;
+        }
+    }
+
     // Método para obtener todos los usuarios
-    public function consultar() {
+    public function obtenerTodosLosUsuarios() {
     try {
         include_once __DIR__ . '/../Db/conexioDB.php';
 
@@ -107,6 +147,5 @@ public function desactivar($id) {
         return [];
     }
 }
-
 }
 ?>
