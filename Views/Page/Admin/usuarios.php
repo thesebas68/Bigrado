@@ -287,7 +287,7 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-2">
                         <div class="form-control">
                             <label class="label"><span class="label-text">Género</span></label>
-                            <select class="select select-bordered w-full" name="genero" required>
+                            <select class="select select-bordered w-full" name="crear_genero" required>
                                 <option value="" disabled selected>Selecciona</option>
                                 <option value="M">Masculino</option>
                                 <option value="F">Femenino</option>
@@ -370,12 +370,6 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
                     </div>  
                 </div>
                 
-                <!-- <div class="form-control">
-                    <label class="label cursor-pointer justify-start gap-2">
-                        <input type="checkbox" checked class="checkbox checkbox-primary" />
-                        <span class="label-text">Usuario activo</span>
-                    </label>
-                </div> -->
 
                 <!-- Botones del modal -->
                 <div class="flex justify-end gap-2 mt-6">
