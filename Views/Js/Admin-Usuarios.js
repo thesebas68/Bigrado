@@ -142,12 +142,18 @@ function confirmarCambioEstado(button) {
             form.method = 'POST';
             form.action = `../../../Controllers/Admin/Usuarios/contr-usuarios-Desac.php`;
             
-            const input = document.createElement('input');
-            input.type = 'hidden';
-            input.name = 'id';
-            input.value = id;
+            const inputId = document.createElement('input');
+            inputId.type = 'hidden';
+            inputId.name = 'id';
+            inputId.value = id;
             
-            form.appendChild(input);
+            const inputAccion = document.createElement('input');
+            inputAccion.type = 'hidden';
+            inputAccion.name = 'accion';
+            inputAccion.value = accion.toLowerCase();
+            
+            form.appendChild(inputId);
+            form.appendChild(inputAccion);
             document.body.appendChild(form);
             form.submit();
         }
