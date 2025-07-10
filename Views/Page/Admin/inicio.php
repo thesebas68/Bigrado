@@ -1,6 +1,6 @@
 <?php
 session_start();
-include_once '../../../Models/Admin/admin.php';
+include_once '../../../Models/Admin/models-usuarios.php';
 $usuario = new crear_usuario();
 $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
 ?>
