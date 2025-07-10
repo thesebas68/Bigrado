@@ -167,21 +167,24 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
                                         <!-- Botón Editar -->
                                         <label for="editar-usuario" class="btn btn-sm btn-outline btn-info btn-editar"
                                             data-id="<?= $u['id'] ?>"
-                                            data-nombre="<?= htmlspecialchars($u['Nombres']) ?>"
-                                            data-apellido="<?= htmlspecialchars($u['Apellidos']) ?>"
-                                            data-correo="<?= htmlspecialchars($u['Correo_Electronico']) ?>"
-                                            data-tipo-documento="<?= htmlspecialchars($u['Tipo_Identificacion']) ?>"
-                                            data-numero-documento="<?= htmlspecialchars($u['Numero_Identificacion']) ?>"
+                                            data-nombre="<?= htmlspecialchars($u['Nombres'] ?? '') ?>"
+                                            data-apellido="<?= htmlspecialchars($u['Apellidos'] ?? '') ?>"
+                                            data-correo="<?= htmlspecialchars($u['Correo_Electronico'] ?? '') ?>"
+                                            data-rol="<?= htmlspecialchars($u['Rol_usuario'] ?? '') ?>"
+                                            data-tipo-documento="<?= htmlspecialchars($u['Tipo_Identificacion'] ?? '') ?>"
+                                            data-numero-documento="<?= htmlspecialchars($u['Numero_Identificacion'] ?? '') ?>"
                                             data-foto="<?= htmlspecialchars($u['Foto_Perfil'] ?? '') ?>"
-                                            data-rol="<?= htmlspecialchars($u['Rol_usuario']) ?>"
-                                            data-fecha-nac="<?= htmlspecialchars($u['Fecha_Nacimiento']) ?>"
-                                            data-lugar-nac="<?= htmlspecialchars($u['Lugar_Nacimiento']) ?>"
-                                            data-genero="<?= htmlspecialchars($u['Genero']) ?>"
-                                            data-nacionalidad="<?= htmlspecialchars($u['Nacionalidad']) ?>"
-                                            data-direccion="<?= htmlspecialchars($u['Direccion']) ?>"
-                                            data-ciudad="<?= htmlspecialchars($u['Ciudad']) ?>"
-                                            data-departamento="<?= htmlspecialchars($u['Departamento']) ?>"
-                                            data-telefono="<?= htmlspecialchars($u['Telefono']) ?>">
+                                            data-fecha-nac="<?= htmlspecialchars($u['Fecha_Nacimiento'] ?? '') ?>"
+                                            data-lugar-nac="<?= htmlspecialchars($u['Lugar_Nacimiento'] ?? '') ?>"
+                                            data-genero="<?= htmlspecialchars($u['Genero'] ?? '') ?>"
+                                            data-nacionalidad="<?= htmlspecialchars($u['Nacionalidad'] ?? '') ?>"
+                                            data-direccion="<?= htmlspecialchars($u['Direccion'] ?? '') ?>"
+                                            data-ciudad="<?= htmlspecialchars($u['Ciudad'] ?? '') ?>"
+                                            data-departamento="<?= htmlspecialchars($u['Departamento'] ?? '') ?>"
+                                            data-telefono="<?= htmlspecialchars($u['Telefono'] ?? '') ?>"
+                                            data-nombre-emergencia="<?= htmlspecialchars($u['Nombre_Emergencia'] ?? '') ?>"
+                                            data-parentesco="<?= htmlspecialchars($u['Parentesco_Emergencia'] ?? '') ?>"
+                                            data-telefono-emergencia="<?= htmlspecialchars($u['Telefono_Emergencia'] ?? '') ?>">
                                             <i class="fi fi-rr-pencil"></i>
                                         </label>
                                         
