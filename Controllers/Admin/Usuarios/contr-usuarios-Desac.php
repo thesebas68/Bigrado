@@ -3,26 +3,32 @@ session_start();
 
 include_once '../../../Models/Admin/models-usuarios.php';
 
-if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["id"])) {
-    include_once "../../../Models/Admin/admin.php";
+if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["id"]) && isset($_POST["accion"])) {
+   
     $usuario = new crear_usuario();
 
     $id = $_POST["id"];
+    $accion = $_POST["accion"]; // 'activar' o 'desactivar'
     
     try {
-        $resultado = $usuario->desactivarUsuario($id);
+        $nuevoEstado = $accion === 'activar' ? 'A' : 'I';
+        $resultado = $usuario->cambiarEstadoUsuario($id, $nuevoEstado);
 
         if ($resultado === true) {
             $_SESSION['alerta'] = [
                 'tipo' => 'success',
-                'titulo' => 'Usuario desactivado',
-                'mensaje' => 'El usuario ha sido desactivado correctamente.'
+                'titulo' => $accion === 'activar' ? 'Usuario activado' : 'Usuario desactivado',
+                'mensaje' => $accion === 'activar' 
+                    ? 'El usuario ha sido activado correctamente.' 
+                    : 'El usuario ha sido desactivado correctamente.'
             ];
         } else {
             $_SESSION['alerta'] = [
                 'tipo' => 'error',
-                'titulo' => 'Error al desactivar',
-                'mensaje' => 'No se pudo desactivar el usuario. Intente de nuevo.'
+                'titulo' => $accion === 'activar' ? 'Error al activar' : 'Error al desactivar',
+                'mensaje' => $accion === 'activar'
+                    ? 'No se pudo activar el usuario. Intente de nuevo.'
+                    : 'No se pudo desactivar el usuario. Intente de nuevo.'
             ];
         }
     } catch (Exception $e) {
@@ -33,7 +39,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["id"])) {
         ];
     }
 
-    header("Location: ../../../Views/Page/Admin/inicio.php");
+    header("Location: ../../../Views/Page/Admin/usuarios.php");
     exit();
 } else {
     $_SESSION['alerta'] = [
@@ -41,7 +47,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["id"])) {
         'titulo' => 'Solicitud no válida',
         'mensaje' => 'No se pudo procesar la solicitud.'
     ];
-    header("Location: ../../../Views/Page/Admin/inicio.php");
+    header("Location: ../../../Views/Page/Admin/usuarios.php");
     exit();
 }
 ?>
