@@ -80,32 +80,70 @@
 <!-- Modal para exportar el reporte de programas curriculares -->
 <input type="checkbox" id="modal-prog-curri" class="modal-toggle"/>
 <div class="modal">
-    <div class="modal-box rounded-xl max-w-sm">
-        
-        <div class="flex justify-between items-center mb-4">
+    <div class="modal-box rounded-xl max-w-sm max-h-[90vh] overflow-y-auto">
+        <div class="flex justify-between items-center mb-2">
             <h3 class="font-bold text-lg">Generar reporte</h3>
             <label for="modal-prog-curri" class="cursor-pointer text-xl">✕</label>
         </div>
+        <p class="text-sm text-gray-500">Personaliza el reporte con filtros o consulta la versión completa dejando los campos vacíos.</p>
 
         <!-- Formulario de fechas -->
-        <!-- <form class="flex flex-col gap-4" method="POST" action=""> -->
-        <div class="flex flex-col gap-4">
-            <!-- <div class="form-control">
-                <label class="label"><span class="label-text">Desde</span></label>
+        <form class="flex flex-col mt-4 gap-4" method="POST" action="">        
+            <!-- <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-2">
+                <div class="form-control">
+                    <label class="label"><span class="label-text">Desde</span></label>
                 <input type="date" class="input input-bordered w-full" name="desde" required />
+                </div>
+                <div class="form-control">
+                    <label class="label"><span class="label-text">Hasta</span></label>
+                    <input type="date" class="input input-bordered w-full" name="hasta" required />
+                </div>
             </div>
 
-            <div class="form-control">
-                <label class="label"><span class="label-text">Hasta</span></label>
-                <input type="date" class="input input-bordered w-full" name="hasta" required />
-            </div> -->
+            <hr class="border-base-300"> -->
 
+            <div>
+                <div class="form-control mb-2">
+                    <label class="label"><span class="label-text">Sede del programa curricular</span></label>
+                    <select class="select select-bordered w-full" name="sedeCurri" required>
+                        <option value="" disabled selected>Selecciona</option>
+                        <option value="Bogotá">Bogotá</option>
+                        <option value="Medellín">Medellín</option>
+                        <option value="Manizales">Manizales</option>
+                        <option value="Palmira">Palmira</option>
+                        <option value="La Paz">La Paz</option>
+                        <option value="Otro">Otro</option>
+                    </select>
+                </div>
+    
+                <div class="form-control mb-2">
+                    <label class="label"><span class="label-text">Facultad del programa curricular</span></label>
+                    <select class="select select-bordered w-full" name="facultadCurri" required>
+                        <option value="" disabled selected>Selecciona</option>
+                        <option value="Ingeniería">Ingeniería</option>
+                        <option value="Minas">Minas</option>
+                        <option value="Ingeniería y arquitectura">Ingeniería y arquitectura</option>
+                        <option value="Ingeniería y administración">Ingeniería y administración</option>
+                        <option value="Ciencias">Ciencias</option>
+                        <option value="Otro">Otro</option>
+                    </select>
+                </div>
+    
+                <div class="form-control mb-2">
+                    <label class="label"><span class="label-text">Nivel de formación</span></label>
+                    <select class="select select-bordered w-full" name="nivelformacion" required>
+                        <option value="" disabled selected>Selecciona</option>
+                        <option value="Pregrado">Pregrado</option>
+                        <option value="Posgrado">Posgrado</option>
+                    </select>
+                </div>
+            </div>            
+            
             <div class="flex justify-end gap-2 mt-4">
                 <a href="../../../Controllers/Admin/Reportes/reporte-pdf-prog-curricular.php" class="btn btn-primary">PDF</a>
                 <a href="../../../Controllers/Admin/Reportes/reporte-xls-prog-curricular.php" class="btn btn-primary">Excel</a>
             </div>
-        </div>
-        <!-- </form> -->
+        </form>
     </div>
 </div>
 
