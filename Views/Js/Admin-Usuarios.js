@@ -82,7 +82,19 @@ document.addEventListener("DOMContentLoaded", function () {
             document.getElementById('telefono-emergencia').value = datos.telefonoContacto || 'N/A';
             
             // Estado
-            document.getElementById('estado-usuario').value = datos.estado || 'N/A';
+            const estadoTexto = datos.estado === 'A' ? 'Activo' : 
+                              (datos.estado === 'I' ? 'Inactivo' : 'N/A');
+            document.getElementById('estado-usuario').value = estadoTexto;
+            
+            // Opcional: agregar clases CSS según el estado
+            const estadoInput = document.getElementById('estado-usuario');
+            if (datos.estado === 'A') {
+                estadoInput.classList.add('text-success'); // Clase para texto verde
+                estadoInput.classList.remove('text-error');
+            } else if (datos.estado === 'I') {
+                estadoInput.classList.add('text-error'); // Clase para texto rojo
+                estadoInput.classList.remove('text-success');
+            }
         });
     });
 
