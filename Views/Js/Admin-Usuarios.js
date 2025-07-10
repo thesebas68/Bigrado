@@ -140,7 +140,7 @@ function confirmarCambioEstado(button) {
             // Enviar formulario
             const form = document.createElement('form');
             form.method = 'POST';
-            form.action = `../../../Controllers/Admin/Usuarios/desactivar_usuario.php`;
+            form.action = `../../../Controllers/Admin/Usuarios/contr-usuarios-Desac.php`;
             
             const input = document.createElement('input');
             input.type = 'hidden';
@@ -173,7 +173,7 @@ function confirmarEliminacion(button) {
             // Enviar formulario
             const form = document.createElement('form');
             form.method = 'POST';
-            form.action = `../../../Controllers/Admin/Usuarios/eliminar_usuario.php`;
+            form.action = `../../../Controllers/Admin/Usuarios/contr-usuarios-Elim.php`;
             
             const input = document.createElement('input');
             input.type = 'hidden';
