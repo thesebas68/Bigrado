@@ -1,82 +1,90 @@
 document.addEventListener("DOMContentLoaded", function () {
-    // Botones de editar
+    
+    // Función mejorada para establecer valores en selects
+    function setSelectValue(id, value) {
+        const select = document.getElementById(id);
+        if (!select || !value) return;
+        
+        // Buscar la opción que coincida con el valor
+        const option = Array.from(select.options).find(opt => opt.value === value);
+        if (option) {
+            option.selected = true;
+        } else {
+            console.warn(`Valor '${value}' no encontrado en el select '${id}'`);
+        }
+    }
+
+    // Manejo del modal de edición
     const botonesEditar = document.querySelectorAll('.btn-editar');
     botonesEditar.forEach(boton => {
         boton.addEventListener('click', function() {
-            // Obtener todos los datos del botón
-                const datos = {
-                    id: this.dataset.id,
-                    nombre: this.dataset.nombre,
-                    apellido: this.dataset.apellido,
-                    correo: this.dataset.correo,
-                    rol: this.dataset.rol,
-                    tipoDocumento: this.dataset.tipoDocumento,
-                    numeroDocumento: this.dataset.numeroDocumento,
-                    fecha_Nacimiento: this.dataset.fecha_Nacimiento,
-                    lugar_Nacimiento: this.dataset.lugar_Nacimiento,
-                    genero: this.dataset.genero,
-                    nacionalidad: this.dataset.nacionalidad,
-                    direccion: this.dataset.direccion,
-                    ciudad: this.dataset.ciudad,
-                    departamento: this.dataset.departamento,
-                    telefono: this.dataset.telefono,
-                    
-                    // Agrega aquí los demás campos que necesites
-
-                };
-
-                // Llenar formulario de edición
-                document.getElementById('id_usuario').value = datos.id;
-                document.getElementById('nombre').value = datos.nombre;
-                document.getElementById('apellido').value = datos.apellido;
-                document.getElementById('correo').value = datos.correo;
-                document.getElementById('rol').value = datos.rol;
-                document.getElementById('tipo_id').value = datos.tipoDocumento;
-                document.getElementById('numero_id').value = datos.numeroDocumento;
-                document.getElementById('fecha_nacimiento').value = datos.fecha_Nacimiento;
-                document.getElementById('lugar_nacimiento').value = datos.lugar_Nacimiento;
-                document.getElementById('genero').value = datos.genero;
-                document.getElementById('nacionalidad').value = datos.nacionalidad;
-                document.getElementById('direccion').value = datos.direccion;
-                document.getElementById('ciudad').value = datos.ciudad;
-                document.getElementById('departamento').value = datos.departamento;
-                document.getElementById('telefono').value = datos.telefono;
-                // Agrega aquí los demás campos que necesites
-                
-                // Si tienes foto actual
-                if (this.dataset.foto) {
-                    document.getElementById('preview').src = this.dataset.foto;
-                    document.getElementById('foto_actual').value = this.dataset.foto;
-                }
-            });
+            // Mostrar datos en consola para depuración
+            console.log("Datos del usuario:", this.dataset);
+            
+            // Llenar formulario de edición
+            // Campos básicos
+            document.getElementById('id_usuario').value = this.dataset.id || '';
+            document.getElementById('nombre').value = this.dataset.nombre || '';
+            document.getElementById('apellido').value = this.dataset.apellido || '';
+            document.getElementById('correo').value = this.dataset.correo || '';
+            document.getElementById('numero_id').value = this.dataset.numeroDocumento || '';
+            document.getElementById('fecha_nac').value = this.dataset.fechaNac || '';
+            document.getElementById('lugar_nac').value = this.dataset.lugarNac || '';
+            document.getElementById('nacionalidad').value = this.dataset.nacionalidad || '';
+            document.getElementById('direccion').value = this.dataset.direccion || '';
+            document.getElementById('ciudad').value = this.dataset.ciudad || '';
+            document.getElementById('departamento').value = this.dataset.departamento || '';
+            document.getElementById('telefono').value = this.dataset.telefono || '';
+            document.getElementById('nombre_emergencia').value = this.dataset.nombreEmergencia || '';
+            document.getElementById('parentesco').value = this.dataset.parentesco || '';
+            document.getElementById('telefono_emergencia').value = this.dataset.telefonoEmergencia || '';
+            
+            // Campos de selección
+            setSelectValue('rol', this.dataset.rol);
+            setSelectValue('tipo_id', this.dataset.tipoDocumento);
+            setSelectValue('genero', this.dataset.genero);
+            
+            // Foto de perfil
+            if (this.dataset.foto) {
+                document.getElementById('preview').src = this.dataset.foto;
+                document.getElementById('foto_actual').value = this.dataset.foto;
+            } else {
+                document.getElementById('preview').src = '../../Img/character.png';
+                document.getElementById('foto_actual').value = '';
+            }
+        });
     });
 
-        // Previsualización de la imagen
-        const fotoInput = document.getElementById('fotoInput');
-        const preview = document.getElementById('preview');
-        const resetButton = document.getElementById('resetButton');
-        const fotoActual = document.getElementById('foto_actual');
+    // Previsualización de la imagen
+    const fotoInput = document.getElementById('fotoInput');
+    const preview = document.getElementById('preview');
+    const resetButton = document.getElementById('resetButton');
 
+    if (fotoInput && preview) {
         fotoInput.addEventListener('change', function() {
             const file = this.files[0];
             if (file) {
                 const reader = new FileReader();
                 reader.onload = function(e) {
                     preview.src = e.target.result;
-                }
+                };
                 reader.readAsDataURL(file);
             }
         });
+    }
 
+    if (resetButton && preview) {
         resetButton.addEventListener('click', function(e) {
             e.preventDefault();
-            fotoInput.value = '';
-            if (fotoActual.value) {
+            if (fotoInput) fotoInput.value = '';
+            const fotoActual = document.getElementById('foto_actual');
+            if (fotoActual && fotoActual.value) {
                 preview.src = fotoActual.value;
             } else {
                 preview.src = '../../Img/character.png';
             }
         });
+    } // <-- Este cierre faltaba para el if (resetButton && preview)
 
     // Botones de consultar
     const botonesConsultar = document.querySelectorAll('.btn-consultar');
@@ -179,76 +187,79 @@ document.addEventListener("DOMContentLoaded", function () {
             });
         });
     });
-});
+
+    
+}); 
 // Confirmación para activar/desactivar usuarios
-function confirmarCambioEstado(button) {
-    const id = button.getAttribute('data-id');
-    const nombre = button.getAttribute('data-nombre');
-    const accion = button.getAttribute('data-estado');
-    
-    Swal.fire({
-        title: `${accion} usuario`,
-        text: `¿Estás seguro que deseas ${accion.toLowerCase()} a ${nombre}?`,
-        icon: 'warning',
-        showCancelButton: true,
-        confirmButtonColor: '#3085d6',
-        cancelButtonColor: '#d33',
-        confirmButtonText: `Sí, ${accion.toLowerCase()}`,
-        cancelButtonText: 'Cancelar'
-    }).then((result) => {
-        if (result.isConfirmed) {
-            // Enviar formulario
-            const form = document.createElement('form');
-            form.method = 'POST';
-            form.action = `../../../Controllers/Admin/Usuarios/contr-usuarios-Desac.php`;
-            
-            const inputId = document.createElement('input');
-            inputId.type = 'hidden';
-            inputId.name = 'id';
-            inputId.value = id;
-            
-            const inputAccion = document.createElement('input');
-            inputAccion.type = 'hidden';
-            inputAccion.name = 'accion';
-            inputAccion.value = accion.toLowerCase();
-            
-            form.appendChild(inputId);
-            form.appendChild(inputAccion);
-            document.body.appendChild(form);
-            form.submit();
-        }
-    });
-}
-// Confirmación para eliminar usuario
-function confirmarEliminacion(button) {
-    const id = button.getAttribute('data-id');
-    const nombre = button.getAttribute('data-nombre');
-    
-    Swal.fire({
-        title: 'Eliminar usuario',
-        text: `¿Estás seguro que deseas eliminar permanentemente a ${nombre}?`,
-        icon: 'warning',
-        showCancelButton: true,
-        confirmButtonColor: '#d33',
-        cancelButtonColor: '#3085d6',
-        confirmButtonText: 'Sí, eliminar',
-        cancelButtonText: 'Cancelar',
-        dangerMode: true
-    }).then((result) => {
-        if (result.isConfirmed) {
-            // Enviar formulario
-            const form = document.createElement('form');
-            form.method = 'POST';
-            form.action = `../../../Controllers/Admin/Usuarios/contr-usuarios-Elim.php`;
-            
-            const input = document.createElement('input');
-            input.type = 'hidden';
-            input.name = 'id';
-            input.value = id;
-            
-            form.appendChild(input);
-            document.body.appendChild(form);
-            form.submit();
-        }
-    });
-}
+    function confirmarCambioEstado(button) {
+        const id = button.getAttribute('data-id');
+        const nombre = button.getAttribute('data-nombre');
+        const accion = button.getAttribute('data-estado');
+        
+        Swal.fire({
+            title: `${accion} usuario`,
+            text: `¿Estás seguro que deseas ${accion.toLowerCase()} a ${nombre}?`,
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#3085d6',
+            cancelButtonColor: '#d33',
+            confirmButtonText: `Sí, ${accion.toLowerCase()}`,
+            cancelButtonText: 'Cancelar'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                // Enviar formulario
+                const form = document.createElement('form');
+                form.method = 'POST';
+                form.action = `../../../Controllers/Admin/Usuarios/contr-usuarios-Desac.php`;
+                
+                const inputId = document.createElement('input');
+                inputId.type = 'hidden';
+                inputId.name = 'id';
+                inputId.value = id;
+                
+                const inputAccion = document.createElement('input');
+                inputAccion.type = 'hidden';
+                inputAccion.name = 'accion';
+                inputAccion.value = accion.toLowerCase();
+                
+                form.appendChild(inputId);
+                form.appendChild(inputAccion);
+                document.body.appendChild(form);
+                form.submit();
+            }
+        });
+    }
+
+    // Confirmación para eliminar usuario
+    function confirmarEliminacion(button) {
+        const id = button.getAttribute('data-id');
+        const nombre = button.getAttribute('data-nombre');
+        
+        Swal.fire({
+            title: 'Eliminar usuario',
+            text: `¿Estás seguro que deseas eliminar permanentemente a ${nombre}?`,
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#d33',
+            cancelButtonColor: '#3085d6',
+            confirmButtonText: 'Sí, eliminar',
+            cancelButtonText: 'Cancelar',
+            dangerMode: true
+        }).then((result) => {
+            if (result.isConfirmed) {
+                // Enviar formulario
+                const form = document.createElement('form');
+                form.method = 'POST';
+                form.action = `../../../Controllers/Admin/Usuarios/contr-usuarios-Elim.php`;
+                
+                const input = document.createElement('input');
+                input.type = 'hidden';
+                input.name = 'id';
+                input.value = id;
+                
+                form.appendChild(input);
+                document.body.appendChild(form);
+                form.submit();
+            }
+        });
+    }
