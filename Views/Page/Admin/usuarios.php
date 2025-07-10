@@ -157,8 +157,8 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
                                             data-nombre="<?= htmlspecialchars($u['Nombres']) ?>"
                                             data-apellido="<?= htmlspecialchars($u['Apellidos']) ?>"
                                             data-correo="<?= htmlspecialchars($u['Correo_Electronico']) ?>"
-                                            data-tipo-documento="<?= htmlspecialchars($u['Tipo_Documento'] ?? '') ?>"
-                                            data-numero-documento="<?= htmlspecialchars($u['Numero_Documento'] ?? '') ?>"
+                                            data-tipo-identificacion="<?= htmlspecialchars($u['Tipo_Identificacion'] ?? '') ?>"
+                                            data-numero-identificacion="<?= htmlspecialchars($u['Numero_Identificacion'] ?? '') ?>"
                                             data-rol="<?= htmlspecialchars($u['Nombre_Rol']) ?>"
                                             data-estado="<?= htmlspecialchars($u['Estado_usuario']) ?>">
                                             <i class="fi fi-rr-search"></i>
@@ -398,12 +398,7 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
                 <div class="form-control">
                     <h2 class="mb-3">Tipo de usuario</h2>
                     <label class="label"><span class="label-text">Rol</span></label>
-                    <select class="select select-bordered w-full" required disabled readonly>
-                        <option disabled selected>Seleccione un rol</option>
-                        <option>Administrador</option>
-                        <option>Profesional</option>
-                        <option>Estudiante</option>
-                    </select>
+                    <input type="text" id="rol-usuario" class="input input-bordered w-full" disabled readonly>
                 </div>
                 
                 <div>
@@ -414,58 +409,60 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
                                 <label class="label"><span class="label-text">Foto de perfil</span></label>
                             </div>
                             <label class="cursor-pointer relative w-32 h-32 mx-auto">
-                                <img id="preview" src="../../Img/character.png" class="w-32 h-32 object-cover rounded-full border border-base-300" />
+                                <img id="foto-perfil" src="../../Img/character.png" class="w-32 h-32 object-cover rounded-full border border-base-300" disabled/>
                             </label> 
                         </div>                       
                     </div>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-2">
                         <div class="form-control">
                             <label class="label"><span class="label-text">Nombre</span></label>
-                            <input type="text" class="input input-bordered w-full" required disabled readonly/>
+                            <input type="text" id="nombre-usuario" class="input input-bordered w-full"  disabled readonly/>
                         </div>
                         <div class="form-control">
                             <label class="label"><span class="label-text">Apellido</span></label>
-                            <input type="text" class="input input-bordered w-full" required disabled readonly/>
+                            <input type="text" id="apellido-usuario" class="input input-bordered w-full"  disabled readonly/>
                         </div>
                     </div>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-2">
                         <div class="form-control">
                             <label class="label"><span class="label-text">Tipo de identificación</span></label>
-                            <select class="select select-bordered w-full" name="tipo_id" required disabled readonly>
+                            <input type="text" id="tipo-identificacion" class="input input-bordered w-full" disabled readonly>
+                            <!-- <select id="tipo-identificacion" class="select select-bordered w-full"  disabled readonly>
                                 <option value="" disabled selected>Selecciona una opción</option>
                                 <option value="CC">Cédula</option>
                                 <option value="TI">Tarjeta de identidad</option>
                                 <option value="CE">Cédula extranjera</option>
-                            </select>
+                            </select> -->
                         </div>
                         <div class="form-control">
                             <label class="label"><span class="label-text">Número de identificación</span></label>
-                            <input type="text" class="input input-bordered w-full" name="numero_id" required disabled readonly/>
+                            <input type="text" id="numero-identificacion" class="input input-bordered w-full"  disabled readonly/>
                         </div>
                     </div>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-2">
                         <div class="form-control">
                             <label class="label"><span class="label-text">Fecha de nacimiento</span></label>
-                            <input type="date" class="input input-bordered w-full" name="fecha_nac" required disabled readonly/>
+                            <input type="date" id="fecha-nacimiento" class="input input-bordered w-full"  disabled readonly/>
                         </div>
                         <div class="form-control">
                             <label class="label"><span class="label-text">Lugar de nacimiento</span></label>
-                            <input type="text" class="input input-bordered w-full" name="lugar_nac" required disabled readonly/>
+                            <input type="text" id="lugar-nacimiento" class="input input-bordered w-full" required disabled readonly/>
                         </div>
                     </div>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-2">
                         <div class="form-control">
                             <label class="label"><span class="label-text">Género</span></label>
-                            <select class="select select-bordered w-full" name="genero" required disabled readonly>
+                            <input type="text" id="genero-usuario" class="input input-bordered w-full"  disabled readonly/>                        
+                            <!-- <select id="genero-usuario" class="select select-bordered w-full"  disabled readonly>
                                 <option value="" disabled selected>Selecciona</option>
                                 <option value="M">Masculino</option>
                                 <option value="F">Femenino</option>
                                 <option value="Otro">Otro</option>
-                            </select>
+                            </select> -->
                         </div>
                         <div class="form-control">
                             <label class="label"><span class="label-text">Nacionalidad</span></label>
-                            <input type="text" class="input input-bordered w-full" name="nacionalidad" required disabled readonly/>
+                            <input type="text" id="nacionalidad-usuario" class="input input-bordered w-full"  disabled readonly/>
                         </div>
                     </div>
                 </div>
@@ -477,26 +474,26 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
                     <h2 class="mb-3 mt-3">Información de contacto</h2>
                     <div class="form-control mb-2">
                         <label class="label"><span class="label-text">Dirección</span></label>
-                        <input type="text" class="input input-bordered w-full" name="direccion" required disabled readonly/>
+                        <input type="text" id="direccion-usuario" class="input input-bordered w-full"  disabled readonly/>
                     </div>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-2">                        
                         <div class="form-control">
                             <label class="label"><span class="label-text">Ciudad</span></label>
-                            <input type="text" class="input input-bordered w-full" name="ciudad" required disabled readonly/>
+                            <input type="text" id="ciudad-usuario" class="input input-bordered w-full"  disabled readonly/>
                         </div>
                         <div class="form-control">
                             <label class="label"><span class="label-text">Departamento</span></label>
-                            <input type="text" class="input input-bordered w-full" name="departamento" required disabled readonly/>
+                            <input type="text" id="departamento-usuario" class="input input-bordered w-full"  disabled readonly/>
                         </div>
                     </div>
                     <div class="form-control mb-2">
                         <label class="label"><span class="label-text">Correo electrónico</span></label>
-                        <input type="email" class="input input-bordered w-full" name="correo" required disabled readonly/>
+                        <input type="email" id="correo-usuario" class="input input-bordered w-full"  disabled readonly/>
                     </div>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-2">
                         <div class="form-control">
                             <label class="label"><span class="label-text">Teléfono</span></label>
-                            <input type="text" class="input input-bordered w-full" name="telefono" required disabled readonly/>
+                            <input type="text" id="telefono-usuario" class="input input-bordered w-full"  disabled readonly/>
                         </div>                        
                     </div>
                 </div>   
@@ -508,18 +505,24 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
                     <h2 class="mb-3 mt-3">Contacto de emergencia</h2>
                     <div class="form-control mb-2">
                         <label class="label"><span class="label-text">Nombre</span></label>
-                        <input type="text" class="input input-bordered w-full" name="nombre_emergencia" required disabled readonly/>
+                        <input type="text" id="nombre-emergencia" class="input input-bordered w-full"  disabled readonly/>
                     </div>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-2">                        
                         <div class="form-control">
                             <label class="label"><span class="label-text">Parentesco</span></label>
-                            <input type="text" class="input input-bordered w-full" name="parentesco" required disabled readonly/>
+                            <input type="text" id="parentesco-emergencia" class="input input-bordered w-full"  disabled readonly/>
                         </div>
                         <div class="form-control">
                             <label class="label"><span class="label-text">Teléfono</span></label>
-                            <input type="text" class="input input-bordered w-full" name="telefono_emergencia" required disabled readonly/>
+                            <input type="text" id="telefono-emergencia" class="input input-bordered w-full"  disabled readonly/>
                         </div>
                     </div>
+                </div>
+
+                <!-- Estado del usuario -->
+                <div class="form-control">
+                    <label class="label"><span class="label-text">Estado</span></label>
+                    <input type="text" id="estado-usuario" class="input input-bordered w-full"  disabled readonly/>
                 </div>
 
                 <!-- Botones del modal -->
@@ -542,7 +545,7 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
                 <div class="form-control">
                     <h2 class="mb-3">Tipo de usuario</h2>
                     <label class="label"><span class="label-text">Rol</span></label>
-                    <select class="select select-bordered w-full" required>
+                    <select class="select select-bordered w-full" name="rol" required>
                         <option disabled selected>Seleccione un rol</option>
                         <option>Administrador</option>
                         <option>Profesional</option>
@@ -555,7 +558,7 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
                     <div class="flex justify-center mb-4">
                         <div class="form-control">
                             <div class="flex justify-between items-center mb-2">
-                                <label class="label"><span class="label-text">Foto de perfil</span></label>
+                                <label class="label" name="foto" ><span class="label-text">Foto de perfil</span></label>
                                 <label id="resetButton" class="cursor-pointer label"><i class="fi fi-rr-replace"></i></label>
                             </div>
                             <label for="fotoInput" class="cursor-pointer relative w-32 h-32 mx-auto">
