@@ -34,7 +34,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $numero_id = $_POST['numero_id'] ?? '';
     $fecha_nac = $_POST['fecha_nac'] ?? null;
     $lugar_nac = $_POST['lugar_nac'] ?? null;
-    $genero = $_POST['genero'] ?? null;
+    $genero = $_POST['crear_genero'] ?? null;
     $nacionalidad = $_POST['nacionalidad'] ?? null;
     $direccion = $_POST['direccion'] ?? null;
     $ciudad = $_POST['ciudad'] ?? null;
