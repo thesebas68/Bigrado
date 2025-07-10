@@ -289,8 +289,8 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
                             <label class="label"><span class="label-text">Género</span></label>
                             <select class="select select-bordered w-full" name="crear_genero" required>
                                 <option value="" disabled selected>Selecciona</option>
-                                <option value="M">Masculino</option>
-                                <option value="F">Femenino</option>
+                                <option value="Masculino">Masculino</option>
+                                <option value="Femenino">Femenino</option>
                                 <option value="Otro">Otro</option>
                             </select>
                         </div>
