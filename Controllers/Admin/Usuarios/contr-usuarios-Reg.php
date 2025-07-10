@@ -104,45 +104,51 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Registrar usuario
     $registrar = new crear_usuario();
     try {
-        $respuesta = $registrar->registrar(
-            $id_rol, 
-            $rutaDestino, // Cambiado de $foto a $rutaDestino
-            $nombre, 
-            $apellido, 
-            $tipo_id, 
-            $numero_id, 
-            $fecha_nac, 
-            $lugar_nac, 
-            $genero, 
-            $nacionalidad, 
-            $direccion, 
-            $ciudad, 
-            $departamento, 
-            $correo, 
-            $telefono, 
-            $password
-        );
+    $respuesta = $registrar->registrar(
+        $id_rol, 
+        $rutaDestino,
+        $nombre, 
+        $apellido, 
+        $tipo_id, 
+        $numero_id, 
+        $fecha_nac, 
+        $lugar_nac, 
+        $genero, 
+        $nacionalidad, 
+        $direccion, 
+        $ciudad, 
+        $departamento, 
+        $correo, 
+        $telefono, 
+        $password
+    );
 
+    if ($respuesta === true) {
         $_SESSION['alerta'] = [
             'tipo' => 'success',
             'titulo' => 'Registro exitoso',
             'mensaje' => 'Usuario creado correctamente.'
         ];
+    } else {
+        throw new Exception("No se pudo registrar el usuario (respuesta falsa)");
+    }
     } catch (Exception $e) {
         // Eliminar foto si hubo error después de subirla
         if ($rutaDestino && file_exists($rutaDestino)) {
             unlink($rutaDestino);
         }
 
-        $mensaje = ($e->getCode() == 23000)
-            ? 'El usuario ya existe. Verifique cédula o correo.'
-            : 'Error al registrar el usuario: ' . $e->getMessage();
+        $mensaje = 'Error al registrar el usuario: ' . $e->getMessage();
         
         $_SESSION['alerta'] = [
             'tipo' => 'error',
             'titulo' => 'Error al registrar',
             'mensaje' => $mensaje
         ];
+        
+        // Para depuración (remover en producción)
+        error_log("Error en controlador: " . $e->getMessage());
+        var_dump($e->getMessage()); // Solo para desarrollo
     }
 
     // Redirección final (asegúrate que esta ruta sea correcta)
