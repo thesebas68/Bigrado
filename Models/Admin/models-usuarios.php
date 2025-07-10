@@ -135,7 +135,7 @@ public function desactivarUsuario($id) {
         include_once __DIR__ . '/../Db/conexioDB.php';
 
         $consulta = $conecDB->query("
-            SELECT u.*, r.Nombre_Rol 
+            SELECT u.*, r.Nombre_Rol,u.Tipo_Identificacion, u.Numero_Identificacion
             FROM Usuario u
             LEFT JOIN Rol r ON u.Rol_usuario = r.id
         ");
