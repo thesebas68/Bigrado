@@ -1,32 +1,57 @@
 <?php
+// Iniciar sesión AL PRINCIPIO
+session_start();
+
 include_once '../../../Models/Admin/models-usuarios.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $rol = $_POST['rol']; // Ej: Administrador, Profesional, Estudiante
-    $foto = $_FILES['fotoInput'];
-    $nombre = $_POST['nombre'];
-    $apellido = $_POST['apellido'];
-    $tipo_id = $_POST['tipo_id']; 
-    $numero_id = $_POST['numero_id'];
-    $fecha_nac = $_POST['fecha_nac'];
-    $lugar_nac = $_POST['lugar_nac'];
-    $genero = $_POST['genero'];
-    $nacionalidad = $_POST['nacionalidad'];
-    $direccion = $_POST['direccion'];
-    $ciudad = $_POST['ciudad'];
-    $departamento = $_POST['departamento'];
-    $correo = $_POST['correo'];
-    $telefono = $_POST['telefono'];
-    $password = $_POST['password'];
-    $conf_password = $_POST['c_password'];
+    // Validar campos obligatorios
+    $camposRequeridos = ['rol', 'nombre', 'apellido', 'tipo_id', 'numero_id', 
+                        'correo', 'password', 'c_password'];
+    
+    $faltantes = [];
+    foreach ($camposRequeridos as $campo) {
+        if (empty($_POST[$campo])) {
+            $faltantes[] = $campo;
+        }
+    }
 
+    if (!empty($faltantes)) {
+        $_SESSION['alerta'] = [
+            'tipo' => 'error',
+            'titulo' => 'Campos incompletos',
+            'mensaje' => 'Los siguientes campos son requeridos: ' . implode(', ', $faltantes)
+        ];
+        header('Location:../../../Views/Page/Admin/usuarios.php');
+        exit();
+    }
+
+    // Asignar variables con operador ternario para evitar warnings
+    $rol = $_POST['rol'] ?? '';
+    $nombre = $_POST['nombre'] ?? '';
+    $apellido = $_POST['apellido'] ?? '';
+    $tipo_id = $_POST['tipo_id'] ?? ''; 
+    $numero_id = $_POST['numero_id'] ?? '';
+    $fecha_nac = $_POST['fecha_nac'] ?? null;
+    $lugar_nac = $_POST['lugar_nac'] ?? null;
+    $genero = $_POST['genero'] ?? null;
+    $nacionalidad = $_POST['nacionalidad'] ?? null;
+    $direccion = $_POST['direccion'] ?? null;
+    $ciudad = $_POST['ciudad'] ?? null;
+    $departamento = $_POST['departamento'] ?? null;
+    $correo = $_POST['correo'] ?? '';
+    $telefono = $_POST['telefono'] ?? null;
+    $password = $_POST['password'] ?? '';
+    $conf_password = $_POST['c_password'] ?? '';
 
     // Validar contraseñas
     if ($password !== $conf_password) {
-        echo "<script>
-            alert('Las contraseñas no coinciden');
-            location.href='../../../Views/Page/Admin/usuarios.php';
-        </script>";
+        $_SESSION['alerta'] = [
+            'tipo' => 'error',
+            'titulo' => 'Contraseña no coincide',
+            'mensaje' => 'Las contraseñas ingresadas no coinciden.'
+        ];
+        header('Location:../../../Views/Page/Admin/usuarios.php');
         exit();
     }
 
@@ -40,14 +65,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $id_rol = $roles[$rol] ?? null;
 
     if (!$id_rol) {
-        echo "<script>
-            alert('Rol no válido');
-            location.href='../../../Views/Page/Admin/usuarios.php';
-            </script>";
+        $_SESSION['alerta'] = [
+            'tipo' => 'warning',
+            'titulo' => 'Rol no válido',
+            'mensaje' => 'Seleccione un rol válido para continuar.'
+        ];
+        header('Location:../../../Views/Page/Admin/usuarios.php');
         exit();
     }
 
-    // Procesar foto si se envió
+    // Procesar foto
     $rutaDestino = null;
     if (isset($_FILES['fotoInput']) && $_FILES['fotoInput']['error'] === UPLOAD_ERR_OK) {
         $nombreFoto = $_FILES['fotoInput']['name'];
@@ -59,31 +86,66 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             mkdir($directorioDestino, 0755, true);
         }
 
-        $rutaDestino = $directorioDestino . uniqid() . '-' . basename($nombreFoto);
-        move_uploaded_file($rutaTemporal, $rutaDestino);
-    }
-
-    $registrar = new crear_usuario();
-    $respuesta = $registrar->registrar($id_rol, $foto, $nombre, $apellido, $tipo_id, $numero_id, $fecha_nac, $lugar_nac, $genero, $nacionalidad, $direccion, $ciudad, $departamento, $correo, $telefono, $password);
-
-
-    if ($respuesta instanceof Exception) {
-        if ($respuesta->getCode() == 23000) {
-            echo "<script>
-                alert('El usuario ya existe, verifique cédula o correo electrónico');
-                location.href='../../../Views/Page/Admin/usuarios.php';
-            </script>";
-        } else {
-            echo "<script>
-                alert('Error de conexión, intente más tarde');
-                location.href='../../../Views/Page/Admin/usuarios.php';
-            </script>";
+        $extension = pathinfo($nombreFoto, PATHINFO_EXTENSION);
+        $nombreUnico = uniqid() . '.' . $extension;
+        $rutaDestino = $directorioDestino . $nombreUnico;
+        
+        if (!move_uploaded_file($rutaTemporal, $rutaDestino)) {
+            $_SESSION['alerta'] = [
+                'tipo' => 'error',
+                'titulo' => 'Error al subir imagen',
+                'mensaje' => 'No se pudo guardar la foto de perfil.'
+            ];
+            header('Location:../../../Views/Page/Admin/usuarios.php');
+            exit();
         }
-    } elseif ($respuesta === true) {
-        echo "<script>
-            alert('Registro exitoso, datos registrados correctamente');
-            location.href='../../../Views/Page/Admin/usuarios.php';
-        </script>";
     }
+
+    // Registrar usuario
+    $registrar = new crear_usuario();
+    try {
+        $respuesta = $registrar->registrar(
+            $id_rol, 
+            $rutaDestino, // Cambiado de $foto a $rutaDestino
+            $nombre, 
+            $apellido, 
+            $tipo_id, 
+            $numero_id, 
+            $fecha_nac, 
+            $lugar_nac, 
+            $genero, 
+            $nacionalidad, 
+            $direccion, 
+            $ciudad, 
+            $departamento, 
+            $correo, 
+            $telefono, 
+            $password
+        );
+
+        $_SESSION['alerta'] = [
+            'tipo' => 'success',
+            'titulo' => 'Registro exitoso',
+            'mensaje' => 'Usuario creado correctamente.'
+        ];
+    } catch (Exception $e) {
+        // Eliminar foto si hubo error después de subirla
+        if ($rutaDestino && file_exists($rutaDestino)) {
+            unlink($rutaDestino);
+        }
+
+        $mensaje = ($e->getCode() == 23000)
+            ? 'El usuario ya existe. Verifique cédula o correo.'
+            : 'Error al registrar el usuario: ' . $e->getMessage();
+        
+        $_SESSION['alerta'] = [
+            'tipo' => 'error',
+            'titulo' => 'Error al registrar',
+            'mensaje' => $mensaje
+        ];
+    }
+
+    // Redirección final (asegúrate que esta ruta sea correcta)
+    header('Location:../../../Views/Page/Admin/usuarios.php');
+    exit();
 }
-?>
