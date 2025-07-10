@@ -120,7 +120,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     });
 });
-
+// Confirmación para activar/desactivar usuarios
 function confirmarCambioEstado(button) {
     const id = button.getAttribute('data-id');
     const nombre = button.getAttribute('data-nombre');
@@ -159,7 +159,7 @@ function confirmarCambioEstado(button) {
         }
     });
 }
-
+// Confirmación para eliminar usuario
 function confirmarEliminacion(button) {
     const id = button.getAttribute('data-id');
     const nombre = button.getAttribute('data-nombre');
