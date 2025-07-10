@@ -72,12 +72,12 @@ public function editar($id, $foto, $nombre, $apellido, $tipo_id, $numero_id, $fe
 }
 
 // Método para desactivar un usuario
-public function desactivarUsuario($id) {
+public function cambiarEstadoUsuario($id, $nuevoEstado) {
     try {
         include_once __DIR__ . '/../Db/conexioDB.php';
 
-        $consulta = $conecDB->prepare("UPDATE Usuario SET Estado_usuario = 'I' WHERE id = ?");
-        $consulta->execute([$id]);
+        $consulta = $conecDB->prepare("UPDATE Usuario SET Estado_usuario = ? WHERE id = ?");
+        $consulta->execute([$nuevoEstado, $id]);
 
         $conecDB = null;
         return true;
