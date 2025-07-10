@@ -151,7 +151,7 @@ public function desactivarUsuario($id) {
     // Método para eliminar un usuario
     public function eliminarUsuario($id) {
         try {
-            include_once '../../Models/Db/conexioDB.php';
+            include_once __DIR__ . '/../Db/conexioDB.php';
 
             // Preparar y ejecutar consulta de eliminación
             $consulta = $conecDB->prepare("DELETE FROM Usuario WHERE id = ?");
