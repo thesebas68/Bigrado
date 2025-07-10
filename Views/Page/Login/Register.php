@@ -50,7 +50,7 @@ session_start();
             <button type="submit" id="" class="login-button">REGISTRASE </button>
         </form>
     </div>
-    <script src="../../Js/register.js"></script>
+    <script src="../../Js/login_register.js"></script>
 
 </body>
 </html>
