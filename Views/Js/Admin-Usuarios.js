@@ -3,20 +3,80 @@ document.addEventListener("DOMContentLoaded", function () {
     const botonesEditar = document.querySelectorAll('.btn-editar');
     botonesEditar.forEach(boton => {
         boton.addEventListener('click', function() {
-            const id = this.dataset.id;
-            const nombre = this.dataset.nombre;
-            const apellido = this.dataset.apellido;
-            const correo = this.dataset.correo;
-            const rol = this.dataset.rol;
+            // Obtener todos los datos del botón
+                const datos = {
+                    id: this.dataset.id,
+                    nombre: this.dataset.nombre,
+                    apellido: this.dataset.apellido,
+                    correo: this.dataset.correo,
+                    rol: this.dataset.rol,
+                    tipoDocumento: this.dataset.tipoDocumento,
+                    numeroDocumento: this.dataset.numeroDocumento,
+                    fecha_Nacimiento: this.dataset.fecha_Nacimiento,
+                    lugar_Nacimiento: this.dataset.lugar_Nacimiento,
+                    genero: this.dataset.genero,
+                    nacionalidad: this.dataset.nacionalidad,
+                    direccion: this.dataset.direccion,
+                    ciudad: this.dataset.ciudad,
+                    departamento: this.dataset.departamento,
+                    telefono: this.dataset.telefono,
+                    
+                    // Agrega aquí los demás campos que necesites
 
-            // Llenar formulario de edición
-            document.querySelector('#editar-usuario + .modal input[name="id"]').value = id;
-            document.querySelector('#editar-usuario + .modal input[name="nombre"]').value = nombre;
-            document.querySelector('#editar-usuario + .modal input[name="apellido"]').value = apellido;
-            document.querySelector('#editar-usuario + .modal input[name="correo"]').value = correo;
-            document.querySelector('#editar-usuario + .modal select[name="rol"]').value = rol;
-        });
+                };
+
+                // Llenar formulario de edición
+                document.getElementById('id_usuario').value = datos.id;
+                document.getElementById('nombre').value = datos.nombre;
+                document.getElementById('apellido').value = datos.apellido;
+                document.getElementById('correo').value = datos.correo;
+                document.getElementById('rol').value = datos.rol;
+                document.getElementById('tipo_id').value = datos.tipoDocumento;
+                document.getElementById('numero_id').value = datos.numeroDocumento;
+                document.getElementById('fecha_nacimiento').value = datos.fecha_Nacimiento;
+                document.getElementById('lugar_nacimiento').value = datos.lugar_Nacimiento;
+                document.getElementById('genero').value = datos.genero;
+                document.getElementById('nacionalidad').value = datos.nacionalidad;
+                document.getElementById('direccion').value = datos.direccion;
+                document.getElementById('ciudad').value = datos.ciudad;
+                document.getElementById('departamento').value = datos.departamento;
+                document.getElementById('telefono').value = datos.telefono;
+                // Agrega aquí los demás campos que necesites
+                
+                // Si tienes foto actual
+                if (this.dataset.foto) {
+                    document.getElementById('preview').src = this.dataset.foto;
+                    document.getElementById('foto_actual').value = this.dataset.foto;
+                }
+            });
     });
+
+        // Previsualización de la imagen
+        const fotoInput = document.getElementById('fotoInput');
+        const preview = document.getElementById('preview');
+        const resetButton = document.getElementById('resetButton');
+        const fotoActual = document.getElementById('foto_actual');
+
+        fotoInput.addEventListener('change', function() {
+            const file = this.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    preview.src = e.target.result;
+                }
+                reader.readAsDataURL(file);
+            }
+        });
+
+        resetButton.addEventListener('click', function(e) {
+            e.preventDefault();
+            fotoInput.value = '';
+            if (fotoActual.value) {
+                preview.src = fotoActual.value;
+            } else {
+                preview.src = '../../Img/character.png';
+            }
+        });
 
     // Botones de consultar
     const botonesConsultar = document.querySelectorAll('.btn-consultar');
