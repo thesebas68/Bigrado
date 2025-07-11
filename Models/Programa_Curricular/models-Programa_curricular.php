@@ -99,6 +99,44 @@ class Programa_curricular {
             return $e;
         }
     }
+
+    public function filtrarProgramasCurriculares($nombre, $sede, $facultad, $formacion) {
+    try {
+        require_once __DIR__ . "/../Db/conexioDB.php";
+
+        $sql = "SELECT * FROM Programa_Curricular WHERE 1=1"; // No filtro por estado, ya que no existe campo Estado
+        $params = [];
+
+        if (!empty($nombre)) {
+            $sql .= " AND Nombre_Programa_Curricular LIKE ?";
+            $params[] = "%$nombre%";
+        }
+        if (!empty($sede)) {
+            $sql .= " AND Sede_Programa_Curricular = ?";
+            $params[] = $sede;
+        }
+        if (!empty($facultad)) {
+            $sql .= " AND Facultad_Programa_Curricular = ?";
+            $params[] = $facultad;
+        }
+        if (!empty($formacion)) {
+            $sql .= " AND Nivel_formacion = ?";
+            $params[] = $formacion;
+        }
+
+        $consulta = $conecDB->prepare($sql);
+        $consulta->execute($params);
+        $conecDB = null;
+
+        return $consulta->fetchAll(PDO::FETCH_ASSOC);
+    } catch (Exception $e) {
+        return [];
+    }
+}
+
+
+
+
     /**
      * Consulta un programa por filtros
      */

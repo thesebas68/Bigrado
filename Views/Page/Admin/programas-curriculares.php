@@ -82,7 +82,7 @@ if (isset($_SESSION['error'])) {
                 </div>
 
                 <div id="bloque-filtro" class="hidden transition-all duration-300 ease-in-out">
-                    <form class="flex flex-col md:flex-row bg-base-100 gap-4 p-3 rounded-box shadow-sm justify-between" method="POST" action="">
+                    <form class="flex flex-col md:flex-row bg-base-100 gap-4 p-3 rounded-box shadow-sm justify-between" method="POST" action="../../../Controllers/Admin/Programas-curriculares/contr-progra-curric-cons-esp.php">
                         <div class="flex flex-1 gap-2">
                             <label class="input input-bordered input-xs w-full max-w-xs">
                                 <input type="text" class="grow input-xs" placeholder="Buscar programa..." name="nombre">
@@ -143,40 +143,47 @@ if (isset($_SESSION['error'])) {
                         </tr>
                     </thead>
                     <tbody>
-                        <?php if (is_array($programas) && count($programas) > 0): ?>
-                            <?php foreach ($programas as $programa): ?>
-                                <tr>
-                                    <td><?php echo htmlspecialchars($programa['Nombre_Programa_Curricular'] ?? ''); ?></td>
-                                    <td><?php echo htmlspecialchars($programa['Sede_Programa_Curricular'] ?? ''); ?></td>
-                                    <td><?php echo htmlspecialchars($programa['Facultad_Programa_Curricular'] ?? ''); ?></td>
-                                    <td><?php echo htmlspecialchars($programa['Nivel_formacion'] ?? ''); ?></td>
-                                    <td><?php echo htmlspecialchars($programa['Nombre_Coordinador_Curricular'] ?? ''); ?></td>
-                                    <td><?php echo htmlspecialchars($programa['Telefono_Coordinador_Curricular'] ?? ''); ?></td>
-                                    <td><?php echo htmlspecialchars($programa['Correo_Coordinador_Curricular'] ?? ''); ?></td>
-                                    <td>
-                                        <div class="flex gap-2">                                
-                                            <div class="flex justify-end">
-                                                <label for="editar-programa-<?php echo $programa['id_Programa_Curricular'] ?? ''; ?>" 
-                                                       class="btn btn-sm btn-outline btn-info">
-                                                    <i class="fi fi-rr-pencil"></i>
-                                                </label>
-                                            </div>                                 
-                                            <div class="flex justify-end">
-                                                <label for="eliminar-programa-<?php echo $programa['id_Programa_Curricular'] ?? ''; ?>" 
-                                                       class="btn btn-sm btn-outline btn-error">
-                                                    <i class="fi fi-rr-trash"></i>
-                                                </label>
-                                            </div>
-                                        </div>
-                                    </td>
-                                </tr>
-                            <?php endforeach; ?>
-                        <?php else: ?>
-                            <tr>
-                                <td colspan="8" class="text-center py-4">No hay programas curriculares registrados</td>
-                            </tr>
-                        <?php endif; ?>
-                    </tbody>
+<?php
+$datosAMostrar = $_SESSION['resultados_filtrados'] ?? $programas;
+
+if (is_array($datosAMostrar) && count($datosAMostrar) > 0):
+    foreach ($datosAMostrar as $programa):
+?>
+    <tr>
+        <td><?= htmlspecialchars($programa['Nombre_Programa_Curricular'] ?? '') ?></td>
+        <td><?= htmlspecialchars($programa['Sede_Programa_Curricular'] ?? '') ?></td>
+        <td><?= htmlspecialchars($programa['Facultad_Programa_Curricular'] ?? '') ?></td>
+        <td><?= htmlspecialchars($programa['Nivel_formacion'] ?? '') ?></td>
+        <td><?= htmlspecialchars($programa['Nombre_Coordinador_Curricular'] ?? '') ?></td>
+        <td><?= htmlspecialchars($programa['Telefono_Coordinador_Curricular'] ?? '') ?></td>
+        <td><?= htmlspecialchars($programa['Correo_Coordinador_Curricular'] ?? '') ?></td>
+        <td>
+            <!-- Botones de acciones (editar / eliminar) -->
+            <div class="flex gap-2">                                
+                <div class="flex justify-end">
+                    <label for="editar-programa-<?= $programa['id_Programa_Curricular'] ?>" class="btn btn-sm btn-outline btn-info">
+                        <i class="fi fi-rr-pencil"></i>
+                    </label>
+                </div>                                 
+                <div class="flex justify-end">
+                    <label for="eliminar-programa-<?= $programa['id_Programa_Curricular'] ?>" class="btn btn-sm btn-outline btn-error">
+                        <i class="fi fi-rr-trash"></i>
+                    </label>
+                </div>
+            </div>
+        </td>
+    </tr>
+<?php
+    endforeach;
+    unset($_SESSION['resultados_filtrados']);
+else:
+?>
+    <tr>
+        <td colspan="8" class="text-center py-4">No hay programas curriculares registrados</td>
+    </tr>
+<?php endif; ?>
+</tbody>
+
                 </table>
             </div>
         
@@ -289,32 +296,32 @@ if (isset($_SESSION['error'])) {
                     <div class="form-control">
                         <label class="label"><span class="label-text">Sede del programa curricular</span></label>
                         <select class="select select-bordered w-full" name="sede" required>
-                            <option value="bogota" <?php echo ($programa['Sede_Programa_Curricular'] ?? '') == 'bogota' ? 'selected' : ''; ?>>Bogotá</option>
-                            <option value="medellin" <?php echo ($programa['Sede_Programa_Curricular'] ?? '') == 'medellin' ? 'selected' : ''; ?>>Medellín</option>
-                            <option value="manizales" <?php echo ($programa['Sede_Programa_Curricular'] ?? '') == 'manizales' ? 'selected' : ''; ?>>Manizales</option>
-                            <option value="palmira" <?php echo ($programa['Sede_Programa_Curricular'] ?? '') == 'palmira' ? 'selected' : ''; ?>>Palmira</option>
-                            <option value="lapaz" <?php echo ($programa['Sede_Programa_Curricular'] ?? '') == 'lapaz' ? 'selected' : ''; ?>>La Paz</option>
-                            <option value="otro" <?php echo ($programa['Sede_Programa_Curricular'] ?? '') == 'otro' ? 'selected' : ''; ?>>Otro</option>
+                            <option value="Bogotá" <?php echo ($programa['Sede_Programa_Curricular'] ?? '') == 'bogota' ? 'selected' : ''; ?>>Bogotá</option>
+                            <option value="Medellín" <?php echo ($programa['Sede_Programa_Curricular'] ?? '') == 'medellin' ? 'selected' : ''; ?>>Medellín</option>
+                            <option value="Manizales" <?php echo ($programa['Sede_Programa_Curricular'] ?? '') == 'manizales' ? 'selected' : ''; ?>>Manizales</option>
+                            <option value="Palmira" <?php echo ($programa['Sede_Programa_Curricular'] ?? '') == 'palmira' ? 'selected' : ''; ?>>Palmira</option>
+                            <option value="La Paz" <?php echo ($programa['Sede_Programa_Curricular'] ?? '') == 'lapaz' ? 'selected' : ''; ?>>La Paz</option>
+                            <option value="Otro" <?php echo ($programa['Sede_Programa_Curricular'] ?? '') == 'otro' ? 'selected' : ''; ?>>Otro</option>
                         </select>
                     </div>
 
                     <div class="form-control">
                         <label class="label"><span class="label-text">Facultad del programa curricular</span></label>
                         <select class="select select-bordered w-full" name="facultad" required>
-                            <option value="ingenieria" <?php echo ($programa['Facultad_Programa_Curricular'] ?? '') == 'ingenieria' ? 'selected' : ''; ?>>Ingeniería</option>
-                            <option value="minas" <?php echo ($programa['Facultad_Programa_Curricular'] ?? '') == 'minas' ? 'selected' : ''; ?>>Minas</option>
-                            <option value="ingyarqu" <?php echo ($programa['Facultad_Programa_Curricular'] ?? '') == 'ingyarqu' ? 'selected' : ''; ?>>Ingeniería y arquitectura</option>
-                            <option value="ingyadmin" <?php echo ($programa['Facultad_Programa_Curricular'] ?? '') == 'ingyadmin' ? 'selected' : ''; ?>>Ingeniería y administración</option>
-                            <option value="ciencias" <?php echo ($programa['Facultad_Programa_Curricular'] ?? '') == 'ciencias' ? 'selected' : ''; ?>>Ciencias</option>
-                            <option value="otro" <?php echo ($programa['Facultad_Programa_Curricular'] ?? '') == 'otro' ? 'selected' : ''; ?>>Otro</option>
+                            <option value="Ingeniería" <?php echo ($programa['Facultad_Programa_Curricular'] ?? '') == 'ingenieria' ? 'selected' : ''; ?>>Ingeniería</option>
+                            <option value="Minas" <?php echo ($programa['Facultad_Programa_Curricular'] ?? '') == 'minas' ? 'selected' : ''; ?>>Minas</option>
+                            <option value="Ingeniería y arquitectura" <?php echo ($programa['Facultad_Programa_Curricular'] ?? '') == 'ingyarqu' ? 'selected' : ''; ?>>Ingeniería y arquitectura</option>
+                            <option value="Ingeniería y administración" <?php echo ($programa['Facultad_Programa_Curricular'] ?? '') == 'ingyadmin' ? 'selected' : ''; ?>>Ingeniería y administración</option>
+                            <option value="Ciencias" <?php echo ($programa['Facultad_Programa_Curricular'] ?? '') == 'ciencias' ? 'selected' : ''; ?>>Ciencias</option>
+                            <option value="Otro" <?php echo ($programa['Facultad_Programa_Curricular'] ?? '') == 'otro' ? 'selected' : ''; ?>>Otro</option>
                         </select>
                     </div>
 
                     <div class="form-control">
                         <label class="label"><span class="label-text">Nivel de formación</span></label>
                         <select class="select select-bordered w-full" name="nivelformacion" required>
-                            <option value="pregrado" <?php echo ($programa['Nivel_formacion'] ?? '') == 'pregrado' ? 'selected' : ''; ?>>Pregrado</option>
-                            <option value="posgrado" <?php echo ($programa['Nivel_formacion'] ?? '') == 'posgrado' ? 'selected' : ''; ?>>Posgrado</option>
+                            <option value="Pregrado" <?php echo ($programa['Nivel_formacion'] ?? '') == 'pregrado' ? 'selected' : ''; ?>>Pregrado</option>
+                            <option value="Posgrado" <?php echo ($programa['Nivel_formacion'] ?? '') == 'posgrado' ? 'selected' : ''; ?>>Posgrado</option>
                         </select>
                     </div>
 
