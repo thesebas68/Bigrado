@@ -1,7 +1,7 @@
 <?php
-require_once '../../lib/fpdf/fpdf.php'; //Ruta de acceso a la clase fpdf.php, clase externa
+require_once '../../../lib/fpdf/fpdf.php'; //Ruta de acceso a la clase fpdf.php, clase externa
 
-require_once "../../../Models/Programa_Curricular/models-Programa_curricular.php";
+require_once "../../../../Models/Programa_Curricular/models-Programa_curricular.php";
 $progCurric = new Programa_curricular();
 $respuesta = $progCurric-> consul_General_Programa_Curric();
 //Se asigna a $datos todos los datos a exportar
