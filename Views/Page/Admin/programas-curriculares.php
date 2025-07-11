@@ -82,7 +82,7 @@ if (isset($_SESSION['error'])) {
                 </div>
 
                 <div id="bloque-filtro" class="hidden transition-all duration-300 ease-in-out">
-                    <form class="flex flex-col md:flex-row bg-base-100 gap-4 p-3 rounded-box shadow-sm justify-between" method="POST" action="../../../Controllers/Admin/Reportes/programas-curriculares/descargar-reporte.php">
+                    <form class="flex flex-col md:flex-row bg-base-100 gap-4 p-3 rounded-box shadow-sm justify-between" method="POST" action="">
                         <div class="flex flex-1 gap-2">
                             <label class="input input-bordered input-xs w-full max-w-xs">
                                 <input type="text" class="grow input-xs" placeholder="Buscar programa..." name="nombre">
