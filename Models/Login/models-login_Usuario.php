@@ -6,7 +6,9 @@ class LoginUsuario {
     public function inicio_Sesion($Correo_Electronico) {
     require_once "../../Models/Db/conexioDB.php";
     try {
-        $login_user = $conecDB->prepare("SELECT id, Clave_hash, Rol_usuario, Estado_usuario FROM Usuario WHERE Correo_Electronico = ? AND Estado_usuario = 'A'");
+        $login_user = $conecDB->prepare("SELECT id, Clave_hash, Rol_usuario, Estado_usuario, Nombres, Apellidos 
+                                   FROM Usuario 
+                                   WHERE Correo_Electronico = ? AND Estado_usuario = 'A'");
         $login_user->execute([$Correo_Electronico]);
         return  $login_user->fetch(PDO::FETCH_ASSOC);
         
