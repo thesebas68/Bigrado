@@ -102,16 +102,50 @@ class Programa_curricular {
     /**
      * Consulta un programa por filtros
      */
-    public function consul_Programa_Curric($nombre, $sedeCurri, $facultadCurri, $nivelFormacion) {
-        try {
-            require_once __DIR__ . "/../Db/conexioDB.php";
-            $consultar = $conecDB->prepare("SELECT * FROM Programa_Curricular WHERE Nombre_Programa_Curricular = ? OR Sede_Programa_Curricular = ? OR Facultad_Programa_Curricular = ? OR Nivel_formacion = ?");
-            $consultar->execute([$nombre, $sedeCurri, $facultadCurri, $nivelFormacion]);
-            $conecDB = null;
-            return $consultar->fetchAll(PDO::FETCH_ASSOC);
-        } catch (Exception $e) {
-            return $e;
+    public function consul_Programa_Curric($sedeCurri = null, $facultadCurri = null, $nivelFormacion = null) {
+    try {
+        require_once __DIR__ . "/../Db/conexioDB.php";
+        
+        $sql = "SELECT 
+                Nombre_Programa_Curricular,
+                Sede_Programa_Curricular,
+                Facultad_Programa_Curricular,
+                Nivel_formacion,
+                Nombre_Coordinador_Curricular,
+                Telefono_Coordinador_Curricular,
+                Correo_Coordinador_Curricular
+                FROM Programa_Curricular WHERE 1=1";
+        
+        $params = [];
+        
+        if (!empty($sedeCurri)) {
+            $sql .= " AND Sede_Programa_Curricular = ?";
+            $params[] = $sedeCurri;
         }
+        
+        if (!empty($facultadCurri)) {
+            $sql .= " AND Facultad_Programa_Curricular = ?";
+            $params[] = $facultadCurri;
+        }
+        
+        if (!empty($nivelFormacion)) {
+            $sql .= " AND Nivel_formacion = ?";
+            $params[] = $nivelFormacion;
+        }
+        
+        $sql .= " ORDER BY Nombre_Programa_Curricular ASC";
+        
+        $consultar = $conecDB->prepare($sql);
+        $consultar->execute($params);
+        
+        return $consultar->fetchAll(PDO::FETCH_ASSOC);
+        
+    } catch (Exception $e) {
+        error_log("Error en consul_Programa_Curric: " . $e->getMessage());
+        return [];
+    } finally {
+        $conecDB = null;
+    }
     }
     
 }
