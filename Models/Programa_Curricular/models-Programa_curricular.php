@@ -134,10 +134,10 @@ class Programa_curricular {
         $conecDB = null;
 
         return $consulta->fetchAll(PDO::FETCH_ASSOC);
-    } catch (Exception $e) {
-        return [];
+        } catch (Exception $e) {
+            return [];
+        }
     }
-}
 
 
     // Reporte con filtros

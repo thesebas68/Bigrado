@@ -76,8 +76,8 @@
                         </div>
                     </div>
                     <div>
-                        <p class="font-medium">Carlos Pérez</p>
-                        <p class="text-xs opacity-70">Administrador</p>
+                        <p class="font-medium">Usuario</p>
+                        <p class="text-xs opacity-70">Profesional de apoyo</p>
                     </div>
                 </div>
             </div>

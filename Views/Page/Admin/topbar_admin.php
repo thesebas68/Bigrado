@@ -14,7 +14,7 @@
         <!-- Logo y título -->
         <div class="flex-1 flex items-center gap-4 px-4">
             <div class="lg:hidden flex items-center gap-4">
-                <a href="#" class="w-fit">
+                <a href="inicio.php" class="w-fit">
                     <img src="../../Img/lOGO-BIGRADO_AZUL.png" alt="logo" class="w-9 h-9" />
                 </a>
                 <span class="text-lg font-bold">BIGRADO</span><br />     

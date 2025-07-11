@@ -1,12 +1,23 @@
 <?php
 session_start();
-// =======================================================
-// INCLUSIÓN DEL MODELO Y OBTENCIÓN DE USUARIOS
-// =======================================================
 include_once '../../../Models/Profesional/profesional.php';
+// Verificar si el usuario está logueado
+if (!isset($_SESSION['id'])) {
+    header("Location: ../../Views/Page/Login/login.php");
+    exit;
+}
+// Obtener el nombre completo del usuario para mostrar en la interfaz
+$nombreMostrar = isset($_SESSION['Nombres'], $_SESSION['Apellidos']) 
+    ? htmlspecialchars($_SESSION['Nombres'] . ' ' . $_SESSION['Apellidos'])
+    : (isset($_SESSION['Nombre_Completo']) 
+        ? htmlspecialchars($_SESSION['Nombre_Completo']) 
+        : 'Usuario');
+
+// Extraer el primer nombre para mostrar
 $usuario = new crear_usuario();
 $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
 ?>
+
 
 <!DOCTYPE html>
 <html lang="es">
@@ -35,110 +46,73 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
         <!-- =============SECCIÓN PRINCIPAL=========== -->
         <main class="flex-1 p-4">
             <div class="flex flex-col gap-4">
+                <main class="flex-1 px-12 py-8">
+                    <div class="flex flex-col gap-4">
+                        <!-- ============ENCABEZADO DE LA SECCIÓN================ -->
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <h1 class="text-2xl font-bold mb-3">Bienvenido, <?= $nombreMostrar ?></h1>
+                                <!-- <button class="btn btn-primary" onclick="document.getElementById('modal-crear').showModal()">
+                                    <i class="fi fi-rr-plus"></i>
+                                    Crear Usuario
+                                </button> -->
+                                <p class="text-sm text-gray-500">Dirígete al módulo de tu preferencia.</p>
+                            </div>
+                        </div>
 
-                <!-- ============ENCABEZADO DE LA SECCIÓN================ -->
-                <div class="flex justify-between items-center">
-                    <h1 class="text-2xl font-bold">Bienvenido [Nombre]</h1>
-                    <button class="btn btn-primary" onclick="document.getElementById('modal-crear').showModal()">
-                        <i class="fi fi-rr-plus"></i>
-                        Crear Usuario
-                    </button>
-                </div>        
+                        <!-- Cards de inicio -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
+                            <!-- Card: Usuarios -->
+                            <a href="usuarios_profesional.php" class="bg-white px-6 py-10 flex items-center justify-between gap-4 rounded-box shadow-sm hover:bg-gray-100 transition cursor-pointer">
+                                <span class="label-text font-bold">Usuarios</span>
+                                <img src="../../Img/usuarios.png" alt="Usuarios" class="w-25 h-25 object-contain">
+                            </a>
 
-                <!-- ======FILTROS Y BÚSQUEDA======== -->
-                <div class="flex flex-col md:flex-row gap-4 bg-base-100 p-4 rounded-box shadow-sm">
-                    <div class="flex-1">
-                        <label class="input input-bordered flex items-center gap-2">
-                            <input type="text" class="grow" placeholder="Buscar..." />
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" class="w-4 h-4 opacity-70">
-                                <path fill-rule="evenodd" d="M9.965 11.026a5 5 0 1 1 1.06-1.06l2.755 2.754a.75.75 0 1 1-1.06 1.06l-2.755-2.754ZM10.5 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0Z" clip-rule="evenodd" />
-                            </svg>
-                        </label>
-                    </div>
-                    <div class="flex gap-2">
-                        <select class="select select-bordered w-full max-w-xs">
-                            <option disabled selected>Filtrar por rol</option>
-                            <option>Administrador</option>
-                            <option>Profesor</option>
-                            <option>Estudiante</option>
-                        </select>
-                        <select class="select select-bordered w-full max-w-xs">
-                            <option disabled selected>Filtrar por estado</option>
-                            <option>Activos</option>
-                            <option>Inactivos</option>
-                            <option>Todos</option>
-                        </select>
-                    </div>
-                </div>        
+                            <!-- Card: Programas curriculares -->
+                            <a href="programas_curriculares_profesional.php" class="bg-white px-6 py-10 flex items-center justify-between gap-3 rounded-box shadow-sm hover:bg-gray-100 transition cursor-pointer">
+                                <span class="label-text font-bold">Programas curriculares</span>
+                                <img src="../../Img/programas.png" alt="Programas curriculares" class="w-25 h-25 object-contain">
+                            </a>
+                            
+                            <!-- Card: Convenios -->
+                            <a href="convenios_profesional.php" class="bg-white px-6 py-10 flex items-center justify-between gap-3 rounded-box shadow-sm hover:bg-gray-100 transition cursor-pointer">
+                                <span class="label-text font-bold">Convenios</span>
+                                <img src="../../Img/convenios.png" alt="Convenios" class="w-25 h-25 object-contain">
+                            </a>
 
-                <!-- ==================TABLA DE USUARIOS============= -->
-                <div class="overflow-x-auto bg-base-100 rounded-box shadow-sm">
-                    <table class="table">
-                        <thead>
-                            <tr>
-                                <th>ID</th>
-                                <th>Nombre</th>
-                                <th>Email</th>
-                                <th>Rol</th>
-                                <th>Estado</th>
-                                <th>Acciones</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                        <?php foreach ($listaUsuarios as $u): ?>
-                            <tr>
-                                <td><?= htmlspecialchars($u['id']) ?></td>
-                                <td>
-                                    <div class="flex items-center gap-3">
-                                        <div class="avatar">
-                                            <div class="w-10 rounded-full">
-                                                <img src="https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp" alt="Avatar" />
-                                            </div>
-                                        </div>
-                                        <div>
-                                            <div class="font-bold"><?= htmlspecialchars($u['Nombres'] . ' ' . $u['Apellidos']) ?></div>
-                                            <div class="text-sm opacity-50"><?= htmlspecialchars($u['Correo_Electronico']) ?></div>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td><?= htmlspecialchars($u['Correo_Electronico']) ?></td>
-                                <td><span class="badge badge-primary"><?= htmlspecialchars($u['Nombre_Rol']) ?></span></td>
-                                <td>
-                                    <span class="badge <?= $u['Estado_usuario'] == 'Activo' ? 'badge-success' : 'badge-error' ?>">
-                                        <?= htmlspecialchars($u['Estado_usuario']) ?>
-                                    </span>
-                                </td>
-                                <td>
-                                    <div class="flex gap-2">
-                                        <button 
-                                            class="btn btn-sm btn-outline btn-info btn-editar"
-                                            data-id="<?= $u['id'] ?>"
-                                            data-nombre="<?= htmlspecialchars($u['Nombres']) ?>"
-                                            data-apellido="<?= htmlspecialchars($u['Apellidos']) ?>"
-                                            data-correo="<?= htmlspecialchars($u['Correo_Electronico']) ?>"
-                                            data-rol="<?= htmlspecialchars($u['Rol_usuario']) ?>"
-                                            onclick="document.getElementById('modal-editar').showModal()"
-                                        >
-                                            <i class="fi fi-rr-pencil"></i>
-                                        </button>
-                                    </div>
-                                </td>
-                            </tr>
-                        <?php endforeach; ?>
-                        </tbody>
-                    </table>
-                </div>
-            
-                <!-- ================PAGINACIÓN================== -->
-                <div class="flex justify-center">
-                    <div class="join">
-                        <button class="join-item btn">«</button>
-                        <button class="join-item btn btn-active">1</button>
-                        <button class="join-item btn">2</button>
-                        <button class="join-item btn">3</button>
-                        <button class="join-item btn">»</button>
+                            <!-- Card: Convocatorias -->
+                            <a href="convocatorias_profesional.php" class="bg-white px-6 py-10 flex items-center justify-between gap-3 rounded-box shadow-sm hover:bg-gray-100 transition cursor-pointer">
+                                <span class="label-text font-bold">Convocatorias</span>
+                                <img src="../../Img/convocatorias.png" alt="Convocatorias" class="w-25 h-25 object-contain">
+                            </a>
+
+                            <!-- Card: Inscripciones -->
+                            <a href="inscripciones_profesional.php" class="bg-white px-6 py-10 flex items-center justify-between gap-3 rounded-box shadow-sm hover:bg-gray-100 transition cursor-pointer">
+                                <span class="label-text font-bold">Inscripciones</span>
+                                <img src="../../Img/inscripciones.png" alt="Inscripciones" class="w-25 h-25 object-contain">
+                            </a>
+
+                            <!-- Card: Seguimientos -->
+                            <a href="seguimientos_profesional.php" class="bg-white px-6 py-10 flex items-center justify-between gap-3 rounded-box shadow-sm hover:bg-gray-100 transition cursor-pointer">
+                                <span class="label-text font-bold">Seguimientos</span>
+                                <img src="../../Img/seguimiento.png" alt="Seguimientos" class="w-25 h-25 object-contain">
+                            </a>
+
+                            <!-- Card: Reportes -->
+                            <a href="reportes_profesional.php" class="bg-white px-6 py-10 flex items-center justify-between gap-3 rounded-box shadow-sm hover:bg-gray-100 transition cursor-pointer">
+                                <span class="label-text font-bold">Reportes</span>
+                                <img src="../../Img/reportes.png" alt="Reportes" class="w-25 h-25 object-contain">
+                            </a>
+
+                            <!-- Card: Ajustes -->
+                            <a href="ajustes_profesional.php" class="bg-white px-6 py-10 flex items-center justify-between gap-3 rounded-box shadow-sm hover:bg-gray-100 transition cursor-pointer">
+                                <span class="label-text font-bold">Ajustes</span>
+                                <img src="../../Img/ajustes.png" alt="Ajustes" class="w-25 h-25 object-contain">
+                            </a>
+                        </div>
                     </div>
-                </div>
+                </main>
+
             </div>
         </main>
     </div>
@@ -272,7 +246,7 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
                     </label>
                     <select name="rol" class="select select-bordered w-full" required>
                         <option value="Administrador">Administrador</option>
-                        <option value="Profesor">Profesor</option>
+                        <option value="Profesional">Profesor</option>
                         <option value="Estudiante"  >Estudiante</option>
                     </select>
                 </div>

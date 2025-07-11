@@ -150,43 +150,43 @@ if (isset($_SESSION['error'])) {
                     <tbody>
                         <!-- Mostrar los programas filtrados o todos -->
                         <?php
-                        $datosAMostrar = $_SESSION['resultados_filtrados'] ?? $programas;
+                            $datosAMostrar = $_SESSION['resultados_filtrados'] ?? $programas;
 
-                        if (is_array($datosAMostrar) && count($datosAMostrar) > 0): // Verifica si $datosAMostrar es un arreglo y contiene al menos un elemento
-                            foreach ($datosAMostrar as $programa): // Recorre cada programa curricular dentro del arreglo $datosAMostrar
-                        ?>
-                            <tr>
-                                <td><?= htmlspecialchars($programa['Nombre_Programa_Curricular'] ?? '') ?></td>
-                                <td><?= htmlspecialchars($programa['Sede_Programa_Curricular'] ?? '') ?></td>
-                                <td><?= htmlspecialchars($programa['Facultad_Programa_Curricular'] ?? '') ?></td>
-                                <td><?= htmlspecialchars($programa['Nivel_formacion'] ?? '') ?></td>
-                                <td><?= htmlspecialchars($programa['Nombre_Coordinador_Curricular'] ?? '') ?></td>
-                                <td><?= htmlspecialchars($programa['Telefono_Coordinador_Curricular'] ?? '') ?></td>
-                                <td><?= htmlspecialchars($programa['Correo_Coordinador_Curricular'] ?? '') ?></td>
-                                <td>
-                                    <!-- Botones de acciones (editar / eliminar) -->
-                                    <div class="flex gap-2">                                
-                                        <div class="flex justify-end">
-                                            <label for="editar-programa-<?= $programa['id_Programa_Curricular'] ?>" class="btn btn-sm btn-outline btn-info">
-                                                <i class="fi fi-rr-pencil"></i>
-                                            </label>
-                                        </div>                                 
-                                        <div class="flex justify-end">
-                                            <label for="eliminar-programa-<?= $programa['id_Programa_Curricular'] ?>" class="btn btn-sm btn-outline btn-error">
-                                                <i class="fi fi-rr-trash"></i>
-                                            </label>
+                            if (is_array($datosAMostrar) && count($datosAMostrar) > 0): // Verifica si $datosAMostrar es un arreglo y contiene al menos un elemento
+                                foreach ($datosAMostrar as $programa): // Recorre cada programa curricular dentro del arreglo $datosAMostrar
+                            ?>
+                                <tr>
+                                    <td><?= htmlspecialchars($programa['Nombre_Programa_Curricular'] ?? '') ?></td>
+                                    <td><?= htmlspecialchars($programa['Sede_Programa_Curricular'] ?? '') ?></td>
+                                    <td><?= htmlspecialchars($programa['Facultad_Programa_Curricular'] ?? '') ?></td>
+                                    <td><?= htmlspecialchars($programa['Nivel_formacion'] ?? '') ?></td>
+                                    <td><?= htmlspecialchars($programa['Nombre_Coordinador_Curricular'] ?? '') ?></td>
+                                    <td><?= htmlspecialchars($programa['Telefono_Coordinador_Curricular'] ?? '') ?></td>
+                                    <td><?= htmlspecialchars($programa['Correo_Coordinador_Curricular'] ?? '') ?></td>
+                                    <td>
+                                        <!-- Botones de acciones (editar / eliminar) -->
+                                        <div class="flex gap-2">                                
+                                            <div class="flex justify-end">
+                                                <label for="editar-programa-<?= $programa['id_Programa_Curricular'] ?>" class="btn btn-sm btn-outline btn-info">
+                                                    <i class="fi fi-rr-pencil"></i>
+                                                </label>
+                                            </div>                                 
+                                            <div class="flex justify-end">
+                                                <label for="eliminar-programa-<?= $programa['id_Programa_Curricular'] ?>" class="btn btn-sm btn-outline btn-error">
+                                                    <i class="fi fi-rr-trash"></i>
+                                                </label>
+                                            </div>
                                         </div>
-                                    </div>
-                                </td>
-                            </tr>
-                        <?php
-                            endforeach;
-                            unset($_SESSION['resultados_filtrados']); // Limpiar resultados filtrados para no reutilizarlos
-                        else:
-                        ?>
-                            <tr>
-                                <td colspan="8" class="text-center py-4">No hay programas curriculares registrados</td>
-                            </tr>
+                                    </td>
+                                </tr>
+                            <?php
+                                endforeach;
+                                unset($_SESSION['resultados_filtrados']); // Limpiar resultados filtrados para no reutilizarlos
+                            else:
+                            ?>
+                                <tr>
+                                    <td colspan="8" class="text-center py-4">No hay programas curriculares registrados</td>
+                                </tr>
                         <?php endif; ?>
                     </tbody>
                 </table>
