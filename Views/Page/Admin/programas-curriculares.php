@@ -94,22 +94,22 @@ if (isset($_SESSION['error'])) {
                         <div class="flex flex-1 gap-2">
                             <select class="select select-bordered select-xs w-full max-w-xs" name="sedeCurri">
                                 <option disabled selected>Sede</option>
-                                <option value="bogota">Bogotá</option>
-                                <option value="medellin">Medellín</option>
-                                <option value="manizales">Manizales</option>
-                                <option value="palmira">Palmira</option>
-                                <option value="lapaz">La Paz</option>
-                                <option value="otro">Otro</option>
+                                <option value="Bogotá">Bogotá</option>
+                                <option value="Medellín">Medellín</option>
+                                <option value="Manizales">Manizales</option>
+                                <option value="Palmira">Palmira</option>
+                                <option value="La Paz">La Paz</option>
+                                <option value="Otro">Otro</option>
                             </select>
 
                             <select class="select select-bordered select-xs w-full max-w-xs" name="facultadCurri">
                                 <option disabled selected>Facultad</option>
-                                <option value="ingenieria">Ingeniería</option>
-                                <option value="minas">Minas</option>
-                                <option value="ingyarqu">Ingeniería y arquitectura</option>
-                                <option value="ingyadmin">Ingeniería y administración</option>
-                                <option value="ciencias">Ciencias</option>
-                                <option value="otro">Otro</option>
+                                <option value="Ingeniería">Ingeniería</option>
+                                <option value="Minas">Minas</option>
+                                <option value="Ingeniería y arquitectura">Ingeniería y arquitectura</option>
+                                <option value="Ingeniería y administración">Ingeniería y administración</option>
+                                <option value="Ciencias">Ciencias</option>
+                                <option value="Otro">Otro</option>
                             </select>
 
                             <select class="select select-bordered select-xs w-full max-w-xs" name="nivelFormacion">
