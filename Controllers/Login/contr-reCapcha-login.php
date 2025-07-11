@@ -59,9 +59,12 @@ try {
 
     // Verificar contraseña con password_verify()
  if (password_verify($claveIngresada, $usuarioDB['Clave_hash'])) {
+         // Guarda todos los datos necesarios en la sesión
         $_SESSION["id"] = $usuarioDB['id'];
         $_SESSION["Rol_usuario"] = $usuarioDB['Rol_usuario'];
         $_SESSION["Estado_usuario"] = $usuarioDB['Estado_usuario'];
+        $_SESSION["Nombres"] = $usuarioDB['Nombres'];
+        $_SESSION["Apellidos"] = $usuarioDB['Apellidos'];
 
         // Redirigir según el rol
         if ($_SESSION["Rol_usuario"] == 1 && $_SESSION["Estado_usuario"] == "A") {
