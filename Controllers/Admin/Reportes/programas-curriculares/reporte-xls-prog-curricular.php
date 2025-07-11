@@ -2,19 +2,8 @@
 require_once "../../../../Models/Programa_Curricular/models-Programa_curricular.php";
 $progCurric = new Programa_curricular();
 
-<<<<<<< HEAD
 session_start();
 $filtros = $_SESSION['reporte_filtros'] ?? [];
-=======
-if(isset($_POST["sedeCurri"]) || isset($_POST["facultadCurri"]) || isset($_POST["nivelFormacion"])){
-        //Si el usuario utiliza el buscador asignando datos, se ejecuta la consulta Específica
-        $respuesta = $progCurric->consul_Programa_Curric($_POST["nombre"]=null,$_POST["sedeCurri"],$_POST["facultadCurri"],$_POST["nivelFormacion"]);
-}
-else{
-        //Si el usuario no utiliza el buscador, se ejecuta la consulta General
-        $respuesta = $progCurric-> consul_General_Programa_Curric();
-}
->>>>>>> d78ebcca741fb8a343a2a45bf3adad7ce585dfa7
 
 $respuesta = $progCurric->consul_Programa_Curric(
     $filtros['sedeCurri'] ?? null,
