@@ -3,9 +3,9 @@
 require_once "../../../../Models/Programa_Curricular/models-Programa_curricular.php";
 $progCurric = new Programa_curricular();
 
-if(isset($_POST["sedeCurri"])){
+if(isset($_POST["sedeCurri"]) || isset($_POST["facultadCurri"]) || isset($_POST["nivelFormacion"])){
         //Si el usuario utiliza el buscador asignando datos, se ejecuta la consulta Específica
-        $respuesta = $progCurric->consul_Programa_Curric($_POST["sedeCurri"],$_POST["facultadCurri"],$_POST["nivelFormacion"]);
+        $respuesta = $progCurric->consul_Programa_Curric($_POST["nombre"]=null,$_POST["sedeCurri"],$_POST["facultadCurri"],$_POST["nivelFormacion"]);
 }
 else{
         //Si el usuario no utiliza el buscador, se ejecuta la consulta General
