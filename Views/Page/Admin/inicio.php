@@ -50,14 +50,14 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
                 <!-- ============ENCABEZADO DE LA SECCIÓN================ -->
                 <div class="flex justify-between items-center">
                     <h1 class="text-2xl font-bold">Bienvenido, <?= $nombreMostrar ?></h1>
-                    <button class="btn btn-primary" onclick="document.getElementById('modal-crear').showModal()">
+                    <!-- <button class="btn btn-primary" onclick="document.getElementById('modal-crear').showModal()">
                         <i class="fi fi-rr-plus"></i>
                         Crear Usuario
-                    </button>
+                    </button> -->
                 </div>        
 
                 <!-- ======FILTROS Y BÚSQUEDA======== -->
-                <div class="flex flex-col md:flex-row gap-4 bg-base-100 p-4 rounded-box shadow-sm">
+                <!-- <div class="flex flex-col md:flex-row gap-4 bg-base-100 p-4 rounded-box shadow-sm">
                     <div class="flex-1">
                         <label class="input input-bordered flex items-center gap-2">
                             <input type="text" class="grow" placeholder="Buscar..." />
@@ -80,10 +80,10 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
                             <option>Todos</option>
                         </select>
                     </div>
-                </div>        
+                </div>         -->
 
                 <!-- ==================TABLA DE USUARIOS============= -->
-                <div class="overflow-x-auto bg-base-100 rounded-box shadow-sm">
+                <!-- <div class="overflow-x-auto bg-base-100 rounded-box shadow-sm">
                     <table class="table">
                         <thead>
                             <tr>
@@ -144,10 +144,10 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
                         <?php endforeach; ?>
                         </tbody>
                     </table>
-                </div>
+                </div> -->
             
                 <!-- ================PAGINACIÓN================== -->
-                <div class="flex justify-center">
+                <!-- <div class="flex justify-center">
                     <div class="join">
                         <button class="join-item btn">«</button>
                         <button class="join-item btn btn-active">1</button>
@@ -155,7 +155,7 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
                         <button class="join-item btn">3</button>
                         <button class="join-item btn">»</button>
                     </div>
-                </div>
+                </div> -->
             </div>
         </main>
     </div>
