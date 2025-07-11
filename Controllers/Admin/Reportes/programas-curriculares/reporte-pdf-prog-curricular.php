@@ -1,56 +1,59 @@
 <?php
-require_once '../../../lib/fpdf/fpdf.php'; //Ruta de acceso a la clase fpdf.php, clase externa
-
+require_once '../../../lib/fpdf/fpdf.php';
 require_once "../../../../Models/Programa_Curricular/models-Programa_curricular.php";
+session_start();
+$filtros = $_SESSION['reporte_filtros'] ?? [];
+// Recibir parámetros de filtro
+$sedeCurri = $filtros['sedeCurri'] ?? null;
+$facultadCurri = $filtros['facultadCurri'] ?? null;
+$nivelFormacion = $filtros['nivelFormacion'] ?? null;
+
+
+
 $progCurric = new Programa_curricular();
-$respuesta = $progCurric-> consul_General_Programa_Curric();
-//Se asigna a $datos todos los datos a exportar
-//var_dump($respuesta);
+$respuesta = $progCurric->consul_Programa_Curric($sedeCurri, $facultadCurri, $nivelFormacion);
+
 class PDF extends FPDF
 {
-    // Cabecera
-    function Header()   //Se define el encabezado de la tabla
+    function Header()
     {
-        $this->SetFont('Arial', 'B', 14);   //Fuente
-        $this->Cell(0, 10, 'Reporte de Programas Curriculares', 0, 1, 'C');   //Ubicación de la celda
-        $this->Ln(5);   //Se asigna al documento la línea
+        $this->SetFont('Arial', 'B', 14);
+        $this->Cell(0, 10, 'Reporte de Programas Curriculares', 0, 1, 'C');
+        $this->Ln(5);
 
-        $this->SetFont('Arial', 'B', 10);   //Fuente
-        $this->Cell(50, 10, utf8_decode ('Nombre'), 1);   //Se define el alto, ancho y contenido de la celda
-        $this->Cell(20, 10, utf8_decode ('Sede'), 1);
-        $this->Cell(45, 10, utf8_decode ('Facultad'), 1);
-        $this->Cell(20, 10, utf8_decode ('Formación'), 1);
-        $this->Cell(50, 10, utf8_decode ('Coordinador'), 1);
-        $this->Cell(25, 10, utf8_decode ('Teléfono'), 1);
-        $this->Cell(50, 10, utf8_decode ('Correo'), 1);
-        $this->Ln();    //Se asigna al documento la línea
+        $this->SetFont('Arial', 'B', 10);
+        $this->Cell(50, 10, 'Nombre', 1);
+        $this->Cell(20, 10, 'Sede', 1);
+        $this->Cell(45, 10, 'Facultad', 1);
+        $this->Cell(20, 10, 'Formacion', 1);
+        $this->Cell(50, 10, 'Coordinador', 1);
+        $this->Cell(25, 10, 'Telefono', 1);
+        $this->Cell(50, 10, 'Correo', 1);
+        $this->Ln();
     }
 
-    // Pie de página
     function Footer()
     {
-        $this->SetY(-15);   //Antes de finalizar la página
-        $this->SetFont('Arial', 'I', 8);    //Fuente
-        $this->Cell(0, 10, utf8_decode ('Página ') . $this->PageNo(), 0, 0, 'C'); //Número de la página
+        $this->SetY(-15);
+        $this->SetFont('Arial', 'I', 8);
+        $this->Cell(0, 10, 'Pagina ' . $this->PageNo(), 0, 0, 'C');
     }
 }
 
-$pdf = new PDF('L', 'mm', 'letter');   //Se define el objeto $pdf, 'L' = landscape, 'mm' = milímetros, 'letter' = carta
-$pdf->AddPage();    //Se le adiciona una página
-$pdf->SetFont('Arial', '', 10);     //Fuente
+$pdf = new PDF('L', 'mm', 'letter');
+$pdf->AddPage();
+$pdf->SetFont('Arial', '', 10);
 
-foreach($respuesta as $fila){    //El ciclo llena la tabla desde la tercera línea
-    $pdf->Cell(50, 8, utf8_decode ($fila["Nombre_Programa_Curricular"]), 1);     //Se asigna en la siguiente línea el dato
-    $pdf->Cell(20, 8, utf8_decode ($fila["Sede_Programa_Curricular"]), 1);
-    $pdf->Cell(45, 8, utf8_decode ($fila["Facultad_Programa_Curricular"]), 1);
-    $pdf->Cell(20, 8, utf8_decode ($fila["Nivel_formacion"]), 1);
-    $pdf->Cell(50, 8, utf8_decode ($fila["Nombre_Coordinador_Curricular"]), 1);
-    $pdf->Cell(25, 8, utf8_decode ($fila["Telefono_Coordinador_Curricular"]), 1);
-    $pdf->Cell(50, 8, utf8_decode ($fila["Correo_Coordinador_Curricular"]), 1);
-
+foreach($respuesta as $fila){
+    $pdf->Cell(50, 8, utf8_decode($fila["Nombre_Programa_Curricular"]), 1);
+    $pdf->Cell(20, 8, utf8_decode($fila["Sede_Programa_Curricular"]), 1);
+    $pdf->Cell(45, 8, utf8_decode($fila["Facultad_Programa_Curricular"]), 1);
+    $pdf->Cell(20, 8, utf8_decode($fila["Nivel_formacion"]), 1);
+    $pdf->Cell(50, 8, utf8_decode($fila["Nombre_Coordinador_Curricular"]), 1);
+    $pdf->Cell(25, 8, utf8_decode($fila["Telefono_Coordinador_Curricular"]), 1);
+    $pdf->Cell(50, 8, utf8_decode($fila["Correo_Coordinador_Curricular"]), 1);
     $pdf->Ln();
 }
 
-$pdf->Output('D', 'Programas_curriculares.pdf'); // 'D' = descarga directa con nombre reporte_usuarios.pdf
-
+$pdf->Output('D', 'Programas_curriculares.pdf');
 ?>
