@@ -110,7 +110,7 @@
                 <div class="form-control mb-2">
                     <label class="label"><span class="label-text">Sede del programa curricular</span></label>
                     <select class="select select-bordered w-full" name="sedeCurri">
-                        <option value="" disabled selected>Selecciona</option>
+                        <option value="" selected>Selecciona (opcional)</option>
                         <option value="Bogotá">Bogotá</option>
                         <option value="Medellín">Medellín</option>
                         <option value="Manizales">Manizales</option>
@@ -119,11 +119,11 @@
                         <option value="Otro">Otro</option>
                     </select>
                 </div>
-    
+
                 <div class="form-control mb-2">
                     <label class="label"><span class="label-text">Facultad del programa curricular</span></label>
                     <select class="select select-bordered w-full" name="facultadCurri">
-                        <option value="" disabled selected>Selecciona</option>
+                        <option value="" selected>Selecciona (opcional)</option>
                         <option value="Ingeniería">Ingeniería</option>
                         <option value="Minas">Minas</option>
                         <option value="Ingeniería y arquitectura">Ingeniería y arquitectura</option>
@@ -132,11 +132,11 @@
                         <option value="Otro">Otro</option>
                     </select>
                 </div>
-    
+
                 <div class="form-control mb-2">
                     <label class="label"><span class="label-text">Nivel de formación</span></label>
                     <select class="select select-bordered w-full" name="nivelFormacion">
-                        <option value="" disabled selected>Selecciona</option>
+                        <option value="" selected>Selecciona (opcional)</option>
                         <option value="Pregrado">Pregrado</option>
                         <option value="Posgrado">Posgrado</option>
                     </select>
