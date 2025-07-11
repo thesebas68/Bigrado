@@ -1,6 +1,19 @@
 <?php
 session_start();
 include_once '../../../Models/Admin/models-usuarios.php';
+// Verificar si el usuario está logueado
+if (!isset($_SESSION['id'])) {
+    header("Location: ../../Views/Page/Login/login.php");
+    exit;
+}
+// Obtener el nombre completo del usuario para mostrar en la interfaz
+$nombreMostrar = isset($_SESSION['Nombres'], $_SESSION['Apellidos']) 
+    ? htmlspecialchars($_SESSION['Nombres'] . ' ' . $_SESSION['Apellidos'])
+    : (isset($_SESSION['Nombre_Completo']) 
+        ? htmlspecialchars($_SESSION['Nombre_Completo']) 
+        : 'Usuario');
+
+// Extraer el primer nombre para mostrar
 $usuario = new crear_usuario();
 $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
 ?>
@@ -36,7 +49,7 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
 
                 <!-- ============ENCABEZADO DE LA SECCIÓN================ -->
                 <div class="flex justify-between items-center">
-                    <h1 class="text-2xl font-bold">Bienvenido [Nombre]</h1>
+                    <h1 class="text-2xl font-bold">Bienvenido, <?= $nombreMostrar ?></h1>
                     <button class="btn btn-primary" onclick="document.getElementById('modal-crear').showModal()">
                         <i class="fi fi-rr-plus"></i>
                         Crear Usuario
