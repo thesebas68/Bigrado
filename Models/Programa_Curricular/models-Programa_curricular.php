@@ -100,19 +100,20 @@ class Programa_curricular {
         }
     }
     /**
-     * Consulta un programa por ID
+     * Consulta un programa por filtros
      */
-    public function consul_Programa_Curric($id) {
+    public function consul_Programa_Curric($nombre, $sedeCurri, $facultadCurri, $nivelFormacion) {
         try {
             require_once __DIR__ . "/../Db/conexioDB.php";
-            $consultar = $conecDB->prepare("SELECT * FROM programa_curricular WHERE id_Programa_Curricular = ? AND estado = 'A'");
-            $consultar->execute([$id]);
+            $consultar = $conecDB->prepare("SELECT * FROM Programa_Curricular WHERE Nombre_Programa_Curricular = ? OR Sede_Programa_Curricular = ? OR Facultad_Programa_Curricular = ? OR Nivel_formacion = ?");
+            $consultar->execute([$nombre, $sedeCurri, $facultadCurri, $nivelFormacion]);
             $conecDB = null;
             return $consultar->fetchAll(PDO::FETCH_ASSOC);
         } catch (Exception $e) {
             return $e;
         }
     }
+    
 }
 
 ?>

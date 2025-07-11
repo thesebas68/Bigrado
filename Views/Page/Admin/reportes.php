@@ -77,6 +77,10 @@
 <!-- SIDEBAR -->
 <?php include ("sidebar_admin.php") ?>
 
+<!-- Modal para exportar el reporte de usuarios -->
+<input type="checkbox" id="modal-usuarios" class="modal-toggle"/>
+
+
 <!-- Modal para exportar el reporte de programas curriculares -->
 <input type="checkbox" id="modal-prog-curri" class="modal-toggle"/>
 <div class="modal">
@@ -88,7 +92,7 @@
         <p class="text-sm text-gray-500">Personaliza el reporte con filtros o consulta la versión completa dejando los campos vacíos.</p>
 
         <!-- Formulario de fechas -->
-        <form class="flex flex-col mt-4 gap-4" method="POST" action="">        
+        <form class="flex flex-col mt-4 gap-4" method="POST" action="../../../Controllers/Admin/Reportes/programas-curriculares/descargar-reporte.php">
             <!-- <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-2">
                 <div class="form-control">
                     <label class="label"><span class="label-text">Desde</span></label>
@@ -105,7 +109,7 @@
             <div>
                 <div class="form-control mb-2">
                     <label class="label"><span class="label-text">Sede del programa curricular</span></label>
-                    <select class="select select-bordered w-full" name="sedeCurri" required>
+                    <select class="select select-bordered w-full" name="sedeCurri">
                         <option value="" disabled selected>Selecciona</option>
                         <option value="Bogotá">Bogotá</option>
                         <option value="Medellín">Medellín</option>
@@ -118,7 +122,7 @@
     
                 <div class="form-control mb-2">
                     <label class="label"><span class="label-text">Facultad del programa curricular</span></label>
-                    <select class="select select-bordered w-full" name="facultadCurri" required>
+                    <select class="select select-bordered w-full" name="facultadCurri">
                         <option value="" disabled selected>Selecciona</option>
                         <option value="Ingeniería">Ingeniería</option>
                         <option value="Minas">Minas</option>
@@ -131,17 +135,19 @@
     
                 <div class="form-control mb-2">
                     <label class="label"><span class="label-text">Nivel de formación</span></label>
-                    <select class="select select-bordered w-full" name="nivelformacion" required>
+                    <select class="select select-bordered w-full" name="nivelFormacion">
                         <option value="" disabled selected>Selecciona</option>
                         <option value="Pregrado">Pregrado</option>
                         <option value="Posgrado">Posgrado</option>
                     </select>
                 </div>
-            </div>            
+            </div>
             
             <div class="flex justify-end gap-2 mt-4">
-                <a href="../../../Controllers/Admin/Reportes/reporte-pdf-prog-curricular.php" class="btn btn-primary">PDF</a>
-                <a href="../../../Controllers/Admin/Reportes/reporte-xls-prog-curricular.php" class="btn btn-primary">Excel</a>
+                <button type="submit" name="pdf" class="btn btn-primary">PDF</button>
+                <button type="submit" name="excel" class="btn btn-primary">Excel</button>
+                <!-- <a href="../../../Controllers/Admin/Reportes/reporte-pdf-prog-curricular.php" class="btn btn-primary">PDF</a> -->
+                <!-- <a href="../../../Controllers/Admin/Reportes/reporte-xls-prog-curricular.php" class="btn btn-primary">Excel</a> -->
             </div>
         </form>
     </div>

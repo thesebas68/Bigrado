@@ -1,4 +1,18 @@
 <?php
+//Carga los datos de la ruta específica, para este caso desde los datos de sesión
+require_once "../../../../Models/Programa_Curricular/models-Programa_curricular.php";
+$progCurric = new Programa_curricular();
+
+if(isset($_POST["sedeCurri"])){
+        //Si el usuario utiliza el buscador asignando datos, se ejecuta la consulta Específica
+        $respuesta = $progCurric->consul_Programa_Curric($_POST["sedeCurri"],$_POST["facultadCurri"],$_POST["nivelFormacion"]);
+}
+else{
+        //Si el usuario no utiliza el buscador, se ejecuta la consulta General
+        $respuesta = $progCurric-> consul_General_Programa_Curric();
+}
+
+
 //El contenido será Excel y acepta caracteres especiales
 header("Content-Type: application/vnd.ms-excel; charset=ISO-8859-1");
 //Se comporta descargando un archivo y lo nombre usuarios.xls
@@ -7,11 +21,6 @@ header("Pragma: no-cache");
 header("Expires: 0");
 
 ob_start();
-
-//Carga los datos de la ruta específica, para este caso desde los datos de sesión
-require_once "../../../Models/Programa_Curricular/models-Programa_curricular.php";
-$progCurric = new Programa_curricular();
-$respuesta = $progCurric-> consul_General_Programa_Curric();
 
 //Crea una tabla, el Excel asumirá esta disposición
 //Los datos pueden asumir caracteres especiales

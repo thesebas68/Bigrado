@@ -82,17 +82,17 @@ if (isset($_SESSION['error'])) {
                 </div>
 
                 <div id="bloque-filtro" class="hidden transition-all duration-300 ease-in-out">
-                    <form class="flex flex-col md:flex-row bg-base-100 gap-4 p-3 rounded-box shadow-sm justify-between">
+                    <form class="flex flex-col md:flex-row bg-base-100 gap-4 p-3 rounded-box shadow-sm justify-between" method="POST" action="../../../Controllers/Admin/Reportes/programas-curriculares/descargar-reporte.php">
                         <div class="flex flex-1 gap-2">
                             <label class="input input-bordered input-xs w-full max-w-xs">
-                                <input type="text" class="grow input-xs" placeholder="Buscar programa..." />
+                                <input type="text" class="grow input-xs" placeholder="Buscar programa..." name="nombre">
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" class="w-4 h-4 opacity-70">
                                     <path fill-rule="evenodd" d="M9.965 11.026a5 5 0 1 1 1.06-1.06l2.755 2.754a.75.75 0 1 1-1.06 1.06l-2.755-2.754ZM10.5 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0Z" clip-rule="evenodd" />
                                 </svg>
                             </label>
                         </div>
                         <div class="flex flex-1 gap-2">
-                            <select class="select select-bordered select-xs w-full max-w-xs">
+                            <select class="select select-bordered select-xs w-full max-w-xs" name="sedeCurri">
                                 <option disabled selected>Sede</option>
                                 <option value="bogota">Bogotá</option>
                                 <option value="medellin">Medellín</option>
@@ -102,7 +102,7 @@ if (isset($_SESSION['error'])) {
                                 <option value="otro">Otro</option>
                             </select>
 
-                            <select class="select select-bordered select-xs w-full max-w-xs">
+                            <select class="select select-bordered select-xs w-full max-w-xs" name="facultadCurri">
                                 <option disabled selected>Facultad</option>
                                 <option value="ingenieria">Ingeniería</option>
                                 <option value="minas">Minas</option>
@@ -112,7 +112,7 @@ if (isset($_SESSION['error'])) {
                                 <option value="otro">Otro</option>
                             </select>
 
-                            <select class="select select-bordered select-xs w-full max-w-xs">
+                            <select class="select select-bordered select-xs w-full max-w-xs" name="nivelFormacion">
                                 <option disabled selected>Formación</option>
                                 <option value="pregrado">Pregrado</option>
                                 <option value="posgrado">Posgrado</option>
