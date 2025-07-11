@@ -1,13 +1,16 @@
 <!DOCTYPE html>
 <?php
-// Iniciar sesión al principio del archivo
+// Iniciar sesión para manejar variables globales como alertas o mensajes temporales
 session_start();
+// Incluir el modelo que contiene las funciones relacionadas con Programa Curricular
 require_once "../../../Models/Programa_Curricular/models-Programa_curricular.php";
 
+// Instanciar el modelo
 $modelo = new Programa_curricular();
-$programas = $modelo->consul_General_Programa_Curric(); // Trae todos los programas activos
+// Obtener los programas curriculares registrados
+$programas = $modelo->consul_General_Programa_Curric();
 
-// Mostrar mensajes de éxito/error
+// Verificar si existen mensajes en sesión y almacenarlos para mostrarlos al usuario
 if (isset($_SESSION['success'])) {
     $mensajeExito = $_SESSION['success'];
     unset($_SESSION['success']);
@@ -45,7 +48,7 @@ if (isset($_SESSION['error'])) {
 
     <!-- CONTENIDO -->
     <main class="flex-1 px-12 py-8">
-        <!-- Mostrar mensajes -->
+        <!-- Mostrar alertas si hay éxito o error -->
         <?php if (isset($mensajeExito)): ?>
             <div class="alert alert-success mb-4">
                 <svg xmlns="http://www.w3.org/2000/svg" class="stroke-current shrink-0 h-6 w-6" fill="none" viewBox="0 0 24 24">
@@ -77,11 +80,13 @@ if (isset($_SESSION['error'])) {
             </div>        
             <!-- Filtros y búsqueda -->
             <div>
+                <!-- Botón para abrir bloque de filtros -->
                 <div class="flex justify-end">
                     <button id="btn-filtro" onclick="toggleFiltro()" class="btn btn-xs btn-soft btn-primary"><i class="fi fi-rr-filter"></i>Filtro</button> <!-- Botón para mostrar filtros -->
                 </div>
 
                 <div id="bloque-filtro" class="hidden transition-all duration-300 ease-in-out">
+                    <!-- Formulario para el filtro de consulta -->
                     <form class="flex flex-col md:flex-row bg-base-100 gap-4 p-3 rounded-box shadow-sm justify-between" method="POST" action="../../../Controllers/Admin/Programas-curriculares/contr-progra-curric-cons-esp.php">
                         <div class="flex flex-1 gap-2">
                             <label class="input input-bordered input-xs w-full max-w-xs">
@@ -143,47 +148,47 @@ if (isset($_SESSION['error'])) {
                         </tr>
                     </thead>
                     <tbody>
-<?php
-$datosAMostrar = $_SESSION['resultados_filtrados'] ?? $programas;
+                        <!-- Mostrar los programas filtrados o todos -->
+                        <?php
+                        $datosAMostrar = $_SESSION['resultados_filtrados'] ?? $programas;
 
-if (is_array($datosAMostrar) && count($datosAMostrar) > 0):
-    foreach ($datosAMostrar as $programa):
-?>
-    <tr>
-        <td><?= htmlspecialchars($programa['Nombre_Programa_Curricular'] ?? '') ?></td>
-        <td><?= htmlspecialchars($programa['Sede_Programa_Curricular'] ?? '') ?></td>
-        <td><?= htmlspecialchars($programa['Facultad_Programa_Curricular'] ?? '') ?></td>
-        <td><?= htmlspecialchars($programa['Nivel_formacion'] ?? '') ?></td>
-        <td><?= htmlspecialchars($programa['Nombre_Coordinador_Curricular'] ?? '') ?></td>
-        <td><?= htmlspecialchars($programa['Telefono_Coordinador_Curricular'] ?? '') ?></td>
-        <td><?= htmlspecialchars($programa['Correo_Coordinador_Curricular'] ?? '') ?></td>
-        <td>
-            <!-- Botones de acciones (editar / eliminar) -->
-            <div class="flex gap-2">                                
-                <div class="flex justify-end">
-                    <label for="editar-programa-<?= $programa['id_Programa_Curricular'] ?>" class="btn btn-sm btn-outline btn-info">
-                        <i class="fi fi-rr-pencil"></i>
-                    </label>
-                </div>                                 
-                <div class="flex justify-end">
-                    <label for="eliminar-programa-<?= $programa['id_Programa_Curricular'] ?>" class="btn btn-sm btn-outline btn-error">
-                        <i class="fi fi-rr-trash"></i>
-                    </label>
-                </div>
-            </div>
-        </td>
-    </tr>
-<?php
-    endforeach;
-    unset($_SESSION['resultados_filtrados']);
-else:
-?>
-    <tr>
-        <td colspan="8" class="text-center py-4">No hay programas curriculares registrados</td>
-    </tr>
-<?php endif; ?>
-</tbody>
-
+                        if (is_array($datosAMostrar) && count($datosAMostrar) > 0): // Verifica si $datosAMostrar es un arreglo y contiene al menos un elemento
+                            foreach ($datosAMostrar as $programa): // Recorre cada programa curricular dentro del arreglo $datosAMostrar
+                        ?>
+                            <tr>
+                                <td><?= htmlspecialchars($programa['Nombre_Programa_Curricular'] ?? '') ?></td>
+                                <td><?= htmlspecialchars($programa['Sede_Programa_Curricular'] ?? '') ?></td>
+                                <td><?= htmlspecialchars($programa['Facultad_Programa_Curricular'] ?? '') ?></td>
+                                <td><?= htmlspecialchars($programa['Nivel_formacion'] ?? '') ?></td>
+                                <td><?= htmlspecialchars($programa['Nombre_Coordinador_Curricular'] ?? '') ?></td>
+                                <td><?= htmlspecialchars($programa['Telefono_Coordinador_Curricular'] ?? '') ?></td>
+                                <td><?= htmlspecialchars($programa['Correo_Coordinador_Curricular'] ?? '') ?></td>
+                                <td>
+                                    <!-- Botones de acciones (editar / eliminar) -->
+                                    <div class="flex gap-2">                                
+                                        <div class="flex justify-end">
+                                            <label for="editar-programa-<?= $programa['id_Programa_Curricular'] ?>" class="btn btn-sm btn-outline btn-info">
+                                                <i class="fi fi-rr-pencil"></i>
+                                            </label>
+                                        </div>                                 
+                                        <div class="flex justify-end">
+                                            <label for="eliminar-programa-<?= $programa['id_Programa_Curricular'] ?>" class="btn btn-sm btn-outline btn-error">
+                                                <i class="fi fi-rr-trash"></i>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        <?php
+                            endforeach;
+                            unset($_SESSION['resultados_filtrados']); // Limpiar resultados filtrados para no reutilizarlos
+                        else:
+                        ?>
+                            <tr>
+                                <td colspan="8" class="text-center py-4">No hay programas curriculares registrados</td>
+                            </tr>
+                        <?php endif; ?>
+                    </tbody>
                 </table>
             </div>
         
@@ -352,7 +357,7 @@ else:
             </div>
         </div>
 
-        <!-- Modal para eliminar programa -->
+        <!-- Modal para eliminar programa  (uno por cada programa) -->
         <input type="checkbox" id="eliminar-programa-<?php echo $programa['id_Programa_Curricular'] ?? ''; ?>" class="modal-toggle"/>
         <div class="modal">
             <div class="modal-box rounded-xl">
@@ -378,6 +383,7 @@ else:
 <!-- SweetAlert2 CDN -->
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
+<!-- Mostrar alertas flotantes con SweetAlert si hay mensajes en sesión -->
 <?php if (isset($_SESSION['alerta'])): ?>
 <script>
     const Toast = Swal.mixin({
