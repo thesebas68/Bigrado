@@ -114,8 +114,8 @@ if (isset($_SESSION['error'])) {
 
                             <select class="select select-bordered select-xs w-full max-w-xs">
                                 <option disabled selected>Formación</option>
-                                <option value="pregrado">Pregrado</option>
-                                <option value="posgrado">Posgrado</option>
+                                <option value="Pregrado">Pregrado</option>
+                                <option value="Posgrado">Posgrado</option>
                             </select>
                         </div>
                         
