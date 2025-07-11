@@ -288,7 +288,7 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
 </dialog>
 
 <!-- ===================================================
-     SCRIPTS JS PARA FUNCIONALIDAD DE MODALES Y BOTONES
+    SCRIPTS JS PARA FUNCIONALIDAD DE MODALES Y BOTONES
 =================================================== -->
 <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 <script>

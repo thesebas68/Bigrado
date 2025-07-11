@@ -79,7 +79,72 @@
 
 <!-- Modal para exportar el reporte de usuarios -->
 <input type="checkbox" id="modal-usuarios" class="modal-toggle"/>
+<div class="modal">
+    <div class="modal-box rounded-xl max-w-sm max-h-[90vh] overflow-y-auto">
+        <div class="flex justify-between items-center mb-2">
+            <h3 class="font-bold text-lg">Generar reporte</h3>
+            <label for="modal-usuarios" class="cursor-pointer text-xl">✕</label>
+        </div>
+        <p class="text-sm text-gray-500">Personaliza el reporte con filtros o consulta la versión completa dejando los campos vacíos.</p>
 
+        <!-- Formulario de fechas -->
+        <form class="flex flex-col mt-4 gap-4" method="POST" action="../../../Controllers/Admin/Reportes/usuarios/descargar-reporte-usuarios.php">
+            <!-- <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-2">
+                <div class="form-control">
+                    <label class="label"><span class="label-text">Desde</span></label>
+                <input type="date" class="input input-bordered w-full" name="desde" required />
+                </div>
+                <div class="form-control">
+                    <label class="label"><span class="label-text">Hasta</span></label>
+                    <input type="date" class="input input-bordered w-full" name="hasta" required />
+                </div>
+            </div>
+
+            <hr class="border-base-300"> -->
+
+            <div>
+                <div class="form-control mb-2">
+                    <label class="label"><span class="label-text">Rol</span></label>
+                    <select class="select select-bordered w-full" name="rol">
+                        <option value="" disabled selected>Seleccione un rol</option>
+                        <option value="1">Administrador</option>
+                        <option value="2">Profesional</option>
+                        <option value="3">Estudiante</option>
+                    </select>
+                </div>
+
+                <div class="form-control mb-2">
+                    <label class="label"><span class="label-text">Género</span></label>
+                    <select class="select select-bordered w-full" name="genero">
+                        <option value="" disabled selected>Selecciona</option>
+                                <option value="Masculino">Masculino</option>
+                                <option value="Femenino">Femenino</option>
+                                <option value="Otro">Otro</option>
+                    </select>
+                </div>
+
+                <div class="form-control mb-2">
+                    <label class="label"><span class="label-text">Ciudad</span></label>
+                    <input type="text" class="input input-bordered w-full" name="ciudad"/>
+                </div>
+
+                <div class="form-control mb-2">
+                    <label class="label"><span class="label-text">Estado</span></label>
+                    <select class="select select-bordered w-full" name="estado">
+                        <option value="" selected>Selecciona (opcional)</option>
+                        <option value="A">Activo</option>
+                        <option value="I">Inactivo</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="flex justify-end gap-2 mt-4">
+                <button type="submit" name="pdf" class="btn btn-primary">PDF</button>
+                <button type="submit" name="excel" class="btn btn-primary">Excel</button>
+            </div>
+        </form>
+    </div>
+</div>
 
 <!-- Modal para exportar el reporte de programas curriculares -->
 <input type="checkbox" id="modal-prog-curri" class="modal-toggle"/>
@@ -146,8 +211,6 @@
             <div class="flex justify-end gap-2 mt-4">
                 <button type="submit" name="pdf" class="btn btn-primary">PDF</button>
                 <button type="submit" name="excel" class="btn btn-primary">Excel</button>
-                <!-- <a href="../../../Controllers/Admin/Reportes/reporte-pdf-prog-curricular.php" class="btn btn-primary">PDF</a> -->
-                <!-- <a href="../../../Controllers/Admin/Reportes/reporte-xls-prog-curricular.php" class="btn btn-primary">Excel</a> -->
             </div>
         </form>
     </div>
