@@ -768,3 +768,28 @@ INSERT INTO Seguimiento_Intercambio (
 
 (4, 4, 0, 0, 0, '2023-1', '2023-07-01', '2025-06-30', 4, 
 '2023-04-25', '127', 'Lic. Patricia Gómez', 'Finalizado', 'admin');
+
+
+
+Select * from Programa_Curricular;
+INSERT INTO Programa_Curricular (
+    Nombre_Programa_Curricular,
+    Sede_Programa_Curricular,
+    Facultad_Programa_Curricular,
+    Nombre_Coordinador_Curricular,
+    Telefono_Coordinador_Curricular,
+    Correo_Coordinador_Curricular,
+    Nivel_formacion,
+    usuario_creacion,
+    usuario_actualizacion
+) VALUES
+('Ingeniería de Sistemas', 'Sede Central', 'Facultad de Ingeniería', 'Laura Gómez', '3111234567', 'laura.gomez@univ.edu.co', 'Pregrado', 'admin', 'admin'),
+('Administración de Empresas', 'Sede Norte', 'Facultad de Ciencias Económicas', 'Carlos Rodríguez', '3122345678', 'carlos.rodriguez@univ.edu.co', 'Pregrado', 'admin', 'admin'),
+('Derecho', 'Sede Centro', 'Facultad de Derecho y Ciencias Políticas', 'Diana Martínez', '3133456789', 'diana.martinez@univ.edu.co', 'Pregrado', 'admin', 'admin'),
+('Ingeniería Electrónica', 'Sede Central', 'Facultad de Ingeniería', 'Juan Pérez', '3144567890', 'juan.perez@univ.edu.co', 'Pregrado', 'admin', 'admin'),
+('Contaduría Pública', 'Sede Sur', 'Facultad de Ciencias Económicas', 'Marta López', '3155678901', 'marta.lopez@univ.edu.co', 'Pregrado', 'admin', 'admin'),
+('Psicología', 'Sede Norte', 'Facultad de Ciencias Humanas', 'Andrés Torres', '3166789012', 'andres.torres@univ.edu.co', 'Pregrado', 'admin', 'admin'),
+('Maestría en Educación', 'Sede Central', 'Facultad de Educación', 'Paula Díaz', '3177890123', 'paula.diaz@univ.edu.co', 'Posgrado', 'admin', 'admin'),
+('Ingeniería Industrial', 'Sede Central', 'Facultad de Ingeniería', 'Jorge Ruiz', '3188901234', 'jorge.ruiz@univ.edu.co', 'Pregrado', 'admin', 'admin'),
+('Licenciatura en Matemáticas', 'Sede Norte', 'Facultad de Ciencias Exactas', 'Luisa Mejía', '3199012345', 'luisa.mejia@univ.edu.co', 'Pregrado', 'admin', 'admin'),
+('Doctorado en Ciencias Sociales', 'Sede Central', 'Facultad de Ciencias Sociales', 'Camilo Herrera', '3200123456', 'camilo.herrera@univ.edu.co', 'Doctorado', 'admin', 'admin');
