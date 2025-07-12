@@ -10,7 +10,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
         'titulo' => 'Método no permitido',
         'mensaje' => 'No se permite el acceso directo a este recurso.'
     ];
-    header("Location: ../../../Views/Page/Admin/programas-curriculares.php");
+    header("Location: ../../../Views/Page/Profesional/programas_curriculares_profesional.php");
     exit();
 }
 
@@ -75,7 +75,7 @@ try {
 }
 
 // Redireccionar a la vista
-header("Location: ../../../Views/Page/Admin/programas-curriculares.php");
+header("Location: ../../../Views/Page/Profesional/programas_curriculares_profesional.php");
 exit();
 
 ob_end_flush();

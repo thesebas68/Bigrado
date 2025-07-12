@@ -8,7 +8,7 @@ require_once "../../../Models/Programa_Curricular/models-Programa_curricular.php
 // Instanciar el modelo
 $modelo = new Programa_curricular();
 // Obtener los programas curriculares registrados
-$programas = $modelo->consul_General_Programa_Curric();
+$programas = $modelo->consul_General_Programa_Curric(); // Trae todos los programas activos
 
 // Verificar si existen mensajes en sesión y almacenarlos para mostrarlos al usuario
 if (isset($_SESSION['success'])) {

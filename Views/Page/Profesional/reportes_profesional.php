@@ -85,7 +85,7 @@
             <h3 class="font-bold text-lg">Reporte bloqueado</h3>
             <label for="modal-usuarios" class="cursor-pointer text-xl">✕</label>
         </div>
-        <p class="text-sm text-gray-500">Solicita al administrador de tu cuenta los permisos necesarios para generar este reporte.</p>
+        <p class="text-sm text-gray-500">Solicita al administrador de tu cuenta los <span class="font-bold">permisos</span> necesarios para generar este reporte.</p>
 
         <!-- Formulario de fechas -->
         <!-- <form class="flex flex-col mt-4 gap-4" method="POST" action="">

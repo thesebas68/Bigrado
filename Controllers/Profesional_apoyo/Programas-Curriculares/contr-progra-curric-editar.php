@@ -9,7 +9,7 @@ if ($_SERVER["REQUEST_METHOD"] !== "POST") {
         'titulo' => 'Método no permitido',
         'mensaje' => 'Acción no válida. Solo se permite mediante formulario.'
     ];
-    header("Location: ../../../Views/Page/Admin/programas-curriculares.php");
+    header("Location: ../../../Views/Page/Profesional/programas_curriculares_profesional.php");
     exit();
 }
 
@@ -73,5 +73,5 @@ try {
 }
 
 // 5. Redirección
-header("Location: ../../../Views/Page/Admin/programas-curriculares.php");
+header("Location: ../../../Views/Page/Profesional/programas_curriculares_profesional.php");
 exit();
