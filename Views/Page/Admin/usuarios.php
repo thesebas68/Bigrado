@@ -44,9 +44,9 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
                 </div>
             </div>        
             <!-- Filtros y búsqueda -->
-            <div>
+            <!-- <div>
                 <div class="flex justify-end">
-                    <button id="btn-filtro" onclick="toggleFiltro()" class="btn btn-xs btn-soft btn-primary"><i class="fi fi-rr-filter"></i>Filtro</button> <!-- Botón para mostrar filtros -->
+                    <button id="btn-filtro" onclick="toggleFiltro()" class="btn btn-xs btn-soft btn-primary"><i class="fi fi-rr-filter"></i>Filtro</button>
                 </div>
 
                 <div id="bloque-filtro" class="hidden transition-all duration-300 ease-in-out">
@@ -75,12 +75,12 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
                             </select>
                         </div>
                         <div class="flex flex-1 justify-end gap-2">
-                            <button type="submit" class="btn btn-xs btn-soft btn-primary"><i class="fi fi-rr-search"></i>Consultar</button> <!-- Botón para consultas específicas -->
-                            <button onclick="cerrarFiltro()" class="btn btn-xs btn-soft btn-error"><i class="fi fi-rr-filter-slash"></i></button> <!-- Botón para ocultar y resetear filtros -->
+                            <button type="submit" class="btn btn-xs btn-soft btn-primary"><i class="fi fi-rr-search"></i>Consultar</button>
+                            <button onclick="cerrarFiltro()" class="btn btn-xs btn-soft btn-error"><i class="fi fi-rr-filter-slash"></i></button>
                         </div>
                     </form>
                 </div>
-            </div>
+            </div> -->
 
             <!-- Tabla de usuarios -->
             <div class="overflow-x-auto bg-base-100 rounded-box shadow-sm">
@@ -102,7 +102,7 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
                                 <td><?= htmlspecialchars($u['id']) ?></td>
                                 <td>
                                     <div class="flex items-center gap-3">
-                                         <!-- Mostrar la imagen del usuario  -->
+                                        <!-- Mostrar la imagen del usuario  -->
 
                                         <div class="avatar">
                                             <div class="w-10 h-10 rounded-full ring-1 ring-gray-200">
@@ -361,25 +361,25 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
                 <hr class="border-base-300">
 
                 <!-- Contacto de emergencia -->
-                <div>
+                <!-- <div>
                     <h2 class="mb-3 mt-3">Contacto de emergencia</h2>
                     <div class="form-control mb-2">
                         <label class="label"><span class="label-text">Nombre</span></label>
-                        <input type="text" class="input input-bordered w-full" name="nombre_emergencia" /> <!-- required -->
+                        <input type="text" class="input input-bordered w-full" name="nombre_emergencia" />
                     </div>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-2">                        
                         <div class="form-control">
                             <label class="label"><span class="label-text">Parentesco</span></label>
-                            <input type="text" class="input input-bordered w-full" name="parentesco" /> <!-- required -->
+                            <input type="text" class="input input-bordered w-full" name="parentesco" />
                         </div>
                         <div class="form-control">
                             <label class="label"><span class="label-text">Teléfono</span></label>
-                            <input type="text" class="input input-bordered w-full" name="telefono_emergencia" /> <!-- required -->
+                            <input type="text" class="input input-bordered w-full" name="telefono_emergencia" />
                         </div>
                     </div>
                 </div>
                 
-                <hr class="border-base-300">
+                <hr class="border-base-300"> -->
 
                 <!-- Seguridad -->
                 <div>
@@ -518,10 +518,10 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
                     </div>
                 </div>   
                 
-                <hr class="border-base-300">
+                <!-- <hr class="border-base-300"> -->
 
                 <!-- Contacto de emergencia -->
-                <div>
+                <!-- <div>
                     <h2 class="mb-3 mt-3">Contacto de emergencia</h2>
                     <div class="form-control mb-2">
                         <label class="label"><span class="label-text">Nombre</span></label>
@@ -537,7 +537,7 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
                             <input type="text" id="telefono-emergencia" class="input input-bordered w-full"  disabled readonly/>
                         </div>
                     </div>
-                </div>
+                </div> -->
 
                 <!-- Estado del usuario -->
                 <div class="form-control">
@@ -673,10 +673,10 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
                     </div>
                 </div>   
                 
-                <hr class="border-base-300">
+                <!-- <hr class="border-base-300"> -->
 
                 <!-- Contacto de emergencia -->
-                <div>
+                <!-- <div>
                     <h2 class="mb-3 mt-3">Contacto de emergencia</h2>
                     <div class="form-control mb-2">
                         <label class="label"><span class="label-text">Nombre</span></label>
@@ -692,7 +692,7 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
                             <input type="text" name="telefono_emergencia" id="telefono_emergencia" class="input input-bordered w-full" />
                         </div>
                     </div>
-                </div>
+                </div> -->
 
                 <!-- Botones del modal -->
                 <div class="flex justify-end gap-2 mt-6">
