@@ -113,7 +113,7 @@
                     </select>
                 </div>
 
-                <div class="form-control mb-2">
+                <!-- <div class="form-control mb-2">
                     <label class="label"><span class="label-text">Género</span></label>
                     <select class="select select-bordered w-full" name="genero">
                         <option value="" disabled selected>Selecciona</option>
@@ -121,12 +121,12 @@
                                 <option value="Femenino">Femenino</option>
                                 <option value="Otro">Otro</option>
                     </select>
-                </div>
+                </div> -->
 
-                <div class="form-control mb-2">
+                <!-- <div class="form-control mb-2">
                     <label class="label"><span class="label-text">Ciudad</span></label>
                     <input type="text" class="input input-bordered w-full" name="ciudad"/>
-                </div>
+                </div> -->
 
                 <div class="form-control mb-2">
                     <label class="label"><span class="label-text">Estado</span></label>
