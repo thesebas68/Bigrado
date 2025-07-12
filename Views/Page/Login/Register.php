@@ -47,7 +47,7 @@ session_start();
                     </svg>
                 </span>
             </div>
-            <button type="submit" id="" class="login-button">REGISTRASE </button>
+            <button type="submit" id="" class="login-button">REGISTRARSE </button>
         </form>
     </div>
     <script src="../../Js/login_register.js"></script>
