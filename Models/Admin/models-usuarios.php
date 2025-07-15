@@ -213,62 +213,62 @@ public function cambiarEstadoUsuario($id, $nuevoEstado) {
 
     // Método para generar un reporte de usuarios con filtros
     public function consul_usuarios($rol = null, $genero = null, $ciudad = null, $estado = null) {
-    try {
-        require_once __DIR__ . "/../Db/conexioDB.php";
-        
-        $sql = "SELECT 
-                Tipo_Identificacion,
-                Numero_Identificacion,
-                Nombres,
-                Apellidos,
-                Fecha_Nacimiento,
-                Lugar_Nacimiento,
-                Nacionalidad,
-                Direccion,
-                Ciudad,
-                Departamento,
-                Telefono,
-                Correo_Electronico,
-                Genero,
-                Estado_usuario,
-                Rol_usuario
-                FROM Usuario WHERE 1=1";
-        
-        $params = [];
-        
-        if (!empty($rol)) {
-            $sql .= " AND Rol_usuario = ?";
-            $params[] = $rol;
-        }
-        
-        if (!empty($genero)) {
-            $sql .= " AND Genero = ?";
-            $params[] = $Genero;
-        }
-        
-        if (!empty($ciudad)) {
-            $sql .= " AND Ciudad = ?";
-            $params[] = $ciudad;
-        }
+        try {
+            require_once __DIR__ . "/../Db/conexioDB.php";
+            
+            $sql = "SELECT 
+                    Tipo_Identificacion,
+                    Numero_Identificacion,
+                    Nombres,
+                    Apellidos,
+                    Fecha_Nacimiento,
+                    Lugar_Nacimiento,
+                    Nacionalidad,
+                    Direccion,
+                    Ciudad,
+                    Departamento,
+                    Telefono,
+                    Correo_Electronico,
+                    Genero,
+                    Estado_usuario,
+                    Rol_usuario
+                    FROM Usuario WHERE 1=1";
+            
+            $params = [];
+            
+            if (!empty($rol)) {
+                $sql .= " AND Rol_usuario = ?";
+                $params[] = $rol;
+            }
+            
+            if (!empty($genero)) {
+                $sql .= " AND Genero = ?";
+                $params[] = $Genero;
+            }
+            
+            if (!empty($ciudad)) {
+                $sql .= " AND Ciudad = ?";
+                $params[] = $ciudad;
+            }
 
-        if (!empty($estado)) {
-            $sql .= " AND Estado_usuario = ?";
-            $params[] = $estado;
+            if (!empty($estado)) {
+                $sql .= " AND Estado_usuario = ?";
+                $params[] = $estado;
+            }
+            
+            $sql .= " ORDER BY Estado_usuario ASC";
+            
+            $consultar = $conecDB->prepare($sql);
+            $consultar->execute($params);
+            $conecDB = null;
+            
+            return $consultar->fetchAll(PDO::FETCH_ASSOC);
+            
+        } catch (Exception $e) {
+                return $e;
+            }
+            
         }
-        
-        $sql .= " ORDER BY Estado_usuario ASC";
-        
-        $consultar = $conecDB->prepare($sql);
-        $consultar->execute($params);
-        $conecDB = null;
-        
-        return $consultar->fetchAll(PDO::FETCH_ASSOC);
-        
-    } catch (Exception $e) {
-            return $e;
-        }
-        
-    }
     
 }
 ?>
