@@ -1,26 +1,35 @@
 <?php
-
+require_once "../../Models/Db/conexioDB.php";
 class LoginUsuario {
     
 
     public function inicio_Sesion($Correo_Electronico) {
-    require_once "../../Models/Db/conexioDB.php";
-    try {
-        $login_user = $conecDB->prepare("SELECT id, Clave_hash, Rol_usuario, Estado_usuario, Nombres, Apellidos 
-                                   FROM Usuario 
-                                   WHERE Correo_Electronico = ? AND Estado_usuario = 'A'");
-        $login_user->execute([$Correo_Electronico]);
-        return  $login_user->fetch(PDO::FETCH_ASSOC);
-        
-        }catch (PDOException $e) {
-        throw new Exception("Error al consultar el usuario: " . $e->getMessage());
-        }
+            
+        try {
+
+            // Instanciar la conexión
+            $conexion = new connexionDB();
+            $conecDB = $conexion->conecDB();
+            // Preparar la consulta para obtener el usuario
+            $login_user = $conecDB->prepare("SELECT id, Clave_hash, Rol_usuario, Estado_usuario, Nombres, Apellidos 
+                                    FROM Usuario 
+                                    WHERE Correo_Electronico = ? AND Estado_usuario = 'A'");
+            $login_user->execute([$Correo_Electronico]);
+            return  $login_user->fetch(PDO::FETCH_ASSOC);
+            
+            }catch (PDOException $e) {
+            throw new Exception("Error al consultar el usuario: " . $e->getMessage());
+            }
     }
 
 
     public function registro_Usuario($nombres,$apellidos,$Correo_Electronico,$Clave){
-        require "../../Models/Db/conexioDB.php";
+        
         try {
+            // Instanciar la conexión
+            $conexion = new connexionDB();
+            $conecDB = $conexion->conecDB();
+            // Preparar la consulta para obtener el usuario
             $register_user = $conecDB->prepare("INSERT INTO Usuario (Nombres, Apellidos,Correo_Electronico, Clave_hash,Rol_usuario) VALUES (?,?,?,?,?)");
             $register_user->execute([$nombres,$apellidos,$Correo_Electronico,$Clave,3]);	
             return true ;
@@ -30,8 +39,12 @@ class LoginUsuario {
         }
     }
     public function consultarUsuarioPorCorreo($correo) {
-        require "../../Models/Db/conexioDB.php";
+        
         try {
+            // Instanciar la conexión
+            $conexion = new connexionDB();
+            $conecDB = $conexion->conecDB();
+            // Preparar la consulta para obtener el usuario
             $sql = "SELECT * FROM Usuario WHERE Correo_Electronico = ? AND Estado_usuario = 'A'";
             $consultemail = $conecDB->prepare($sql);
             $consultemail->execute([$correo]);
@@ -46,8 +59,12 @@ class LoginUsuario {
     // Para guardar el token de restablecimiento de contraseña
     
     public function guardarTokenRecuperacion($correo, $token) {
-        require "../../Models/Db/conexioDB.php";
+        
         try {
+            // Instanciar la conexión
+            $conexion = new connexionDB();
+            $conecDB = $conexion->conecDB();
+            // Preparar la consulta para obtener el usuario
             $sql = "UPDATE Usuario 
                     SET token_recuperacion = ?, 
                         token_expiracion = DATE_ADD(NOW(), INTERVAL 1 HOUR)
@@ -60,8 +77,12 @@ class LoginUsuario {
     }
 
     public function verificarToken($token) {
-        require "../../Models/Db/conexioDB.php";
+        
         try {
+            // Instanciar la conexión
+            $conexion = new connexionDB();
+            $conecDB = $conexion->conecDB();
+            // Preparar la consulta para obtener el usuario
             $sql = "SELECT id, Correo_Electronico 
                     FROM Usuario 
                     WHERE token_recuperacion = ? 
@@ -76,8 +97,12 @@ class LoginUsuario {
     }
 
     public function actualizarContraseña($correo, $nuevaClave) {
-        require "../../Models/Db/conexioDB.php";
+        
         try {
+            // Instanciar la conexión
+            $conexion = new connexionDB();
+            $conecDB = $conexion->conecDB();
+            // Preparar la consulta para obtener el usuario
             $sql = "UPDATE Usuario 
                     SET Clave_hash = ?, 
                         token_recuperacion = NULL,

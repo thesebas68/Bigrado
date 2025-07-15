@@ -1,14 +1,16 @@
-
-
 <?php
+// Asegúrate de que este archivo exista y defina $conecDB como instancia PDO
+require_once "../../Models/Db/conexioDB.php"; 
 class estudiante_personal {
 
     // Método para insertar un nuevo estudiante en la base de datos
     public function Insertar($nombres, $apellidos, $tipo_documento, $numero_documento,$lugar_nacimiento, $fecha_nacimiento, $direccion,$ciudad, $telefono, $correo, $genero
     ) {
         try {
-            include_once "../../Models/Db/conexioDB.php"; // Se espera que defina $conecDB como instancia PDO
-            // Consulta preparada segura para evitar SQL Injection
+            // Asegúrate de que la clase connexionDB esté correctamente definida y el método conecDB retorne una instancia PDO
+            // Instanciar la conexión
+            $conexion = new connexionDB();
+            $conecDB = $conexion->conecDB();
             $insertar = $conecDB->prepare("INSERT INTO Usuario (Nombres, Apellidos, Tipo_Identificacion, Numero_Identificacion, Lugar_Nacimiento, Fecha_Nacimiento, Direccion, Ciudad, Telefono, Correo_Electronico, Genero) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
             $insertar->execute([
                 $nombres, $apellidos, $tipo_documento, $numero_documento,
@@ -26,7 +28,10 @@ class estudiante_personal {
     // Método para obtener los datos del estudiante por número de documento
     public function ObtenerPorDocumento($numero_documento) {
         try {
-            include_once "../../Models/Db/conexioDB.php";
+            // Instanciar la conexión
+            $conexion = new connexionDB();
+            $conecDB = $conexion->conecDB();
+
             $sql = "SELECT * FROM Usuario WHERE Numero_Identificacion = ?";
             $stmt = $conecDB->prepare($sql);
             $stmt->execute([$numero_documento]);
@@ -42,7 +47,10 @@ class estudiante_personal {
     }
     public function Actualizar($id,$nombres,$apellidos,$tipo_documento,$numero_identificacion,$lugar_nacimiento,$fecha_nacimiento,$direccion,$ciudad,$telefono,$correo_electronico,$genero) {
         try {
-            include_once '../../Models/Db/conexioDB.php';
+            // Instanciar la conexión
+            $conexion = new connexionDB();
+            $conecDB = $conexion->conecDB();
+            // Preparar y ejecutar la consulta de actualización
             $actualizar = $conecDB->prepare("UPDATE Usuario SET 
             Nombres=:nombres, 
             Apellidos=:apellidos,
@@ -82,7 +90,10 @@ class estudiante_personal {
 class estudiante_emergencia {
     public function Insertar($nombre_contacto, $telefono_contacto, $parentesco, $direccion_contacto, $correo_contacto) {
         try {
-            include_once "../../Models/Db/conexioDB.php"; // Debe existir el archivo conecDB y conexión PDO con variable $conecDB
+            // Instanciar la conexión
+            $conexion = new connexionDB();
+            $conecDB = $conexion->conecDB();
+            // Preparar y ejecutar la consulta de inserción
             $insertar = $conecDB->prepare("INSERT INTO Inscripcion (Nombre_Persona_Emergencia, Telefono, Parentesco, Direccion, Correo) VALUES (?, ?, ?, ?, ?)");
             $insertar->execute([$nombre_contacto, $telefono_contacto, $parentesco, $direccion_contacto, $correo_contacto]);
             $conecDB = null; // Cerrar conexión
@@ -93,7 +104,10 @@ class estudiante_emergencia {
     }
 public function ObtenerPorCorreo($correo_contacto) {
         try {
-            include_once "../../Models/Db/conexioDB.php";
+            // Instanciar la conexión
+            $conexion = new connexionDB();
+            $conecDB = $conexion->conecDB();
+            // Preparar y ejecutar la consulta de selección
             $sql = "SELECT * FROM Inscripcion WHERE Correo = ?";
             $stmt = $conecDB->prepare($sql);
             $stmt->execute([$correo_contacto]);
@@ -106,7 +120,10 @@ public function ObtenerPorCorreo($correo_contacto) {
     }
     public function Actualizar($id, $nombre_contacto, $telefono_contacto, $relacion_contacto, $direccion_contacto, $correo_contacto) {
         try {
-            include_once '../../Models/Db/conexioDB.php';
+            // Instanciar la conexión
+            $conexion = new connexionDB();
+            $conecDB = $conexion->conecDB();
+            // Preparar y ejecutar la consulta de actualización
 
             $actualizar = $conecDB->prepare("
                 UPDATE Inscripcion 
@@ -141,7 +158,10 @@ public function ObtenerPorCorreo($correo_contacto) {
 class estudiante_programa_curricular {
     public function Insertar($programa,$sede,$facultad,$papa,$coordinador,$telefono_coordinador,$correo_coordinador) {
         try {
-            include_once "../../Models/Db/conexioDB.php"; // Debe existir el archivo conecDB y conexión PDO con variable $conecDB
+            // Instanciar la conexión
+            $conexion = new connexionDB();
+            $conecDB = $conexion->conecDB();
+            // Preparar y ejecutar la consulta de inserción
             $insertar = $conecDB->prepare("INSERT INTO Programa_Curricular (Nombre_Programa_Curricular, Sede_Programa_Curricular, Facultad_Programa_Curricular, Papa, Nombre_Coordinador_Curricular, Telefono_Coordinador_Curricular, Correo_Coordinador_Curricular) VALUES (?, ?, ?, ?, ?, ?, ?)");
             $insertar->execute([$programa, $sede, $facultad, $papa, $coordinador, $telefono_coordinador, $correo_coordinador]);
             $conecDB = null; // Cerrar conexión
@@ -152,7 +172,10 @@ class estudiante_programa_curricular {
     }
             public function Actualizar($id,$programa,$sede,$facultad,$papa,$coordinador,$telefono,$correo) {
             try {
-                include_once '../../Models/Db/conexioDB.php';
+                // Instanciar la conexión
+            $conexion = new connexionDB();
+            $conecDB = $conexion->conecDB();
+            // Preparar y ejecutar la consulta de actualización
                 $actualizar = $conecDB->prepare("UPDATE Programa_Curricular SET 
                 Programa=:programa, 
                 Sede=:sede, 
@@ -184,7 +207,10 @@ class estudiante_programa_curricular {
 class estudiante_modalidad {
     public function Insertar($modalidad, $prorroga, $fecha_inicio, $fecha_fin, $duracion_meses, $credito_cursar) {
         try {
-            include_once "../../Models/Db/conexioDB.php"; // Debe existir el archivo conecDB y conexión PDO con variable $conecDB
+            // Instanciar la conexión
+            $conexion = new connexionDB();
+            $conecDB = $conexion->conecDB(); 
+            // Preparar y ejecutar la consulta de inserción
             $insertar = $conecDB->prepare("INSERT INTO Inscripcion (Modalidad, Prorroga, Fecha_Inicio, Fecha_Fin, Duracion_Meses, Creditos) VALUES (?, ?, ?, ?, ?, ?)");
             $insertar->execute([$modalidad, $prorroga, $fecha_inicio, $fecha_fin, $duracion_meses, $credito_cursar]);
             $conecDB = null; // Cerrar conexión
@@ -195,7 +221,10 @@ class estudiante_modalidad {
     }
     public function Actualizar($modalidad, $prorroga, $fecha_inicio, $fecha_fin, $duracion_meses, $credito_cursar) {
         try {
-            include_once '../../Models/Db/conexioDB.php';
+            // Instanciar la conexión
+            $conexion = new connexionDB();
+            $conecDB = $conexion->conecDB();
+            // Preparar y ejecutar la consulta de actualización
             $actualizar = $conecDB->prepare("UPDATE Inscripcion SET 
             Modalidad=:modalidad, 
             Prorroga=:prorroga, 
@@ -223,7 +252,10 @@ class estudiante_modalidad {
  class estudiante_aval_consejo {
     public function Insertar($fecha_inicio, $fecha_fin, $nombre_universidad, $fecha_aval, $numero_acta, $secretaria_facultad, $documento) {
         try {
-            include_once "../../Models/Db/conexioDB.php"; // Debe existir el archivo conecDB y conexión PDO con variable $conecDB
+            // Instanciar la conexión
+            $conexion = new connexionDB();
+            $conecDB = $conexion->conecDB();
+            // Preparar y ejecutar la consulta de inserción
             $insertar = $conecDB->prepare("INSERT INTO Aval_Consejo (Semestre_Fecha_Inicio, Semestre_Fecha_Fin, id_Universidad_Convenio, Fecha_Aval_Consejo, Numero_Acta_Consejo, Nombre_Secretaria_Facultad, Aval_Consejo) VALUES (?, ?, ?, ?, ?, ?, ?)");
             $insertar->execute([$fecha_inicio, $fecha_fin, $nombre_universidad, $fecha_aval, $numero_acta, $secretaria_facultad, $documento]);
             $conecDB = null; // Cerrar conexión
@@ -234,7 +266,10 @@ class estudiante_modalidad {
     }
     public function Actualizar($id, $fecha_inicio, $fecha_fin, $nombre_universidad, $fecha_aval, $numero_acta, $secretaria_facultad, $documento) {
         try {
-            include_once "../../Models/Db/conexioDB.php"; // Debe existir el archivo conecDB y conexión PDO con variable $conecDB
+            // Instanciar la conexión
+            $conexion = new connexionDB();
+            $conecDB = $conexion->conecDB();
+            // Preparar y ejecutar la consulta de actualización
             $actualizar = $conecDB->prepare("UPDATE Aval_Consejo SET Semestre_Fecha_Inicio = ?, Semestre_Fecha_Fin = ?, id_Universidad_Convenio = ?, Fecha_Aval_Consejo = ?, Numero_Acta_Consejo = ?, Nombre_Secretaria_Facultad = ?, Aval_Consejo = ? WHERE id_Aval_Consejo = ?");
             $actualizar->execute([$fecha_inicio, $fecha_fin, $nombre_universidad, $fecha_aval, $numero_acta, $secretaria_facultad, $documento, $id]);
             $conecDB = null; // Cerrar conexión
