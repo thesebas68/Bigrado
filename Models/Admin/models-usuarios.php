@@ -1,110 +1,116 @@
 <?php
+require_once __DIR__ . "/../Db/conexioDB.php";
 class crear_usuario {
 
     // Método para registrar un nuevo usuario
     public function registrar($rol, $foto, $nombre, $apellido, $tipo_id, $numero_id, $fecha_nac, $lugar_nac, $genero, $nacionalidad, $direccion, $ciudad, $departamento, $correo, $telefono, $password) {
-    try {
-        require_once __DIR__ . "/../Db/conexioDB.php";
+        try {
+            // Instanciar la conexión
+            $conexion = new connexionDB();
+            $conecDB = $conexion->conecDB();
+            // Encriptar la contraseña
+            $hash_contraseña = password_hash($password, PASSWORD_BCRYPT);
 
-        // Encriptar la contraseña
-        $hash_contraseña = password_hash($password, PASSWORD_BCRYPT);
+            // Preparar sentencia SQL con nombres de columnas explícitos
+            $sql = "INSERT INTO Usuario (
+                Rol_usuario, Foto_Perfil, Nombres, Apellidos, 
+                Tipo_Identificacion, Numero_Identificacion, 
+                Fecha_Nacimiento, Lugar_Nacimiento, Genero, 
+                Nacionalidad, Direccion, Ciudad, Departamento, 
+                Correo_Electronico, Telefono, Clave_hash
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+            
+            $insertar = $conecDB->prepare($sql);
+            
+            // Ejecutar la consulta con todos los parámetros
+            $resultado = $insertar->execute([
+                $rol, $foto, $nombre, $apellido, 
+                $tipo_id, $numero_id, 
+                $fecha_nac, $lugar_nac, $genero, 
+                $nacionalidad, $direccion, $ciudad, $departamento, 
+                $correo, $telefono, $hash_contraseña
+            ]);
 
-        // Preparar sentencia SQL con nombres de columnas explícitos
-        $sql = "INSERT INTO Usuario (
-            Rol_usuario, Foto_Perfil, Nombres, Apellidos, 
-            Tipo_Identificacion, Numero_Identificacion, 
-            Fecha_Nacimiento, Lugar_Nacimiento, Genero, 
-            Nacionalidad, Direccion, Ciudad, Departamento, 
-            Correo_Electronico, Telefono, Clave_hash
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
-        
-        $insertar = $conecDB->prepare($sql);
-        
-        // Ejecutar la consulta con todos los parámetros
-        $resultado = $insertar->execute([
-            $rol, $foto, $nombre, $apellido, 
-            $tipo_id, $numero_id, 
-            $fecha_nac, $lugar_nac, $genero, 
-            $nacionalidad, $direccion, $ciudad, $departamento, 
-            $correo, $telefono, $hash_contraseña
-        ]);
-
-        // Verificar si se insertó correctamente
-        if ($resultado && $insertar->rowCount() > 0) {
-            return true;
-        } else {
-            // Obtener información del error si hay alguno
-            $errorInfo = $insertar->errorInfo();
-            throw new Exception("Error al registrar: " . $errorInfo[2]);
+            // Verificar si se insertó correctamente
+            if ($resultado && $insertar->rowCount() > 0) {
+                return true;
+            } else {
+                // Obtener información del error si hay alguno
+                $errorInfo = $insertar->errorInfo();
+                throw new Exception("Error al registrar: " . $errorInfo[2]);
+            }
+        } catch (Exception $e) {
+            // Registrar el error en logs
+            error_log("Error en registrar(): " . $e->getMessage());
+            throw $e; // Relanzar la excepción para manejarla en el controlador
         }
-    } catch (Exception $e) {
-        // Registrar el error en logs
-        error_log("Error en registrar(): " . $e->getMessage());
-        throw $e; // Relanzar la excepción para manejarla en el controlador
-    }
 }
 
 
     // Método para actualizar un usuario existente
     public function editar($id, $foto, $nombre, $apellido, $tipo_id, $numero_id, $fecha_nac, $lugar_nac, $genero, $nacionalidad, $direccion, $ciudad, $departamento, $correo, $telefono, $password) {
-    try {
-        require_once __DIR__ . "/../Db/conexioDB.php";
+        try {
+            // Instanciar la conexión
+                $conexion = new connexionDB();
+                $conecDB = $conexion->conecDB();
 
-        // Verificar si el correo o número de ID ya existen para otro usuario
-        $verificar = $conecDB->prepare("SELECT id FROM Usuario WHERE (Correo_Electronico = ? OR Numero_Identificacion = ?) AND id != ?");
-        $verificar->execute([$correo, $numero_id, $id]);
-        $existe = $verificar->fetch(PDO::FETCH_ASSOC);
+            // Verificar si el correo o número de ID ya existen para otro usuario
+            $verificar = $conecDB->prepare("SELECT id FROM Usuario WHERE (Correo_Electronico = ? OR Numero_Identificacion = ?) AND id != ?");
+            $verificar->execute([$correo, $numero_id, $id]);
+            $existe = $verificar->fetch(PDO::FETCH_ASSOC);
 
-        if ($existe) {
-            // Ya existe otro usuario con ese correo o número de identificación
-            return new Exception("Correo o número de identificación duplicado", 23000);
-        }
-
-        // Construir la consulta SQL
-        $sql = "UPDATE Usuario SET 
-                Foto_Perfil = ?, 
-                Nombres = ?, 
-                Apellidos = ?, 
-                Tipo_Identificacion = ?, 
-                Numero_Identificacion = ?, 
-                Fecha_Nacimiento = ?, 
-                Lugar_Nacimiento = ?, 
-                Genero = ?, 
-                Nacionalidad = ?, 
-                Direccion = ?, 
-                Ciudad = ?, 
-                Departamento = ?, 
-                Correo_Electronico = ?, 
-                Telefono = ? 
-                WHERE id = ?";
-        
-        $params = [
-            $foto, $nombre, $apellido, $tipo_id, $numero_id, 
-            $fecha_nac, $lugar_nac, $genero, $nacionalidad, 
-            $direccion, $ciudad, $departamento, $correo, $telefono, 
-            $id
-        ];
-
-            // Si se proporciona contraseña, actualizarla también
-            if ($password !== null) {
-                $sql = str_replace("WHERE id = ?", "Clave_hash = ?, WHERE id = ?", $sql);
-                array_splice($params, -1, 0, [$password]);
+            if ($existe) {
+                // Ya existe otro usuario con ese correo o número de identificación
+                return new Exception("Correo o número de identificación duplicado", 23000);
             }
 
-            // Actualizar usuario
-            $actualizar = $conecDB->prepare($sql);
-            $actualizar->execute($params);
+            // Construir la consulta SQL
+            $sql = "UPDATE Usuario SET 
+                    Foto_Perfil = ?, 
+                    Nombres = ?, 
+                    Apellidos = ?, 
+                    Tipo_Identificacion = ?, 
+                    Numero_Identificacion = ?, 
+                    Fecha_Nacimiento = ?, 
+                    Lugar_Nacimiento = ?, 
+                    Genero = ?, 
+                    Nacionalidad = ?, 
+                    Direccion = ?, 
+                    Ciudad = ?, 
+                    Departamento = ?, 
+                    Correo_Electronico = ?, 
+                    Telefono = ? 
+                    WHERE id = ?";
+            
+            $params = [
+                $foto, $nombre, $apellido, $tipo_id, $numero_id, 
+                $fecha_nac, $lugar_nac, $genero, $nacionalidad, 
+                $direccion, $ciudad, $departamento, $correo, $telefono, 
+                $id
+            ];
 
-            return true;
-            } catch (Exception $e) {
-            return $e;
-            }
+                // Si se proporciona contraseña, actualizarla también
+                if ($password !== null) {
+                    $sql = str_replace("WHERE id = ?", "Clave_hash = ?, WHERE id = ?", $sql);
+                    array_splice($params, -1, 0, [$password]);
+                }
+
+                // Actualizar usuario
+                $actualizar = $conecDB->prepare($sql);
+                $actualizar->execute($params);
+
+                return true;
+                } catch (Exception $e) {
+                return $e;
+                }
     }
 
 // Método para desactivar un usuario
 public function cambiarEstadoUsuario($id, $nuevoEstado) {
     try {
-        include_once __DIR__ . '/../Db/conexioDB.php';
+        // Instanciar la conexión
+            $conexion = new connexionDB();
+            $conecDB = $conexion->conecDB();
 
         $consulta = $conecDB->prepare("UPDATE Usuario SET Estado_usuario = ? WHERE id = ?");
         $consulta->execute([$nuevoEstado, $id]);
@@ -121,7 +127,9 @@ public function cambiarEstadoUsuario($id, $nuevoEstado) {
     // Método para obtener los datos de un usuario por su ID
     public function ConsultaEspecifica($id) {
         try {
-            include_once '../../Models/Db/conexioDB.php';
+            // Instanciar la conexión
+            $conexion = new connexionDB();
+            $conecDB = $conexion->conecDB();
 
             // Preparar y ejecutar consulta
             $consulta = $conecDB->prepare("SELECT * FROM Usuario WHERE id = ?");
@@ -139,29 +147,12 @@ public function cambiarEstadoUsuario($id, $nuevoEstado) {
         }
     }
 
-    // // Método para obtener todos los usuarios
-    // public function consultar() {
-    // try {
-    //     include_once __DIR__ . '/../Db/conexioDB.php';
-
-    //     $consulta = $conecDB->query("
-    //         SELECT u.*, r.Nombre_Rol 
-    //         FROM Usuario u
-    //         LEFT JOIN Rol r ON u.Rol_usuario = r.id
-    //     ");
-
-    //     $resultado = $consulta->fetchAll(PDO::FETCH_ASSOC);
-    //     $conecDB = null;
-    //     return $resultado;
-    // } catch (Exception $e) {
-    //     return [];
-    // }
-    // }
-
     // Método para obtener los datos de un usuario por su ID
     public function ObtenerDatosUsuario($id_usuario) {
         try {
-            include_once '../../Models/Db/conexioDB.php';
+            // Instanciar la conexión
+            $conexion = new connexionDB();
+            $conecDB = $conexion->conecDB();
 
             // Preparar y ejecutar consulta
             $consulta = $conecDB->prepare("SELECT * FROM Usuario WHERE id = ?");
@@ -182,7 +173,9 @@ public function cambiarEstadoUsuario($id, $nuevoEstado) {
     // Método para obtener todos los usuarios
     public function obtenerTodosLosUsuarios() {
         try {
-            include_once __DIR__ . '/../Db/conexioDB.php';
+            // Instanciar la conexión
+            $conexion = new connexionDB();
+            $conecDB = $conexion->conecDB();
 
             $consulta = $conecDB->query("
                 SELECT u.*, r.Nombre_Rol,u.Tipo_Identificacion, u.Numero_Identificacion
@@ -201,7 +194,9 @@ public function cambiarEstadoUsuario($id, $nuevoEstado) {
     // Método para eliminar un usuario
     public function eliminarUsuario($id) {
         try {
-            include_once __DIR__ . '/../Db/conexioDB.php';
+            // Instanciar la conexión
+            $conexion = new connexionDB();
+            $conecDB = $conexion->conecDB();
 
             // Preparar y ejecutar consulta de eliminación
             $consulta = $conecDB->prepare("DELETE FROM Usuario WHERE id = ?");
