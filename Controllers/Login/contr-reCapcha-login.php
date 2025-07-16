@@ -1,43 +1,38 @@
 <?php
-ob_start(); // Iniciar el buffer de salida
-session_start(); // Siempre al inicio
+ob_start();
+session_start();
 require_once "../../Models/Login/models-login_Usuario.php";
+
+header('Content-Type: application/json'); // Establecer el tipo de contenido como JSON
+
+$response = ['success' => false];
 
 // 1. Verificar si se envió el formulario correctamente
 if (!isset($_POST['Correo_Electronico']) || !isset($_POST['clave']) || !isset($_POST['g-recaptcha-response'])) {
-    $_SESSION['alerta'] = [
-        'tipo' => 'error',
-        'mensaje' => 'Datos incompletos o reCAPTCHA no verificado.'
-    ];
-    header("Location:../../Views/Page/Login/login.php");
+    $response['error'] = 'Datos incompletos o reCAPTCHA no verificado.';
+    echo json_encode($response);
     exit;
 }
 
 // Verificar reCAPTCHA
-$secretKey = "6LdZUmwrAAAAAP2hDoRnHy4W6T-7jJ-FB2QR_d6m"; // Clave secreta proporcionada por Google
+$secretKey = "6LdZUmwrAAAAAP2hDoRnHy4W6T-7jJ-FB2QR_d6m";
 $recaptchaResponse = $_POST['g-recaptcha-response'];
 
 if (empty($recaptchaResponse)) {
-    $_SESSION['alerta'] = [
-        'tipo' => 'error',
-        'mensaje' => 'Por favor verifique el reCAPTCHA.'
-    ];
-    header("Location:../../Views/Page/Login/login.php");
+    $response['error'] = 'Por favor verifique el reCAPTCHA.';
+    echo json_encode($response);
     exit;
 }
 
-// Verificar con la API de Google
 $verificacion = file_get_contents("https://www.google.com/recaptcha/api/siteverify?secret={$secretKey}&response={$recaptchaResponse}");
 $respuestaRecaptcha = json_decode($verificacion);
 
 if (!$respuestaRecaptcha->success) {
-    $_SESSION['alerta'] = [
-        'tipo' => 'error',
-        'mensaje' => 'Verificación reCAPTCHA fallida. Intente nuevamente.'
-    ];
-    header("Location:../../Views/Page/Login/login.php");
+    $response['error'] = 'Verificación reCAPTCHA fallida. Intente nuevamente.';
+    echo json_encode($response);
     exit;
 }
+
 // 2. Validar login
 $correo = $_POST['Correo_Electronico'];
 $claveIngresada = $_POST['clave'];
@@ -45,44 +40,44 @@ $claveIngresada = $_POST['clave'];
 $login = new LoginUsuario();
 
 try {
-    // Buscar usuario por correo y estado activo
     $usuarioDB = $login->inicio_Sesion($correo);
 
     if (!$usuarioDB) {
-        $_SESSION['alerta'] = [
-            'tipo' => 'error',
-            'mensaje' => 'Usuario no encontrado.'
-        ];
-        header("Location: ../../Views/Page/Login/login.php");
+        $response['error'] = 'Usuario no encontrado.';
+        echo json_encode($response);
         exit;
     }
 
-    // Verificar contraseña con password_verify()
- if (password_verify($claveIngresada, $usuarioDB['Clave_hash'])) {
-         // Guarda todos los datos necesarios en la sesión
+    if (password_verify($claveIngresada, $usuarioDB['Clave_hash'])) {
         $_SESSION["id"] = $usuarioDB['id'];
         $_SESSION["Rol_usuario"] = $usuarioDB['Rol_usuario'];
         $_SESSION["Estado_usuario"] = $usuarioDB['Estado_usuario'];
         $_SESSION["Nombres"] = $usuarioDB['Nombres'];
         $_SESSION["Apellidos"] = $usuarioDB['Apellidos'];
 
-        // Redirigir según el rol
+        // Determinar la redirección
         if ($_SESSION["Rol_usuario"] == 1 && $_SESSION["Estado_usuario"] == "A") {
-            header("Location: ../../Views/Page/Admin/inicio.php");
+            $response['redirect'] = '/bigrado/Views/Page/Admin/inicio.php';
         } elseif ($_SESSION["Rol_usuario"] == 2 && $_SESSION["Estado_usuario"] == "A") {
-            header("Location: ../../Views/Page/Profesional/inicio_profesional.php");
+            $response['redirect'] = '../../Views/Page/Profesional/inicio_profesional.php';
         } else {
-            header("Location: ../../Views/Page/estudiante/estudiante.html");
+            $response['redirect'] = '../../Views/Page/estudiante/estudiante.html';
         }
+        
+        $response['success'] = true;
+        echo json_encode($response);
         exit;
-    } 
+    } else {
+        $response['error'] = 'Credenciales incorrectas.';
+        echo json_encode($response);
+        exit;
+    }
 } catch (Exception $e) {
     error_log("Error en login: " . $e->getMessage());
-    $_SESSION['alerta'] = ['tipo' => 'error', 'mensaje' => 'Error en el servidor.'];
-    header("Location: ../../Views/Page/Login/login.php");
+    $response['error'] = 'Error en el servidor.';
+    echo json_encode($response);
     exit;
 }
 
-// Limpiar el buffer de salida
-ob_end_flush(); // Finalizar el buffer de salida
+ob_end_flush();
 ?>
