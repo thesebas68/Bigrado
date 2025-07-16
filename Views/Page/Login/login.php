@@ -1,4 +1,8 @@
 <!DOCTYPE html>
+<?php
+// Iniciar sesión para manejar variables globales como alertas o mensajes temporales
+session_start();
+?>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
@@ -12,7 +16,7 @@
 <body>
     <div class="login-container">
         <h2 class="text-3xl font-bold text-center mb-6">Bigrado</h2>
-        <form action="../../../Controllers/Login/contr-reCapcha-login.php" method="post" id="login-form" novalidate>
+        <form action="../../../Controllers/Login/contr-reCapcha-login.php" method="post" id="login-form" novalidate onsubmit="return false;">
             <div class="input-group">
                 <input type="email" id="email" name="Correo_Electronico" placeholder="" required autocomplete="username">
                 <label for="email" name="" >Correo electrónico</label>
@@ -48,7 +52,31 @@
 
     <script src="../../Js/login.js"></script>
     <script src="https://www.google.com/recaptcha/api.js" async defer></script>
- 
+ <!-- SweetAlert2 CDN -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<!-- Mostrar alertas flotantes con SweetAlert si hay mensajes en sesión -->
+<?php if (isset($_SESSION['alerta'])): ?>
+<script>
+    const Toast = Swal.mixin({
+        toast: true,
+        position: 'top-end',
+        showConfirmButton: false,
+        timer: 2000,
+        timerProgressBar: true,
+        background: '#ffffff',
+        didOpen: (toast) => {
+            toast.addEventListener('mouseenter', Swal.stopTimer)
+            toast.addEventListener('mouseleave', Swal.resumeTimer)
+        }
+    });
+
+    Toast.fire({
+        icon: '<?= $_SESSION['alerta']['tipo'] ?>',    // success, error, warning, etc.
+        title: '<?= $_SESSION['alerta']['mensaje'] ?>' // Solo mostramos el mensaje como título
+    });
+</script>
+<?php unset($_SESSION['alerta']); endif; ?>
     
 
 </body>
