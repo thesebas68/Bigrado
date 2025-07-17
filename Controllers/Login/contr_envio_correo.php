@@ -9,7 +9,7 @@ use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception;
 
 // Configuración (debería estar en un archivo aparte config.php)
-require_once './contr-config.php'; // Archivo con las constantes de configuración
+require_once '../contr-config.php'; // Archivo con las constantes de configuración
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // 1. Validar y sanitizar el correo electrónico
