@@ -21,7 +21,7 @@ $token = $_GET['token'] ?? '';
             <?php unset($_SESSION['error']); ?>
         <?php endif; ?>
         
-        <form method="POST" action="../../../Controllers/Login/guardar_nueva_clave.php">
+        <form method="POST" action="../../../Controllers/Login/contr-guardar_nueva_clave.php">
             <input type="hidden" name="token" value="<?= htmlspecialchars($token) ?>">
             
             <div class="input-group">
