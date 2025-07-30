@@ -44,14 +44,14 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
                 </div>
             </div>        
             <!-- Filtros y búsqueda -->
-            <!-- <div>
+            <div>
                 <div class="flex justify-end">
                     <button id="btn-filtro" onclick="toggleFiltro()" class="btn btn-xs btn-soft btn-primary"><i class="fi fi-rr-filter"></i>Filtro</button>
                 </div>
 
                 <div id="bloque-filtro" class="hidden transition-all duration-300 ease-in-out">
                     <form class="flex flex-col md:flex-row gap-4 bg-base-100 p-3 rounded-box shadow-sm">
-                        <div class="flex flex-1">
+                        <div class="flex w-3/12">
                             <label class="input input-bordered input-xs flex items-center gap-2">
                                 <input type="text" class="grow input-xs" placeholder="Buscar usuario..." />
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" class="w-4 h-4 opacity-70">
@@ -59,7 +59,7 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
                                 </svg>
                             </label>
                         </div>
-                        <div class="flex flex-1 gap-2">
+                        <div class="flex gap-2 w-4/12">
                             <select class="select select-bordered select-xs w-full max-w-xs">
                                 <option disabled selected>Rol</option>
                                 <option value="administrador">Administrador</option>
@@ -74,26 +74,25 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
                                 <option value="todos">Todos</option>
                             </select>
                         </div>
-                        <div class="flex flex-1 justify-end gap-2">
+                        <div class="flex justify-end gap-2 w-5/12">
                             <button type="submit" class="btn btn-xs btn-soft btn-primary"><i class="fi fi-rr-search"></i>Consultar</button>
                             <button onclick="cerrarFiltro()" class="btn btn-xs btn-soft btn-error"><i class="fi fi-rr-filter-slash"></i></button>
                         </div>
                     </form>
                 </div>
-            </div> -->
+            </div>
 
             <!-- Tabla de usuarios -->
             <div class="overflow-x-auto bg-base-100 rounded-box shadow-sm">
                 <table class="table">
                     <thead>
                         <tr>
-                            <th>ID</th>
-                            <th>Nombre</th>
-                            <th>Correo electrónico</th>
-                            <th>Identificación</th>
-                            <th>Rol</th>
-                            <th>Estado</th>
-                            <th>Acciones</th>
+                            <th class="w-[4%]">ID</th>
+                            <th class="w-[36%]">Nombre</th>                            
+                            <th class="w-[15%]">Identificación</th>
+                            <th class="w-[15%]">Rol</th>
+                            <th class="w-[13%]">Estado</th>
+                            <th class="w-[17%]">Acciones</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -137,8 +136,7 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
                                             <div class="text-sm opacity-50"><?= htmlspecialchars($u['Correo_Electronico']) ?></div>
                                         </div>
                                     </div>
-                                </td>
-                                <td><?= htmlspecialchars($u['Correo_Electronico']) ?></td>
+                                </td>                                
                                 <td>
                                     <strong><?= htmlspecialchars($u['Tipo_Identificacion'] ?? ' ') ?> :</strong> <?= htmlspecialchars($u['Numero_Identificacion'] ?? '') ?>
                                 </td>

@@ -42,15 +42,15 @@
                 <div id="bloque-filtro" class="hidden transition-all duration-300 ease-in-out">
                     <!-- Formulario para el filtro de consulta -->
                     <form class="flex flex-col md:flex-row bg-base-100 gap-4 p-3 rounded-box shadow-sm justify-between" method="POST" action="">
-                        <div class="flex flex-1 gap-2">
-                            <label class="input input-bordered input-xs w-full max-w-xs">
+                        <div class="flex w-3/12">
+                            <label class="input input-bordered input-xs w-full">
                                 <input type="text" class="grow input-xs" placeholder="Buscar convenio..." name="nombre">
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" class="w-4 h-4 opacity-70">
                                     <path fill-rule="evenodd" d="M9.965 11.026a5 5 0 1 1 1.06-1.06l2.755 2.754a.75.75 0 1 1-1.06 1.06l-2.755-2.754ZM10.5 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0Z" clip-rule="evenodd" />
                                 </svg>
                             </label>
                         </div>
-                        <div class="flex flex-1 gap-2">
+                        <div class="flex gap-2 w-4/12">
                             <select class="select select-bordered select-xs w-full max-w-xs" name="pais">
                                 <option disabled selected>País</option>
                                 <option value=""></option>
@@ -78,7 +78,7 @@
                             </select>
                         </div>
                         
-                        <div class="flex flex-1 justify-end gap-2">
+                        <div class="flex justify-end gap-2 w-5/12">
                             <button type="submit" class="btn btn-xs btn-soft btn-primary"><i class="fi fi-rr-search"></i>Consultar</button> <!-- Botón para consultas específicas -->
                             <button onclick="cerrarFiltro()" class="btn btn-xs btn-soft btn-error"><i class="fi fi-rr-filter-slash"></i></button> <!-- Botón para ocultar y resetear filtros -->
                         </div>
@@ -89,11 +89,11 @@
                 <table class="table">
                     <thead>
                         <tr>
-                            <th>Universidad</th>
-                            <th>País</th>
-                            <th>Ciudad</th>
-                            <th>Tipo</th>
-                            <th>Acciones</th>
+                            <th class="w-[26%]">Universidad</th>
+                            <th class="w-[15%]">País</th>
+                            <th class="w-[15%]">Ciudad</th>
+                            <th class="w-[27%]">Tipo</th>
+                            <th class="w-[17%]">Acciones</th>
                         </tr>
                     </thead>
                     <tbody>
