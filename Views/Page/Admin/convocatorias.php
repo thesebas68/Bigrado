@@ -183,7 +183,7 @@
                     </div>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-2">
                         <div class="form-control">
-                            <label class="label"><span class="label-text">Convenio</span></label>
+                            <label class="label"><span class="label-text">Convenio universitario</span></label>
                             <select class="select select-bordered w-full" name="convenio" required>
                                 <option value="" disabled selected>Selecciona una opción</option>
                                 <option value=""></option>
@@ -266,8 +266,8 @@
                         <textarea class="textarea w-full" name="cronograma" required></textarea>
                     </div>
                     <div class="form-control mb-2">
-                        <label class="label"><span class="label-text">Aclaración y reclamación</span></label>
-                        <textarea class="textarea w-full" name="reclamacion" required></textarea>
+                        <label class="label"><span class="label-text">Aclaraciones y reclamaciones</span></label>
+                        <textarea class="textarea w-full" name="aclaraciones" required></textarea>
                     </div>
                 </div>
                 <hr class="border-base-300">
@@ -279,7 +279,7 @@
                     </div>
                     <div class="form-control mb-2">
                         <label class="label"><span class="label-text">Mayor información</span></label>
-                        <input type="text" class="input input-bordered w-full" name="informacion" required />
+                        <textarea class="textarea w-full" name="informacion" required></textarea>
                     </div>
                 </div>
 
@@ -309,7 +309,7 @@
                     </div>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-2">
                         <div class="form-control">
-                            <label class="label"><span class="label-text">Convenio</span></label>
+                            <label class="label"><span class="label-text">Convenio universitario</span></label>
                             <select class="select select-bordered w-full" name="convenio" disabled readonly>
                                 <option value="" disabled selected>Selecciona una opción</option>
                                 <option value=""></option>
@@ -392,8 +392,8 @@
                         <textarea class="textarea w-full" name="cronograma" disabled readonly></textarea>
                     </div>
                     <div class="form-control mb-2">
-                        <label class="label"><span class="label-text">Aclaración y reclamación</span></label>
-                        <textarea class="textarea w-full" name="reclamacion" disabled readonly></textarea>
+                        <label class="label"><span class="label-text">Aclaraciones y reclamaciones</span></label>
+                        <textarea class="textarea w-full" name="aclaraciones" disabled readonly></textarea>
                     </div>
                 </div>
                 <hr class="border-base-300">
@@ -405,7 +405,7 @@
                     </div>
                     <div class="form-control mb-2">
                         <label class="label"><span class="label-text">Mayor información</span></label>
-                        <input type="text" class="input input-bordered w-full" name="informacion" disabled readonly />
+                        <textarea class="textarea w-full" name="informacion" disabled readonly></textarea>
                     </div>
                 </div>
 
@@ -434,7 +434,7 @@
                     </div>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-2">
                         <div class="form-control">
-                            <label class="label"><span class="label-text">Convenio</span></label>
+                            <label class="label"><span class="label-text">Convenio universitario</span></label>
                             <select class="select select-bordered w-full" name="convenio" required>
                                 <option value="" disabled selected>Selecciona una opción</option>
                                 <option value=""></option>
@@ -517,8 +517,8 @@
                         <textarea class="textarea w-full" name="cronograma" required></textarea>
                     </div>
                     <div class="form-control mb-2">
-                        <label class="label"><span class="label-text">Aclaración y reclamación</span></label>
-                        <textarea class="textarea w-full" name="reclamacion" required></textarea>
+                        <label class="label"><span class="label-text">Aclaraciones y reclamaciones</span></label>
+                        <textarea class="textarea w-full" name="aclaraciones" required></textarea>
                     </div>
                 </div>
                 <hr class="border-base-300">
@@ -530,7 +530,7 @@
                     </div>
                     <div class="form-control mb-2">
                         <label class="label"><span class="label-text">Mayor información</span></label>
-                        <input type="text" class="input input-bordered w-full" name="informacion" required />
+                        <textarea class="textarea w-full" name="informacion" required></textarea>
                     </div>
                 </div>
 
