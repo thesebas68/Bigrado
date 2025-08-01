@@ -86,10 +86,10 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
                                 <img src="../../Img/convocatorias.png" alt="Convocatorias" class="w-25 h-25 object-contain">
                             </a>
 
-                            <!-- Card: Inscripciones -->
-                            <a href="inscripciones_profesional.php" class="bg-white px-6 py-10 flex items-center justify-between gap-3 rounded-box shadow-sm hover:bg-gray-100 transition cursor-pointer">
-                                <span class="label-text font-bold">Inscripciones</span>
-                                <img src="../../Img/inscripciones.png" alt="Inscripciones" class="w-25 h-25 object-contain">
+                            <!-- Card: Postulaciones -->
+                            <a href="postulaciones_profesional.php" class="bg-white px-6 py-10 flex items-center justify-between gap-3 rounded-box shadow-sm hover:bg-gray-100 transition cursor-pointer">
+                                <span class="label-text font-bold">Postulaciones</span>
+                                <img src="../../Img/postulaciones.png" alt="Postulaciones" class="w-25 h-25 object-contain">
                             </a>
 
                             <!-- Card: Seguimientos -->

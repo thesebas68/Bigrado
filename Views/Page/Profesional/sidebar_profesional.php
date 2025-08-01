@@ -43,9 +43,9 @@
                     </a>
                 </li>
                 <li>
-                    <a href="inscripciones_profesional.php">
+                    <a href="postulaciones_profesional.php">
                         <i class="fi fi-rr-blog-pencil"></i>                 
-                        Inscripciones
+                        Postulaciones
                     </a>
                 </li>
                 <li>

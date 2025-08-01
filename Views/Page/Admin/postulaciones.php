@@ -7,7 +7,7 @@
     <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
     <link href="https://cdn.jsdelivr.net/npm/daisyui@5/themes.css" rel="stylesheet" type="text/css" />
     <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/uicons-regular-rounded/css/uicons-regular-rounded.css" />
-    <title>Inscripciones</title>
+    <title>Postulaciones</title>
 </head>
 <body>
 
@@ -25,11 +25,11 @@
         <div class="flex flex-col gap-4">
             <div class="flex justify-between items-center mb-4">
                 <div>
-                    <h1 class="text-2xl font-bold mb-3">Inscripciones</h1>
-                    <p class="text-sm text-gray-500">Crea, edita y gestiona las inscripciones.</p>
+                    <h1 class="text-2xl font-bold mb-3">Postulaciones</h1>
+                    <p class="text-sm text-gray-500">Crea, edita y gestiona las postulaciones.</p>
                 </div>
                 <div class="flex justify-end mb-4">
-                    <label for="nueva-inscripcion" class="btn btn-primary"><i class="fi fi-rr-plus"></i>Nueva inscripción</label>
+                    <label for="nueva-postulacion" class="btn btn-primary"><i class="fi fi-rr-plus"></i>Nueva postulación</label>
                 </div>
             </div>        
             <!-- Filtros y búsqueda -->
@@ -44,7 +44,7 @@
                     <form class="flex flex-col md:flex-row bg-base-100 gap-4 p-3 rounded-box shadow-sm justify-between" method="POST" action="">
                         <div class="flex w-3/12">
                             <label class="input input-bordered input-xs w-full">
-                                <input type="text" class="grow input-xs" placeholder="Buscar estudiante o identificación..." name="inscripcion">
+                                <input type="text" class="grow input-xs" placeholder="Buscar estudiante o identificación..." name="postulacion">
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" class="w-4 h-4 opacity-70">
                                     <path fill-rule="evenodd" d="M9.965 11.026a5 5 0 1 1 1.06-1.06l2.755 2.754a.75.75 0 1 1-1.06 1.06l-2.755-2.754ZM10.5 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0Z" clip-rule="evenodd" />
                                 </svg>
@@ -87,17 +87,17 @@
                 </div>
             </div>
 
-            <!-- Tabla de inscripciones -->
+            <!-- Tabla de postulaciones -->
             <div class="overflow-x-auto bg-base-100 rounded-box shadow-sm">
                 <table class="table">
                     <thead>
                         <tr>
-                            <th class="w-[20%]">Estudiante</th>
-                            <th class="w-[10%]">Identificación</th>
+                            <th class="w-[22%]">Estudiante</th>
+                            <th class="w-[11%]">Identificación</th>
                             <th class="w-[20%]">Convocatoria</th>
-                            <th class="w-[19%]">Programa curricular</th>
+                            <th class="w-[20%]">Programa curricular</th>
                             <th class="w-[14%]">Estado</th>
-                            <th class="w-[17%]">Acciones</th>
+                            <th class="w-[13%]">Acciones</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -109,9 +109,9 @@
                             <td>Aprobado</td>
                             <td>
                                 <div class="flex gap-2">
-                                    <label for="consultar-inscripcion" class="btn btn-sm btn-outline btn-success"><i class="fi fi-rr-search"></i></label>
-                                    <label for="editar-inscripcion" class="btn btn-sm btn-outline btn-info"><i class="fi fi-rr-pencil"></i></label>
-                                    <label for="eliminar-inscripcion" class="btn btn-sm btn-outline btn-error"><i class="fi fi-rr-trash"></i></label>
+                                    <label for="consultar-postulacion" class="btn btn-sm btn-outline btn-success"><i class="fi fi-rr-search"></i></label>
+                                    <label for="editar-postulacion" class="btn btn-sm btn-outline btn-info"><i class="fi fi-rr-pencil"></i></label>
+                                    <label for="eliminar-postulacion" class="btn btn-sm btn-outline btn-error"><i class="fi fi-rr-trash"></i></label>
                                 </div>
                             </td>
                         </tr>
@@ -124,9 +124,9 @@
                             <td>Reprobado</td>
                             <td>
                                 <div class="flex gap-2">
-                                    <label for="consultar-inscripcion" class="btn btn-sm btn-outline btn-success"><i class="fi fi-rr-search"></i></label>
-                                    <label for="editar-inscripcion" class="btn btn-sm btn-outline btn-info"><i class="fi fi-rr-pencil"></i></label>
-                                    <label for="eliminar-inscripcion" class="btn btn-sm btn-outline btn-error"><i class="fi fi-rr-trash"></i></label>
+                                    <label for="consultar-postulacion" class="btn btn-sm btn-outline btn-success"><i class="fi fi-rr-search"></i></label>
+                                    <label for="editar-postulacion" class="btn btn-sm btn-outline btn-info"><i class="fi fi-rr-pencil"></i></label>
+                                    <label for="eliminar-postulacion" class="btn btn-sm btn-outline btn-error"><i class="fi fi-rr-trash"></i></label>
                                 </div>
                             </td>
                         </tr>
@@ -138,9 +138,9 @@
                             <td>Aprobado</td>
                             <td>
                                 <div class="flex gap-2">
-                                    <label for="consultar-inscripcion" class="btn btn-sm btn-outline btn-success"><i class="fi fi-rr-search"></i></label>
-                                    <label for="editar-inscripcion" class="btn btn-sm btn-outline btn-info"><i class="fi fi-rr-pencil"></i></label>
-                                    <label for="eliminar-inscripcion" class="btn btn-sm btn-outline btn-error"><i class="fi fi-rr-trash"></i></label>
+                                    <label for="consultar-postulacion" class="btn btn-sm btn-outline btn-success"><i class="fi fi-rr-search"></i></label>
+                                    <label for="editar-postulacion" class="btn btn-sm btn-outline btn-info"><i class="fi fi-rr-pencil"></i></label>
+                                    <label for="eliminar-postulacion" class="btn btn-sm btn-outline btn-error"><i class="fi fi-rr-trash"></i></label>
                                 </div>
                             </td>
                         </tr>
@@ -164,11 +164,11 @@
 <!-- SIDEBAR -->
 <?php include ("sidebar_admin.php") ?>
 
-<!-- Modal para crear inscripciones -->
-<input type="checkbox" id="nueva-inscripcion" class="modal-toggle"/>
+<!-- Modal para crear postulaciones -->
+<input type="checkbox" id="nueva-postulacion" class="modal-toggle"/>
 <div class="modal">
     <div class="modal-box max-w-xl max-h-[85vh] overflow-y-auto">
-        <h3 class="font-bold text-lg mb-4">Crear nueva inscripción</h3>
+        <h3 class="font-bold text-lg mb-4">Crear nueva postulación</h3>
         <!-- Formulario de registro -->
         <div class="py-4">
             <form class="space-y-4" method="POST" action="">
@@ -299,19 +299,19 @@
 
                 <!-- Botones del modal -->
                 <div class="flex justify-end gap-2 mt-6">
-                    <label for="nueva-inscripcion" class="btn">Cancelar</label>
-                    <button type="submit" class="btn btn-primary">Inscribir estudiante</button>
+                    <label for="nueva-postulacion" class="btn">Cancelar</label>
+                    <button type="submit" class="btn btn-primary">Postular estudiante</button>
                 </div>
             </form>
         </div>
     </div>
 </div>
 
-<!-- Modal para consultar inscripciones -->
-<input type="checkbox" id="consultar-inscripcion" class="modal-toggle"/>
+<!-- Modal para consultar postulaciones -->
+<input type="checkbox" id="consultar-postulacion" class="modal-toggle"/>
 <div class="modal">
     <div class="modal-box max-w-xl max-h-[85vh] overflow-y-auto">
-        <h3 class="font-bold text-lg mb-4">Detalle de la inscripción</h3>
+        <h3 class="font-bold text-lg mb-4">Detalle de la postulación</h3>
         <!-- Formulario de registro -->
         <div class="py-4">
             <form class="space-y-4" method="POST" action="">
@@ -442,18 +442,18 @@
 
                 <!-- Botones del modal -->
                 <div class="flex justify-end gap-2 mt-6">
-                    <label for="consultar-inscripcion" class="btn">Cerrar detalle</label>
+                    <label for="consultar-postulacion" class="btn">Cerrar detalle</label>
                 </div>
             </form>
         </div>
     </div>
 </div>
 
-<!-- Modal para editar inscripcion -->
-<input type="checkbox" id="editar-inscripcion" class="modal-toggle"/>
+<!-- Modal para editar postulació -->
+<input type="checkbox" id="editar-postulacion" class="modal-toggle"/>
 <div class="modal">
     <div class="modal-box max-w-xl max-h-[85vh] overflow-y-auto">
-        <h3 class="font-bold text-lg mb-4">Editar inscripción</h3>
+        <h3 class="font-bold text-lg mb-4">Editar postulación</h3>
         <!-- Formulario de registro -->
         <div class="py-4">
             <form class="space-y-4" method="POST" action="">
@@ -584,26 +584,26 @@
 
                 <!-- Botones del modal -->
                 <div class="flex justify-end gap-2 mt-6">
-                    <label for="editar-inscripcion" class="btn">Cancelar</label>
-                    <button type="submit" class="btn btn-primary">Editar inscripción</button>
+                    <label for="editar-postulacion" class="btn">Cancelar</label>
+                    <button type="submit" class="btn btn-primary">Editar postulación</button>
                 </div>
             </form>
         </div>
     </div>
 </div>
 
-<!-- Modal para eliminar inscripciones -->
-<input type="checkbox" id="eliminar-inscripcion" class="modal-toggle"/>
+<!-- Modal para eliminar postulacion -->
+<input type="checkbox" id="eliminar-postulacion" class="modal-toggle"/>
 <div class="modal">
     <div class="modal-box rounded-xl">
-        <h3 class="font-bold text-lg mb-4">Eliminar inscripción</h3>
+        <h3 class="font-bold text-lg mb-4">Eliminar postulación</h3>
         <div class="py-4">
-            <p>¿Deseas eliminar permanentemente esta inscripción?</p>
-            <p class="text-sm text-error mt-2">Esta acción no se puede deshacer y todos los datos de la inscripción serán eliminados.</p>
+            <p>¿Deseas eliminar permanentemente esta postulación?</p>
+            <p class="text-sm text-error mt-2">Esta acción no se puede deshacer y todos los datos de la postulación serán eliminados.</p>
         </div>
         <div class="flex justify-end gap-2 mt-4">
-            <label for="eliminar-inscripcion" class="btn">Cancelar</label>
-            <button type="submit" class="btn btn-error">Eliminar inscripción</button>
+            <label for="eliminar-postulacion" class="btn">Cancelar</label>
+            <button type="submit" class="btn btn-error">Eliminar postulación</button>
         </div>
     </div>
 </div>

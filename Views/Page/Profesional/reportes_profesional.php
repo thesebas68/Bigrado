@@ -58,10 +58,10 @@
                     <span class="label-text">Convocatorias</span>
                 </label>
 
-                <!-- Card: Inscripciones -->
-                <label for="modal-inscripciones" class="bg-white px-6 py-7 flex items-center gap-3 rounded-box shadow-sm hover:bg-gray-100 transition cursor-pointer">
+                <!-- Card: Postulaciones -->
+                <label for="modal-postulaciones" class="bg-white px-6 py-7 flex items-center gap-3 rounded-box shadow-sm hover:bg-gray-100 transition cursor-pointer">
                     <i class="fi fi-rr-blog-pencil"></i>
-                    <span class="label-text">Inscripciones</span>
+                    <span class="label-text">Postulaciones</span>
                 </label>
 
                 <!-- Card: Seguimientos -->
