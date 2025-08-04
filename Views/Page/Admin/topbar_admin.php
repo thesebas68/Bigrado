@@ -29,12 +29,15 @@
                 <img alt="Avatar del usuario" src="https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp" />
                 </div>    
             </div>
-            <ul tabindex="0" class="menu menu-sm dropdown-content bg-base-100 rounded-box z-10 mt-3 w-52 p-2 shadow">
-                <li><a class="justify-between">Perfil 
-                <!-- <span class="badge">Admin</span> -->
-                </a></li>
-                <li><a href="../../../Controllers/cerrar_sesion.php"
-                onclick="return confirm('¿Seguro que desea cerrar sesión?')">Cerrar Sesión</a></li>
+            <ul tabindex="0" class="menu menu-sm dropdown-content bg-base-100 rounded-box z-10 mt-3 w-40 p-2 shadow">
+                <div class="mb-3">
+                    <span class="badge bg-indigo-100 text-indigo-700">Administrador</span>
+                </div>
+                <div>
+                    <li><a href="ajustes.php" class="justify-between">Ajustes</a></li>
+                    <li><a href="../../../Controllers/cerrar_sesion.php"
+                    onclick="return confirm('¿Seguro que desea cerrar sesión?')">Cerrar Sesión</a></li>
+                </div>
             </ul>
             </div>
         </div>

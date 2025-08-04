@@ -1,3 +1,5 @@
+<?php $pagina = basename($_SERVER['PHP_SELF']); ?>
+
 <div class="drawer-side z-40">
     <label for="drawer-toggle" class="drawer-overlay"></label>
     <aside class="w-64 min-h-full bg-base-100 text-base-content">
@@ -13,63 +15,57 @@
         <div class="h-full border-r border-base-300">
             <ul class="w-full menu p-4 space-y-2">
                 <li>
-                    <a href="inicio.php">
+                    <a href="inicio.php" class="<?= $pagina == 'inicio.php' ? 'bg-base-300' : '' ?>">
                         <i class="fi fi-rr-house-blank"></i>
                         Inicio
                     </a>
                 </li>
                 <li>
-                    <a href="usuarios.php">
+                    <a href="usuarios.php" class="<?= $pagina == 'usuarios.php' ? 'bg-base-300' : '' ?>">
                         <i class="fi fi-rr-users"></i>
                         Usuarios
                     </a>
                 </li>
                 <li>
-                    <a href="programas-curriculares.php">
+                    <a href="programas-curriculares.php" class="<?= $pagina == 'programas-curriculares.php' ? 'bg-base-300' : '' ?>">
                         <i class="fi fi-rr-table-list"></i>
                         Programas curriculares
                     </a>
                 </li>
                 <li>
-                    <a href="convenios.php">
+                    <a href="convenios.php" class="<?= $pagina == 'convenios.php' ? 'bg-base-300' : '' ?>">
                         <i class="fi fi-rr-school"></i>
                         Convenios
                     </a>
                 </li>
                 <li>
-                    <a href="convocatorias.php">
+                    <a href="convocatorias.php" class="<?= $pagina == 'convocatorias.php' ? 'bg-base-300' : '' ?>">
                         <i class="fi fi-rr-calendar"></i>
                         Convocatorias
                     </a>
                 </li>
                 <li>
-                    <a href="postulaciones.php">
+                    <a href="postulaciones.php" class="<?= $pagina == 'postulaciones.php' ? 'bg-base-300' : '' ?>">
                         <i class="fi fi-rr-blog-pencil"></i>                 
                         Postulaciones
                     </a>
                 </li>
                 <li>
-                    <a href="seguimientos.php">
+                    <a href="seguimientos.php" class="<?= $pagina == 'seguimientos.php' ? 'bg-base-300' : '' ?>">
                         <i class="fi fi-rr-list-timeline"></i>
                         Seguimientos
                     </a>
                 </li>
                 <li>
-                    <a href="reportes.php">
+                    <a href="reportes.php" class="<?= $pagina == 'reportes.php' ? 'bg-base-300' : '' ?>">
                         <i class="fi fi-rr-document"></i>
                         Reportes
                     </a>
                 </li>
-                <li>
-                    <a href="ajustes.php">
-                        <i class="fi fi-rr-settings"></i>
-                        Ajustes
-                    </a>
-                </li>
             </ul>
-            
-            <div class="absolute bottom-0 w-full p-4 border-t border-base-300 ">
-                <div class="flex items-center gap-3">
+
+            <div>
+                <a href="ajustes.php" class="flex items-center gap-3 absolute bottom-0 w-full p-4 border-t border-base-300 hover:bg-base-300 transition-all <?= $pagina == 'ajustes.php' ? 'bg-base-300' : '' ?>">
                     <div class="avatar">
                         <div class="w-10 rounded-full">
                             <img src="https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp" alt="Usuario" />
@@ -79,7 +75,7 @@
                         <p class="font-medium">Usuario</p>
                         <p class="text-xs opacity-70">Administrador</p>
                     </div>
-                </div>
+                </a>
             </div>
         </div>
     </aside>
