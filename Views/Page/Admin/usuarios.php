@@ -359,7 +359,7 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
                 <hr class="border-base-300">
 
                 <!-- Contacto de emergencia -->
-                <!-- <div>
+                <div>
                     <h2 class="mb-3 mt-3">Contacto de emergencia</h2>
                     <div class="form-control mb-2">
                         <label class="label"><span class="label-text">Nombre</span></label>
@@ -377,7 +377,7 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
                     </div>
                 </div>
                 
-                <hr class="border-base-300"> -->
+                <hr class="border-base-300">
 
                 <!-- Seguridad -->
                 <div>
@@ -445,12 +445,6 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
                         <div class="form-control">
                             <label class="label"><span class="label-text">Tipo de identificación</span></label>
                             <input type="text" id="tipo-identificacion" class="input input-bordered w-full" disabled readonly>
-                            <!-- <select id="tipo-identificacion" class="select select-bordered w-full"  disabled readonly>
-                                <option value="" disabled selected>Selecciona una opción</option>
-                                <option value="CC">Cédula</option>
-                                <option value="TI">Tarjeta de identidad</option>
-                                <option value="CE">Cédula extranjera</option>
-                            </select> -->
                         </div>
                         <div class="form-control">
                             <label class="label"><span class="label-text">Número de identificación</span></label>
@@ -470,13 +464,7 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-2">
                         <div class="form-control">
                             <label class="label"><span class="label-text">Género</span></label>
-                            <input type="text" id="genero-usuario" class="input input-bordered w-full"  disabled readonly/>                        
-                            <!-- <select id="genero-usuario" class="select select-bordered w-full"  disabled readonly>
-                                <option value="" disabled selected>Selecciona</option>
-                                <option value="M">Masculino</option>
-                                <option value="F">Femenino</option>
-                                <option value="Otro">Otro</option>
-                            </select> -->
+                            <input type="text" id="genero-usuario" class="input input-bordered w-full"  disabled readonly/>
                         </div>
                         <div class="form-control">
                             <label class="label"><span class="label-text">Nacionalidad</span></label>
@@ -519,7 +507,7 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
                 <!-- <hr class="border-base-300"> -->
 
                 <!-- Contacto de emergencia -->
-                <!-- <div>
+                <div>
                     <h2 class="mb-3 mt-3">Contacto de emergencia</h2>
                     <div class="form-control mb-2">
                         <label class="label"><span class="label-text">Nombre</span></label>
@@ -535,7 +523,7 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
                             <input type="text" id="telefono-emergencia" class="input input-bordered w-full"  disabled readonly/>
                         </div>
                     </div>
-                </div> -->
+                </div>
 
                 <!-- Estado del usuario -->
                 <div class="form-control">
@@ -674,7 +662,7 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
                 <!-- <hr class="border-base-300"> -->
 
                 <!-- Contacto de emergencia -->
-                <!-- <div>
+                <div>
                     <h2 class="mb-3 mt-3">Contacto de emergencia</h2>
                     <div class="form-control mb-2">
                         <label class="label"><span class="label-text">Nombre</span></label>
@@ -690,7 +678,7 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
                             <input type="text" name="telefono_emergencia" id="telefono_emergencia" class="input input-bordered w-full" />
                         </div>
                     </div>
-                </div> -->
+                </div>
 
                 <!-- Botones del modal -->
                 <div class="flex justify-end gap-2 mt-6">
