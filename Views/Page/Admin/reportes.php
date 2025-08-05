@@ -89,7 +89,7 @@
 
         <!-- Formulario de fechas -->
         <form class="flex flex-col mt-4 gap-4" method="POST" action="../../../Controllers/Admin/Reportes/usuarios/descargar-reporte-usuarios.php">
-            <!-- <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-2">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-2">
                 <div class="form-control">
                     <label class="label"><span class="label-text">Desde</span></label>
                 <input type="date" class="input input-bordered w-full" name="desde" required />
@@ -100,7 +100,7 @@
                 </div>
             </div>
 
-            <hr class="border-base-300"> -->
+            <hr class="border-base-300">
 
             <div>
                 <div class="form-control mb-2">
@@ -113,7 +113,7 @@
                     </select>
                 </div>
 
-                <!-- <div class="form-control mb-2">
+                <div class="form-control mb-2">
                     <label class="label"><span class="label-text">Género</span></label>
                     <select class="select select-bordered w-full" name="genero">
                         <option value="" disabled selected>Selecciona</option>
@@ -121,12 +121,12 @@
                                 <option value="Femenino">Femenino</option>
                                 <option value="Otro">Otro</option>
                     </select>
-                </div> -->
+                </div>
 
-                <!-- <div class="form-control mb-2">
+                <div class="form-control mb-2">
                     <label class="label"><span class="label-text">Ciudad</span></label>
                     <input type="text" class="input input-bordered w-full" name="ciudad"/>
-                </div> -->
+                </div>
 
                 <div class="form-control mb-2">
                     <label class="label"><span class="label-text">Estado</span></label>
@@ -158,7 +158,7 @@
 
         <!-- Formulario de fechas -->
         <form class="flex flex-col mt-4 gap-4" method="POST" action="../../../Controllers/Admin/Reportes/programas-curriculares/descargar-reporte.php">
-            <!-- <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-2">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-2">
                 <div class="form-control">
                     <label class="label"><span class="label-text">Desde</span></label>
                 <input type="date" class="input input-bordered w-full" name="desde" required />
@@ -169,7 +169,7 @@
                 </div>
             </div>
 
-            <hr class="border-base-300"> -->
+            <hr class="border-base-300">
 
             <div>
                 <div class="form-control mb-2">
