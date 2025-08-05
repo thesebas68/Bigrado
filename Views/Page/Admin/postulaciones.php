@@ -106,11 +106,12 @@
                             <td>102020202</td>
                             <td>Ruhr universität Bochum</td>
                             <td>Ingeniería Electrónica</td>
-                            <td>Aprobado</td>
+                            <td><label class="label"><span class="badge bg-green-100 text-green-700">Aprobado</span></label></td>
                             <td>
                                 <div class="flex gap-2">
                                     <label for="consultar-postulacion" class="btn btn-sm btn-outline btn-success"><i class="fi fi-rr-search"></i></label>
                                     <label for="editar-postulacion" class="btn btn-sm btn-outline btn-info"><i class="fi fi-rr-pencil"></i></label>
+                                    <label for="aprobar-postulacion" class="btn btn-sm btn-outline btn-warning"><i class="fi fi-rr-stamp"></i></label>
                                     <label for="eliminar-postulacion" class="btn btn-sm btn-outline btn-error"><i class="fi fi-rr-trash"></i></label>
                                 </div>
                             </td>
@@ -121,11 +122,12 @@
                             <td>10101010101</td>
                             <td>INSA</td>
                             <td>Ingeniería Química</td>
-                            <td>Reprobado</td>
+                            <td><label class="label"><span class="badge bg-red-100 text-red-700">Rechazado</span></label></td>
                             <td>
                                 <div class="flex gap-2">
                                     <label for="consultar-postulacion" class="btn btn-sm btn-outline btn-success"><i class="fi fi-rr-search"></i></label>
                                     <label for="editar-postulacion" class="btn btn-sm btn-outline btn-info"><i class="fi fi-rr-pencil"></i></label>
+                                    <label for="aprobar-postulacion" class="btn btn-sm btn-outline btn-warning"><i class="fi fi-rr-stamp"></i></label>
                                     <label for="eliminar-postulacion" class="btn btn-sm btn-outline btn-error"><i class="fi fi-rr-trash"></i></label>
                                 </div>
                             </td>
@@ -135,11 +137,12 @@
                             <td>103030303</td>
                             <td>University of Saskatchewan</td>
                             <td>Ingeniería civil</td>
-                            <td>Aprobado</td>
+                            <td><label class="label"><span class="badge bg-green-100 text-green-700">Aprobado</span></label></td>
                             <td>
                                 <div class="flex gap-2">
                                     <label for="consultar-postulacion" class="btn btn-sm btn-outline btn-success"><i class="fi fi-rr-search"></i></label>
                                     <label for="editar-postulacion" class="btn btn-sm btn-outline btn-info"><i class="fi fi-rr-pencil"></i></label>
+                                    <label for="aprobar-postulacion" class="btn btn-sm btn-outline btn-warning"><i class="fi fi-rr-stamp"></i></label>
                                     <label for="eliminar-postulacion" class="btn btn-sm btn-outline btn-error"><i class="fi fi-rr-trash"></i></label>
                                 </div>
                             </td>
@@ -295,6 +298,10 @@
                         <label class="label"><span class="label-text">Programa curricular</span></label>
                         <input type="text" class="input input-bordered w-full" name="programa" required />
                     </div>
+                    <div class="form-control mb-2">
+                        <label class="label"><span class="label-text">Documentos para la postulación</span></label>
+                        <input type="file" class="file-input file-input-sm" name="documentos_postulacion" required/>
+                    </div>
                 </div>
 
                 <!-- Botones del modal -->
@@ -438,6 +445,25 @@
                         <label class="label"><span class="label-text">Programa curricular</span></label>
                         <input type="text" class="input input-bordered w-full" name="programa" disabled readonly />
                     </div>
+                    <div class="form-control mb-2">
+                        <label class="label"><span class="label-text">Documentos para la postulación</span></label>
+                        <input type="file" class="file-input file-input-sm" name="documentos_postulacion" disabled readonly/>
+                    </div>
+                </div>
+
+                <!-- mostrar la fila 455 a 467 únicamente cuando ya se haya aprobado o rechazado la postulación -->
+                <hr class="border-base-300">
+
+                <div>
+                    <h2 class="mb-3 mt-3">Estado de la postulación</h2>
+                    <div class="form-control mb-2">
+                        <label class="label"><span class="badge bg-green-100 text-green-700">Aprobado</span></label>
+                        <!-- <label class="label"><span class="badge bg-red-100 text-red-700">Rechazado</span></label> -->
+                    </div>
+                    <div class="form-control mb-2">
+                        <label class="label"><span class="label-text">Observaciones y comentarios</span></label>
+                        <textarea class="textarea w-full" name="observaciones" disabled readonly></textarea>
+                    </div>
                 </div>
 
                 <!-- Botones del modal -->
@@ -580,6 +606,10 @@
                         <label class="label"><span class="label-text">Programa curricular</span></label>
                         <input type="text" class="input input-bordered w-full" name="programa" required />
                     </div>
+                    <div class="form-control mb-2">
+                        <label class="label"><span class="label-text">Documentos para la postulación</span></label>
+                        <input type="file" class="file-input file-input-sm" name="documentos_postulacion" required/>
+                    </div>
                 </div>
 
                 <!-- Botones del modal -->
@@ -588,6 +618,26 @@
                     <button type="submit" class="btn btn-primary">Editar postulación</button>
                 </div>
             </form>
+        </div>
+    </div>
+</div>
+
+<!-- Modal para aprobar/rechazar postulacion -->
+<input type="checkbox" id="aprobar-postulacion" class="modal-toggle"/>
+<div class="modal">
+    <div class="modal-box rounded-xl">
+        <h3 class="font-bold text-lg mb-4">Aprobar o rechazar postulación</h3>
+        <div class="py-4">
+            <p>¿Confirmas aprobar o rechazar esta postulación?</p>
+            <p class="text-sm text-warning mt-2">Añade tus comentarios para notificar al estudiante junto con la decisión.</p>
+        </div>
+        <div class="form-control mb-2">
+            <label class="label"><span class="label-text">Observaciones y comentarios</span></label>
+            <textarea class="textarea w-full" name="observaciones" required></textarea>
+        </div>
+        <div class="flex justify-end gap-2 mt-4">
+            <button type="submit" class="btn btn-warning">Rechazar</button>
+            <button type="submit" class="btn btn-warning">Aprobar</button>
         </div>
     </div>
 </div>
