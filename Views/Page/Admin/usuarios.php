@@ -116,7 +116,7 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
                                                 
                                                 <?php if (!empty($u['ruta_foto']) && file_exists($rutaCompleta)): ?>
                                                     <img src="<?= htmlspecialchars($rutaImagen) ?>" 
-                                                        alt="Foto de <?= htmlspecialchars($u['Nombres'] . ' ' . $u['Apellidos']) ?>"
+                                                        alt="Foto de <?= htmlspecialchars($u['Nombre_Completo']) ?>"
                                                         class="object-cover w-full h-full"
                                                         loading="lazy"
                                                         onerror="this.src='../../Img/character.png'" />
@@ -124,7 +124,7 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
                                                     <!-- Mostrar iniciales como fallback elegante -->
                                                     <div class="bg-neutral text-neutral-content w-full h-full flex items-center justify-center rounded-full">
                                                         <span class="text-xs font-bold">
-                                                            <?= strtoupper(substr($u['Nombres'], 0, 1) . substr($u['Apellidos'], 0, 1)) ?>
+                                                            <?= strtoupper(substr($u['Nombre_Completo'], 0, 1)) ?>
                                                         </span>
                                                     </div>
                                                 <?php endif; ?>
@@ -132,20 +132,20 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
                                         </div>
                                         <!-- Mostrar el nombre del usuario y el correo electrónico -->
                                         <div>
-                                            <div class="font-bold"><?= htmlspecialchars($u['Nombres'] . ' ' . $u['Apellidos']) ?></div>
+                                            <div class="font-bold"><?= htmlspecialchars($u['Nombre_Completo']) ?></div>
                                             <div class="text-sm opacity-50"><?= htmlspecialchars($u['Correo_Electronico']) ?></div>
                                         </div>
                                     </div>
                                 </td>                                
                                 <td>
-                                    <strong><?= htmlspecialchars($u['Tipo_Identificacion'] ?? ' ') ?> :</strong> <?= htmlspecialchars($u['Numero_Identificacion'] ?? '') ?>
+                                    <strong><?= htmlspecialchars($u['Identificacion'] ?? '') ?>
                                 </td>
                                 <td><span class="badge <?= 
-                                    $u['Nombre_Rol'] == 'Administrador' ? 'bg-indigo-100 text-indigo-700' : 
-                                    ($u['Nombre_Rol'] == 'Profesor' ? 'bg-pink-100 text-pink-700' : 'bg-cyan-100 text-cyan-700') 
-                                    ?> border-0"><?= htmlspecialchars($u['Nombre_Rol']) ?></span></td>
-                                <td><span class="badge <?= $u['Estado_usuario'] == 'Activo' ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700' ?> border-0">
-                                    <?= htmlspecialchars($u['Estado_usuario']) ?>
+                                    $u['Rol'] == 'Administrador' ? 'bg-indigo-100 text-indigo-700' : 
+                                    ($u['Rol'] == 'Profesor' ? 'bg-pink-100 text-pink-700' : 'bg-cyan-100 text-cyan-700') 
+                                    ?> border-0"><?= htmlspecialchars($u['Rol']) ?></span></td>
+                                <td><span class="badge <?= $u['Estado'] == 'Activo' ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700' ?> border-0">
+                                    <?= htmlspecialchars($u['Estado']) ?>
                                 </span></td>
                                 <td>
                                     <div class="flex gap-2">
@@ -157,8 +157,8 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
                                             data-correo="<?= htmlspecialchars($u['Correo_Electronico']) ?>"
                                             data-tipo-identificacion="<?= htmlspecialchars($u['Tipo_Identificacion'] ?? '') ?>"
                                             data-numero-identificacion="<?= htmlspecialchars($u['Numero_Identificacion'] ?? '') ?>"
-                                            data-rol="<?= htmlspecialchars($u['Nombre_Rol']) ?>"
-                                            data-estado="<?= htmlspecialchars($u['Estado_usuario']) ?>"
+                                            data-rol="<?= htmlspecialchars($u['Rol']) ?>"
+                                            data-estado="<?= htmlspecialchars($u['Estado']) ?>"
                                             data-foto="<?= htmlspecialchars($u['Foto_Perfil'] ?? '') ?>"
                                             data-fecha-nac="<?= htmlspecialchars($u['Fecha_Nacimiento'] ?? '') ?>"
                                             data-lugar-nac="<?= htmlspecialchars($u['Lugar_Nacimiento'] ?? '') ?>"
@@ -201,11 +201,11 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
                                         <!-- Botón Desactivar/Activar -->
                                         
                                         <button type="button" onclick="confirmarCambioEstado(this)" 
-                                            class="btn btn-sm btn-outline <?= $u['Estado_usuario'] === 'A' ? 'btn-warning' : 'btn-success' ?>"
+                                            class="btn btn-sm btn-outline <?= $u['Estado'] === 'Activo' ? 'btn-warning' : 'btn-success' ?>"
                                             data-id="<?= $u['id'] ?>"
-                                            data-nombre="<?= htmlspecialchars($u['Nombres'].' '.$u['Apellidos']) ?>"
-                                            data-estado="<?= $u['Estado_usuario'] === 'A' ? 'Desactivar' : 'Activar' ?>"
-                                            title="<?= $u['Estado_usuario'] === 'A' ? 'Desactivar usuario' : 'Activar usuario' ?>">
+                                            data-nombre="<?= htmlspecialchars($u['Nombre_Completo']) ?>"
+                                            data-estado="<?= $u['Estado'] === 'Activo' ? 'Desactivar' : 'Activar' ?>"
+                                            title="<?= $u['Estado'] === 'Activo' ? 'Desactivar usuario' : 'Activar usuario' ?>">
                                             <i class="fi fi-rr-circle"></i>
                                         </button>
 
