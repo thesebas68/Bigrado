@@ -105,24 +105,22 @@ class crear_usuario {
                 }
     }
 
-// Método para desactivar un usuario
-public function cambiarEstadoUsuario($id, $nuevoEstado) {
-    try {
-        // Instanciar la conexión
-            $conexion = new connexionDB();
-            $conecDB = $conexion->conecDB();
+    // Método para desactivar un usuario
+    public function cambiarEstadoUsuario($id, $nuevoEstado) {
+        try {
+            // Instanciar la conexión
+                $conexion = new connexionDB();
+                $conecDB = $conexion->conecDB();
 
-        $consulta = $conecDB->prepare("UPDATE Usuario SET Estado_usuario = ? WHERE id = ?");
-        $consulta->execute([$nuevoEstado, $id]);
+            $consulta = $conecDB->prepare("UPDATE Usuario SET Estado_usuario = ? WHERE id = ?");
+            $consulta->execute([$nuevoEstado, $id]);
 
-        $conecDB = null;
-        return true;
-    } catch (Exception $e) {
-        return $e;
+            $conecDB = null;
+            return true;
+        } catch (Exception $e) {
+            return $e;
+        }
     }
-}
-
-
 
     // Método para obtener los datos de un usuario por su ID
     public function ConsultaEspecifica($id) {
@@ -148,27 +146,27 @@ public function cambiarEstadoUsuario($id, $nuevoEstado) {
     }
 
     // Método para obtener los datos de un usuario por su ID
-    public function ObtenerDatosUsuario($id_usuario) {
-        try {
-            // Instanciar la conexión
-            $conexion = new connexionDB();
-            $conecDB = $conexion->conecDB();
+    // public function ObtenerDatosUsuario($id_usuario) {
+    //     try {
+    //         // Instanciar la conexión
+    //         $conexion = new connexionDB();
+    //         $conecDB = $conexion->conecDB();
 
-            // Preparar y ejecutar consulta
-            $consulta = $conecDB->prepare("SELECT * FROM Usuario WHERE id = ?");
-            $consulta->execute([$id_usuario]);
+    //         // Preparar y ejecutar consulta
+    //         $consulta = $conecDB->prepare("SELECT * FROM Usuario WHERE id = ?");
+    //         $consulta->execute([$id_usuario]);
 
-            // Obtener los datos
-            $datos = $consulta->fetch(PDO::FETCH_ASSOC);
+    //         // Obtener los datos
+    //         $datos = $consulta->fetch(PDO::FETCH_ASSOC);
 
-            // Cerrar conexión
-            $conecDB = null;
+    //         // Cerrar conexión
+    //         $conecDB = null;
 
-            return $datos;
-        } catch (Exception $e) {
-            return $e;
-        }
-    }
+    //         return $datos;
+    //     } catch (Exception $e) {
+    //         return $e;
+    //     }
+    // }
 
     // Método para obtener todos los usuarios
     public function obtenerTodosLosUsuarios() {
@@ -177,11 +175,29 @@ public function cambiarEstadoUsuario($id, $nuevoEstado) {
             $conexion = new connexionDB();
             $conecDB = $conexion->conecDB();
 
+            
+
             $consulta = $conecDB->query("
-                SELECT u.*, r.Nombre_Rol,u.Tipo_Identificacion, u.Numero_Identificacion
+                SELECT 
+                u.id,
+                u.Nombres,
+                u.Apellidos,
+                u.Tipo_Identificacion,
+                u.Numero_Identificacion,
+                CONCAT(u.Nombres, ' ', u.Apellidos) AS Nombre_Completo,
+                CONCAT(u.Tipo_Identificacion, ' : ', u.Numero_Identificacion) AS Identificacion,
+                r.Nombre_Rol AS Rol,
+                u.Foto_Perfil,
+                u.Correo_Electronico,
+                CASE 
+                    WHEN u.Estado_usuario = 'A' THEN 'Activo'
+                    WHEN u.Estado_usuario = 'I' THEN 'Inactivo'
+                    ELSE u.Estado_usuario
+                END AS Estado
                 FROM Usuario u
                 LEFT JOIN Rol r ON u.Rol_usuario = r.id
-            ");
+                ORDER BY u.id DESC
+                ");
 
             $resultado = $consulta->fetchAll(PDO::FETCH_ASSOC);
             $conecDB = null;
