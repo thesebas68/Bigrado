@@ -1,4 +1,27 @@
 <!DOCTYPE html>
+<?php
+// Iniciar sesión para manejar variables globales como alertas o mensajes temporales
+session_start();
+// Incluir el modelo que contiene las funciones relacionadas con Programa Curricular
+require_once "../../../Models/Postulaciones/models-Postulaciones.php";
+
+// Instanciar el modelo
+$modelo = new crear_postulaciones();
+// Obtener los programas curriculares registrados
+$programas = $modelo->obtenerPostulaciones(); // Trae todos los programas activos
+
+// Verificar si existen mensajes en sesión y almacenarlos para mostrarlos al usuario
+if (isset($_SESSION['success'])) {
+    $mensaje = $_SESSION['success'];
+    unset($_SESSION['success']);
+}
+if (isset($_SESSION['error'])) {
+    $mensaje = $_SESSION['error'];
+    unset($_SESSION['error']);
+}
+
+?>
+
 <html lang="es">
 <head>
     <meta charset="UTF-8" />
@@ -22,6 +45,25 @@
 
     <!-- CONTENIDO -->
     <main class="flex-1 px-12 py-8">
+        <!-- Mostrar alertas si hay éxito o error -->
+        <?php if (isset($mensajeExito)): ?>
+            <div class="alert alert-success mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" class="stroke-current shrink-0 h-6 w-6" fill="none" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span><?php echo $mensajeExito; ?></span>
+            </div>
+        <?php endif; ?>
+        
+        <?php if (isset($mensajeError)): ?>
+            <div class="alert alert-error mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" class="stroke-current shrink-0 h-6 w-6" fill="none" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span><?php echo $mensajeError; ?></span>
+            </div>
+        <?php endif; ?>
+
         <div class="flex flex-col gap-4">
             <div class="flex justify-between items-center mb-4">
                 <div>
@@ -101,52 +143,36 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td class="font-bold">Ana Torres</td>                            
-                            <td>102020202</td>
-                            <td>Ruhr universität Bochum</td>
-                            <td>Ingeniería Electrónica</td>
-                            <td><label class="label"><span class="badge bg-green-100 text-green-700">Aprobado</span></label></td>
-                            <td>
-                                <div class="flex gap-2">
-                                    <label for="consultar-postulacion" class="btn btn-sm btn-outline btn-success"><i class="fi fi-rr-search"></i></label>
-                                    <label for="editar-postulacion" class="btn btn-sm btn-outline btn-info"><i class="fi fi-rr-pencil"></i></label>
-                                    <label for="aprobar-postulacion" class="btn btn-sm btn-outline btn-warning"><i class="fi fi-rr-stamp"></i></label>
-                                    <label for="eliminar-postulacion" class="btn btn-sm btn-outline btn-error"><i class="fi fi-rr-trash"></i></label>
-                                </div>
-                            </td>
-                        </tr>
-                        <!-- Más filas de ejemplo -->
-                        <tr>
-                            <td class="font-bold">Juan Martinez</td>
-                            <td>10101010101</td>
-                            <td>INSA</td>
-                            <td>Ingeniería Química</td>
-                            <td><label class="label"><span class="badge bg-red-100 text-red-700">Rechazado</span></label></td>
-                            <td>
-                                <div class="flex gap-2">
-                                    <label for="consultar-postulacion" class="btn btn-sm btn-outline btn-success"><i class="fi fi-rr-search"></i></label>
-                                    <label for="editar-postulacion" class="btn btn-sm btn-outline btn-info"><i class="fi fi-rr-pencil"></i></label>
-                                    <label for="aprobar-postulacion" class="btn btn-sm btn-outline btn-warning"><i class="fi fi-rr-stamp"></i></label>
-                                    <label for="eliminar-postulacion" class="btn btn-sm btn-outline btn-error"><i class="fi fi-rr-trash"></i></label>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td class="font-bold">Carlos Acuña</td>
-                            <td>103030303</td>
-                            <td>University of Saskatchewan</td>
-                            <td>Ingeniería civil</td>
-                            <td><label class="label"><span class="badge bg-green-100 text-green-700">Aprobado</span></label></td>
-                            <td>
-                                <div class="flex gap-2">
-                                    <label for="consultar-postulacion" class="btn btn-sm btn-outline btn-success"><i class="fi fi-rr-search"></i></label>
-                                    <label for="editar-postulacion" class="btn btn-sm btn-outline btn-info"><i class="fi fi-rr-pencil"></i></label>
-                                    <label for="aprobar-postulacion" class="btn btn-sm btn-outline btn-warning"><i class="fi fi-rr-stamp"></i></label>
-                                    <label for="eliminar-postulacion" class="btn btn-sm btn-outline btn-error"><i class="fi fi-rr-trash"></i></label>
-                                </div>
-                            </td>
-                        </tr>
+                        <!-- Mostrar las postulaciones filtradas o todas -->
+                        <?php
+                            $datosPostulaciones = $modelo->obtenerPostulaciones(); // Trae todas las postulaciones
+
+                            if (is_array($datosPostulaciones) && count($datosPostulaciones) > 0): // Verifica si hay postulaciones para mostrar
+                                foreach ($datosPostulaciones as $postulacion):
+                        ?>
+                                <tr>
+                                    <td class="text-center"><?= htmlspecialchars($postulacion['Estudiante_Postulacion']) ?></td>
+                                    <td class="text-center"><?= htmlspecialchars($postulacion['Identificacion_Postulacion']) ?></td>
+                                    <td class="text-center"><?= htmlspecialchars($postulacion['Convocatoria_Postulacion']) ?></td>
+                                    <td class="text-center"><?= htmlspecialchars($postulacion['Programa_Curricular_Postulacion']) ?></td>
+                                    <td class="text-center"><?= htmlspecialchars($postulacion['Estado_Postulacion']) ?></td>
+                                    <td class="text-center">
+                                        <div class="flex justify-center gap-2">
+                                            <button class="btn btn-xs btn-primary"><i class="fi fi-rr-edit"></i></button>
+                                            <button class="btn btn-xs btn-error"><i class="fi fi-rr-trash"></i></button>
+                                        </div>
+                                    </td>
+                                </tr>
+                        <?php
+                                endforeach;
+                                // Si estás usando $_SESSION['resultados_filtrados'] para las postulaciones, puedes limpiarlo aquí también
+                                // unset($_SESSION['resultados_filtrados']);
+                            else:
+                        ?>
+                                <tr>
+                                    <td colspan="6" class="text-center py-4">No hay postulaciones registradas</td>
+                                </tr>
+                        <?php endif; ?>
                     </tbody>
                 </table>
             </div>
@@ -174,7 +200,7 @@
         <h3 class="font-bold text-lg mb-4">Crear nueva postulación</h3>
         <!-- Formulario de registro -->
         <div class="py-4">
-            <form class="space-y-4" method="POST" action="">
+            <form class="space-y-4" method="POST" action="../../../Controllers/Admin/Postulaciones/contr-postulaciones-Reg.php">
                 <div>
                     <h2>Buscar estudiante</h2>
                     <p class="text-sm text-gray-500 mb-3">Puedes buscar al estudiante por nombre o número de identificación.</p>
@@ -187,7 +213,7 @@
                             <label class="label"><span class="label-text">Tipo de identificación</span></label>
                             <select class="select select-bordered w-full" name="tipo_id" required>
                                 <option value="" disabled selected>Selecciona una opción</option>
-                                <option value="CC">Cédula</option>
+                                <option value="CC">Cédula de ciudadanía</option>
                                 <option value="TI">Tarjeta de identidad</option>
                                 <option value="CE">Cédula extranjera</option>
                             </select>
@@ -298,11 +324,11 @@
                         <label class="label"><span class="label-text">Programa curricular</span></label>
                         <input type="text" class="input input-bordered w-full" name="programa" required />
                     </div>
-                    <div class="form-control mb-2">
+                    <!-- <div class="form-control mb-2">
                         <label class="label"><span class="label-text">Documentos para la postulación</span></label>
                         <input type="file" class="file-input file-input-sm" name="documentos_postulacion" required/>
                     </div>
-                </div>
+                </div> -->
 
                 <!-- Botones del modal -->
                 <div class="flex justify-end gap-2 mt-6">
@@ -475,191 +501,226 @@
     </div>
 </div>
 
-<!-- Modal para editar postulació -->
-<input type="checkbox" id="editar-postulacion" class="modal-toggle"/>
-<div class="modal">
-    <div class="modal-box max-w-xl max-h-[85vh] overflow-y-auto">
-        <h3 class="font-bold text-lg mb-4">Editar postulación</h3>
-        <!-- Formulario de registro -->
-        <div class="py-4">
-            <form class="space-y-4" method="POST" action="">
-                <div>
-                    <h2>Buscar estudiante</h2>
-                    <p class="text-sm text-gray-500 mb-3">Puedes buscar al estudiante por nombre o número de identificación.</p>
-                    <div class="form-control mb-2">
-                        <label class="label"><span class="label-text">Nombre</span></label>
-                        <input type="text" class="input input-bordered w-full" name="nombre" required /> <!-- Al escribir, ya sea el nombre o el apellido del estudiante, debería buscarme coincidencias y traer la información que el estudiante ingresó al momento del registro -->
-                    </div>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-2">
-                        <div class="form-control">
-                            <label class="label"><span class="label-text">Tipo de identificación</span></label>
-                            <select class="select select-bordered w-full" name="tipo_id" required>
-                                <option value="" disabled selected>Selecciona una opción</option>
-                                <option value="CC">Cédula</option>
-                                <option value="TI">Tarjeta de identidad</option>
-                                <option value="CE">Cédula extranjera</option>
-                            </select>
+<!-- Modal para editar postulación -->
+<?php if (is_array($postulacionParaEditar) && count($postulacionParaEditar) > 0): ?>
+    <?php foreach ($postulacionParaEditar as $postulacion): ?>
+        <input type="checkbox" id="editar-postulacion-<?php echo $postulacion['id_Postulacion'] ?? ''; ?>" class="modal-toggle" />
+        <div class="modal">
+            <div class="modal-box max-w-xl max-h-[85vh] overflow-y-auto">
+                <h3 class="font-bold text-lg mb-4">Editar postulación</h3>
+                <div class="py-4">
+                    <form class="space-y-4" method="POST" action="../../../Controllers/Admin/Postulaciones/contr-Postulaciones-Editar.php" enctype="multipart/form-data">
+                        <input type="hidden" name="id_Postulacion" value="<?php echo $postulacion['id_Postulacion'] ?? ''; ?>" />
+
+                        <!-- Buscar estudiante -->
+                        <div>
+                            <h2>Buscar estudiante</h2>
+                            <p class="text-sm text-gray-500 mb-3">Puedes buscar al estudiante por nombre o número de identificación.</p>
+                            <div class="form-control mb-2">
+                                <label class="label"><span class="label-text">Nombre</span></label>
+                                <input type="text" class="input input-bordered w-full" name="nombre" value="<?php echo htmlspecialchars($postulacion['Estudiante_postulacion'] ?? ''); ?>" required />
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-2">
+                                <div class="form-control">
+                                    <label class="label"><span class="label-text">Tipo de identificación</span></label>
+                                    <select class="select select-bordered w-full" name="tipo_id" required>
+                                        <option value="" disabled>Selecciona una opción</option>
+                                        <option value="Cedula de ciudadania" <?php echo ($postulacion['tipo_id'] ?? '') == 'Cedula de ciudadania' ? 'selected' : ''; ?>>Cédula de ciudadanía</option>
+                                        <option value="Tarjeta de identidad" <?php echo ($postulacion['tipo_id'] ?? '') == 'Tarjeta de identidad' ? 'selected' : ''; ?>>Tarjeta de identidad</option>
+                                        <option value="Cedula extranjera" <?php echo ($postulacion['tipo_id'] ?? '') == 'Cedula extranjera' ? 'selected' : ''; ?>>Cédula extranjera</option>
+                                    </select>
+                                </div>
+                                <div class="form-control">
+                                    <label class="label"><span class="label-text">Número de identificación</span></label>
+                                    <input type="text" class="input input-bordered w-full" name="numero_id" value="<?php echo htmlspecialchars($postulacion['numero_id'] ?? ''); ?>" required />
+                                </div>
+                            </div>
                         </div>
-                        <div class="form-control">
-                            <label class="label"><span class="label-text">Número de identificación</span></label>
-                            <input type="text" class="input input-bordered w-full" name="numero_id" required /> <!-- Al escribir el número de identificación, debería buscarme coincidencias y traer la información que el estudiante ingresó al momento del registro -->
+
+                        <hr class="border-base-300" />
+
+                        <!-- Información del estudiante -->
+                        <div>
+                            <h2 class="mb-3">Información del estudiante</h2>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-2">
+                                <div class="form-control">
+                                    <label class="label"><span class="label-text">Fecha de nacimiento</span></label>
+                                    <input type="date" class="input input-bordered w-full" name="fecha_nac" value="<?php echo htmlspecialchars($postulacion['fecha_nac'] ?? ''); ?>" required />
+                                </div>
+                                <div class="form-control">
+                                    <label class="label"><span class="label-text">Lugar de nacimiento</span></label>
+                                    <input type="text" class="input input-bordered w-full" name="lugar_nac" value="<?php echo htmlspecialchars($postulacion['lugar_nac'] ?? ''); ?>" required />
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-2">
+                                <div class="form-control">
+                                    <label class="label"><span class="label-text">Género</span></label>
+                                    <select class="select select-bordered w-full" name="genero" required>
+                                        <option value="" disabled>Selecciona</option>
+                                        <option value="Masculino" <?php echo ($postulacion['genero'] ?? '') == 'Masculino' ? 'selected' : ''; ?>>Masculino</option>
+                                        <option value="Femenino" <?php echo ($postulacion['genero'] ?? '') == 'Femenino' ? 'selected' : ''; ?>>Femenino</option>
+                                        <option value="Otro" <?php echo ($postulacion['genero'] ?? '') == 'Otro' ? 'selected' : ''; ?>>Otro</option>
+                                    </select>
+                                </div>
+                                <div class="form-control">
+                                    <label class="label"><span class="label-text">Nacionalidad</span></label>
+                                    <input type="text" class="input input-bordered w-full" name="nacionalidad" value="<?php echo htmlspecialchars($postulacion['nacionalidad'] ?? ''); ?>" required />
+                                </div>
+                            </div>
                         </div>
-                    </div>
+
+                        <hr class="border-base-300" />
+
+                        <!-- Información de contacto -->
+                        <div>
+                            <h2 class="mb-3 mt-3">Información de contacto</h2>
+                            <div class="form-control mb-2">
+                                <label class="label"><span class="label-text">Dirección</span></label>
+                                <input type="text" class="input input-bordered w-full" name="direccion" value="<?php echo htmlspecialchars($postulacion['direccion'] ?? ''); ?>" required />
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-2">
+                                <div class="form-control">
+                                    <label class="label"><span class="label-text">Ciudad</span></label>
+                                    <input type="text" class="input input-bordered w-full" name="ciudad" value="<?php echo htmlspecialchars($postulacion['ciudad'] ?? ''); ?>" required />
+                                </div>
+                                <div class="form-control">
+                                    <label class="label"><span class="label-text">Departamento</span></label>
+                                    <input type="text" class="input input-bordered w-full" name="departamento" value="<?php echo htmlspecialchars($postulacion['departamento'] ?? ''); ?>" required />
+                                </div>
+                            </div>
+                            <div class="form-control mb-2">
+                                <label class="label"><span class="label-text">Correo electrónico</span></label>
+                                <input type="email" class="input input-bordered w-full" name="correo" value="<?php echo htmlspecialchars($postulacion['correo'] ?? ''); ?>" required />
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-2">
+                                <div class="form-control">
+                                    <label class="label"><span class="label-text">Teléfono</span></label>
+                                    <input type="text" class="input input-bordered w-full" name="telefono" value="<?php echo htmlspecialchars($postulacion['telefono'] ?? ''); ?>" required />
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr class="border-base-300" />
+
+                        <!-- Contacto de emergencia -->
+                        <div>
+                            <h2 class="mb-3 mt-3">Contacto de emergencia</h2>
+                            <div class="form-control mb-2">
+                                <label class="label"><span class="label-text">Nombre</span></label>
+                                <input type="text" class="input input-bordered w-full" name="nombre_emergencia" value="<?php echo htmlspecialchars($postulacion['nombre_emergencia'] ?? ''); ?>" />
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-2">
+                                <div class="form-control">
+                                    <label class="label"><span class="label-text">Parentesco</span></label>
+                                    <input type="text" class="input input-bordered w-full" name="parentesco" value="<?php echo htmlspecialchars($postulacion['parentesco'] ?? ''); ?>" />
+                                </div>
+                                <div class="form-control">
+                                    <label class="label"><span class="label-text">Teléfono</span></label>
+                                    <input type="text" class="input input-bordered w-full" name="telefono_emergencia" value="<?php echo htmlspecialchars($postulacion['telefono_emergencia'] ?? ''); ?>" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr class="border-base-300" />
+
+                        <!-- Convocatoria -->
+                        <div>
+                            <h2 class="mb-3 mt-3">Convocatoria / convenio</h2>
+                            <div class="form-control mb-2">
+                                <label class="label"><span class="label-text">Nombre de la convocatoria / convenio</span></label>
+                                <input type="text" class="input input-bordered w-full" name="convocatoria" value="<?php echo htmlspecialchars($postulacion['convocatoria'] ?? ''); ?>" required />
+                            </div>
+                            <div class="form-control mb-2">
+                                <label class="label"><span class="label-text">Programa curricular</span></label>
+                                <input type="text" class="input input-bordered w-full" name="programa" value="<?php echo htmlspecialchars($postulacion['programa'] ?? ''); ?>" required />
+                            </div>
+                            <div class="form-control mb-2">
+                                <label class="label"><span class="label-text">Documentos para la postulación</span></label>
+                                <input type="file" class="file-input file-input-sm" name="documentos_postulacion" />
+                            </div>
+                        </div>
+
+                        <!-- Botones -->
+                        <div class="flex justify-end gap-2 mt-6">
+                            <label for="editar-postulacion-<?php echo $postulacion['id_Postulacion'] ?? ''; ?>" class="btn">Cancelar</label>
+                            <button type="submit" class="btn btn-primary">Editar postulación</button>
+                        </div>
+                    </form>
                 </div>
+            </div>
+        </div>
 
-                <hr class="border-base-300">
-                <!-- Cuando buscamos y seleccionamos al estudiante, ya sea por su nombre, apellido o número de identificación, todos los demás campos del formulario deberían completarse 
-                con la información del estudiante, si el campo está vacío porque el estudiante lo omitió al momento del registro, entonces debe permitir completar la información -->
-                <div>
-                    <h2 class="mb-3">Información del estudiante</h2>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-2">
-                        <div class="form-control">
-                            <label class="label"><span class="label-text">Fecha de nacimiento</span></label>
-                            <input type="date" class="input input-bordered w-full" name="fecha_nac" required />
-                        </div>
-                        <div class="form-control">
-                            <label class="label"><span class="label-text">Lugar de nacimiento</span></label>
-                            <input type="text" class="input input-bordered w-full" name="lugar_nac" required />
-                        </div>
+
+<!-- Modal para aprobar/rechazar postulación -->
+        <input type="checkbox" id="aprobar-postulacion-<?php echo $postulacion['id_Postulacion'] ?? ''; ?>" class="modal-toggle"/>
+        <div class="modal">
+            <div class="modal-box rounded-xl">
+                <h3 class="font-bold text-lg mb-4">Aprobar o rechazar postulación</h3>
+                <form method="POST" action="../../../Controllers/Admin/Postulaciones/contr-postulaciones-Estado.php">
+                    <input type="hidden" name="id_Postulacion" value="<?php echo $postulacion['id_Postulacion'] ?? ''; ?>">
+                    <div class="py-4">
+                        <p>¿Confirmas aprobar o rechazar esta postulación?</p>
+                        <p class="text-sm text-warning mt-2">Añade tus comentarios para notificar al estudiante junto con la decisión.</p>
                     </div>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-2">
-                        <div class="form-control">
-                            <label class="label"><span class="label-text">Género</span></label>
-                            <select class="select select-bordered w-full" name="crear_genero" required>
-                                <option value="" disabled selected>Selecciona</option>
-                                <option value="Masculino">Masculino</option>
-                                <option value="Femenino">Femenino</option>
-                                <option value="Otro">Otro</option>
-                            </select>
-                        </div>
-                        <div class="form-control">
-                            <label class="label"><span class="label-text">Nacionalidad</span></label>
-                            <input type="text" class="input input-bordered w-full" name="nacionalidad" required />
-                        </div>
+                    <div class="form-control mb-2">
+                        <label class="label"><span class="label-text">Observaciones y comentarios</span></label>
+                        <textarea class="textarea w-full" name="observaciones" required></textarea>
                     </div>
+                    <div class="flex justify-end gap-2 mt-4">
+                        <button type="submit" name="accion" value="rechazar" class="btn btn-warning">Rechazar</button>
+                        <button type="submit" name="accion" value="aprobar" class="btn btn-success">Aprobar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+<!-- Modal para eliminar postulación -->
+        <input type="checkbox" id="eliminar-postulacion-<?php echo $postulacion['id_Postulacion'] ?? ''; ?>" class="modal-toggle"/>
+        <div class="modal">
+            <div class="modal-box rounded-xl">
+                <h3 class="font-bold text-lg mb-4">Eliminar postulación</h3>
+                <div class="py-4">
+                    <p>¿Deseas eliminar permanentemente esta postulación?</p>
+                    <p class="text-sm text-error mt-2">Esta acción no se puede deshacer y todos los datos de la postulación serán eliminados.</p>
                 </div>
-
-                <hr class="border-base-300">
-
-                <!-- Información de contacto -->
-                <div>
-                    <h2 class="mb-3 mt-3">Información de contacto</h2>
-                    <div class="form-control mb-2">
-                        <label class="label"><span class="label-text">Dirección</span></label>
-                        <input type="text" class="input input-bordered w-full" name="direccion" required/>
+                <form method="POST" action="../../../Controllers/Admin/Postulaciones/contr-postulaciones-Elim.php">
+                    <input type="hidden" name="id" value="<?php echo $postulacion['id_Postulacion'] ?? ''; ?>">
+                    <div class="flex justify-end gap-2 mt-4">
+                        <label for="eliminar-postulacion-<?php echo $postulacion['id_Postulacion'] ?? ''; ?>" class="btn">Cancelar</label>
+                        <button type="submit" class="btn btn-error">Eliminar postulación</button>
                     </div>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-2">                        
-                        <div class="form-control">
-                            <label class="label"><span class="label-text">Ciudad</span></label>
-                            <input type="text" class="input input-bordered w-full" name="ciudad" required/>
-                        </div>
-                        <div class="form-control">
-                            <label class="label"><span class="label-text">Departamento</span></label>
-                            <input type="text" class="input input-bordered w-full" name="departamento" required/>
-                        </div>
-                    </div>
-                    <div class="form-control mb-2">
-                        <label class="label"><span class="label-text">Correo electrónico</span></label>
-                        <input type="email" class="input input-bordered w-full" name="correo" required/>
-                    </div>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-2">
-                        <div class="form-control">
-                            <label class="label"><span class="label-text">Teléfono</span></label>
-                            <input type="text" class="input input-bordered w-full" name="telefono" required/>
-                        </div>                        
-                    </div>
-                </div>   
-                
-                <hr class="border-base-300">
-
-                <!-- Contacto de emergencia -->
-                <div>
-                    <h2 class="mb-3 mt-3">Contacto de emergencia</h2>
-                    <div class="form-control mb-2">
-                        <label class="label"><span class="label-text">Nombre</span></label>
-                        <input type="text" class="input input-bordered w-full" name="nombre_emergencia" />
-                    </div>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-2">                        
-                        <div class="form-control">
-                            <label class="label"><span class="label-text">Parentesco</span></label>
-                            <input type="text" class="input input-bordered w-full" name="parentesco" />
-                        </div>
-                        <div class="form-control">
-                            <label class="label"><span class="label-text">Teléfono</span></label>
-                            <input type="text" class="input input-bordered w-full" name="telefono_emergencia" />
-                        </div>
-                    </div>
-                </div>
-
-                <hr class="border-base-300">
-
-                <div>
-                    <h2 class="mb-3 mt-3">Convocatoria / convenio</h2>
-                    <div class="form-control mb-2">
-                        <label class="label"><span class="label-text">Nombre de la convocatoria / convenio</span></label>
-                        <input type="text" class="input input-bordered w-full" name="convocatoria" required />
-                    </div>
-                    <!-- Al buscar por convocatoria o convenio, debería buscarme coincidencias y traer el programa o los programas curriculares relacionados.
-                    Si solo hay un programa relacionado, se debe seleccionar automáticamente y el campo se convierte en disable readonly. 
-                    Si el convenio cubre varios programas curriculares, debe mostrar un select para elegir el que corresponda. -->
-                    <div class="form-control mb-2">
-                        <label class="label"><span class="label-text">Programa curricular</span></label>
-                        <input type="text" class="input input-bordered w-full" name="programa" required />
-                    </div>
-                    <div class="form-control mb-2">
-                        <label class="label"><span class="label-text">Documentos para la postulación</span></label>
-                        <input type="file" class="file-input file-input-sm" name="documentos_postulacion" required/>
-                    </div>
-                </div>
-
-                <!-- Botones del modal -->
-                <div class="flex justify-end gap-2 mt-6">
-                    <label for="editar-postulacion" class="btn">Cancelar</label>
-                    <button type="submit" class="btn btn-primary">Editar postulación</button>
-                </div>
-            </form>
+                </form>
+            </div>
         </div>
-    </div>
-</div>
-
-<!-- Modal para aprobar/rechazar postulacion -->
-<input type="checkbox" id="aprobar-postulacion" class="modal-toggle"/>
-<div class="modal">
-    <div class="modal-box rounded-xl">
-        <h3 class="font-bold text-lg mb-4">Aprobar o rechazar postulación</h3>
-        <div class="py-4">
-            <p>¿Confirmas aprobar o rechazar esta postulación?</p>
-            <p class="text-sm text-warning mt-2">Añade tus comentarios para notificar al estudiante junto con la decisión.</p>
-        </div>
-        <div class="form-control mb-2">
-            <label class="label"><span class="label-text">Observaciones y comentarios</span></label>
-            <textarea class="textarea w-full" name="observaciones" required></textarea>
-        </div>
-        <div class="flex justify-end gap-2 mt-4">
-            <button type="submit" class="btn btn-warning">Rechazar</button>
-            <button type="submit" class="btn btn-warning">Aprobar</button>
-        </div>
-    </div>
-</div>
-
-<!-- Modal para eliminar postulacion -->
-<input type="checkbox" id="eliminar-postulacion" class="modal-toggle"/>
-<div class="modal">
-    <div class="modal-box rounded-xl">
-        <h3 class="font-bold text-lg mb-4">Eliminar postulación</h3>
-        <div class="py-4">
-            <p>¿Deseas eliminar permanentemente esta postulación?</p>
-            <p class="text-sm text-error mt-2">Esta acción no se puede deshacer y todos los datos de la postulación serán eliminados.</p>
-        </div>
-        <div class="flex justify-end gap-2 mt-4">
-            <label for="eliminar-postulacion" class="btn">Cancelar</label>
-            <button type="submit" class="btn btn-error">Eliminar postulación</button>
-        </div>
-    </div>
-</div>
-
+    <?php endforeach; ?>
+<?php endif; ?>
 
 <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 <script src="../../Js/filtrobusqueda.js"></script>
+<!-- SweetAlert2 CDN -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<!-- Mostrar alertas flotantes con SweetAlert si hay mensajes en sesión -->
+<?php if (isset($_SESSION['alerta'])): ?>
+<script>
+    const Toast = Swal.mixin({
+        toast: true,
+        position: 'top-end',
+        showConfirmButton: false,
+        timer: 2000,
+        timerProgressBar: true,
+        background: '#ffffff',
+        didOpen: (toast) => {
+            toast.addEventListener('mouseenter', Swal.stopTimer)
+            toast.addEventListener('mouseleave', Swal.resumeTimer)
+        }
+    });
+
+    Toast.fire({
+        icon: '<?= $_SESSION['alerta']['tipo'] ?>',    // success, error, warning, etc.
+        title: '<?= $_SESSION['alerta']['mensaje'] ?>' // Solo mostramos el mensaje como título
+    });
+</script>
+<?php unset($_SESSION['alerta']); endif; ?>
 </body>
 </html>

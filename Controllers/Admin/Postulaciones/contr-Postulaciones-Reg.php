@@ -10,7 +10,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
         'titulo' => 'Método no permitido',
         'mensaje' => 'No se permite el acceso directo a este recurso.'
     ];
-    header("Location: ../../../Views/Page/Admin/postulacion.php");
+    header("Location: ../../../Views/Page/Admin/postulaciones.php");
     exit();
 }
 
@@ -100,7 +100,7 @@ try {
 }
 
 // Redireccionar a la vista
-header("Location: ../../../Views/Page/Admin/postulacion.php");
+header("Location: ../../../Views/Page/Admin/postulaciones.php");
 exit();
 
 ob_end_flush();
