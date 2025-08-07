@@ -502,7 +502,7 @@ if (isset($_SESSION['error'])) {
 </div>
 
 <!-- Modal para editar postulación -->
-<?php if (is_array($postulacionParaEditar) && count($postulacionParaEditar) > 0): ?>
+<?php if (isset($postulacionParaEditar) && is_array($postulacionParaEditar) && count($postulacionParaEditar) > 0): ?>
     <?php foreach ($postulacionParaEditar as $postulacion): ?>
         <input type="checkbox" id="editar-postulacion-<?php echo $postulacion['id_Postulacion'] ?? ''; ?>" class="modal-toggle" />
         <div class="modal">
