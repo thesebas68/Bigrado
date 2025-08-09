@@ -46,36 +46,72 @@ class crear_postulaciones {
     // Metodo para mostrar postulaciones creadas
     public function mostrar_postulaciones() {
     try {
-        // Conexión a la BD
         $conexion = new connexionDB();
         $conecDB = $conexion->conecDB();
 
-        // Consulta SQL con JOIN para traer la información completa
         $sql = "
             SELECT 
-                u.Nombres AS nombre_postulante,
-                u.Numero_Identificacion,
-                c.Nombre_Convenio,
-                p.Nombre_Programa
+                u.Nombres AS Estudiante,
+                u.Numero_Identificacion AS Identificacion,
+                c.Nombre_Convenio AS Convocatoria,
+                p.Nombre_Programa AS Programa_Curricular,
+                i.Estado
             FROM Inscripcion i
-            INNER JOIN Usuario u 
-                ON i.id_Usuario = u.id
-            INNER JOIN Universidad_Convenio c 
-                ON i.id_Universidad_Convenio = c.id
-            INNER JOIN Programa_Curricular p 
-                ON i.id_Programa_Curricular = p.id
+            LEFT JOIN Usuario u 
+                ON i.id_Usuario = u.id_Usuario
+            LEFT JOIN Universidad_Convenio c 
+                ON i.id_Universidad_Convenio = c.id_Universidad_Convenio
+            LEFT JOIN Programa_Curricular p 
+                ON i.id_Programa_Curricular = p.id_Programa_Curricular
             ORDER BY u.Nombres ASC
         ";
 
         $stmt = $conecDB->query($sql);
-
-        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        $resultado = $stmt->fetchAll(PDO::FETCH_ASSOC);
+        $conecDB = null;
+        return $resultado;
 
     } catch (PDOException $e) {
         error_log("Error al mostrar postulaciones: " . $e->getMessage());
         return [];
     }
 }
+
+public function mostrar_postulaciones_por_usuario($id_usuario) {
+    try {
+        $conexion = new connexionDB();
+        $conecDB = $conexion->conecDB();
+
+        $sql = "
+            SELECT 
+                u.Nombres AS Estudiante,
+                u.Numero_Identificacion AS Identificacion,
+                c.Nombre_Convenio AS Convocatoria,
+                p.Nombre_Programa AS Programa_Curricular,
+                i.Estado
+            FROM Inscripcion i
+            LEFT JOIN Usuario u 
+                ON i.id_Usuario = u.id_Usuario
+            LEFT JOIN Universidad_Convenio c 
+                ON i.id_Universidad_Convenio = c.id_Universidad_Convenio
+            LEFT JOIN Programa_Curricular p 
+                ON i.id_Programa_Curricular = p.id_Programa_Curricular
+            WHERE i.id_Usuario = :id_usuario
+            ORDER BY u.Nombres ASC
+        ";
+        $stmt = $conecDB->prepare($sql);
+        $stmt->bindParam(':id_usuario', $id_usuario, PDO::PARAM_INT);
+        $stmt->execute();
+        $resultado = $stmt->fetchAll(PDO::FETCH_ASSOC);
+        $conecDB = null;
+        return $resultado;
+
+    } catch (PDOException $e) {
+        error_log("Error al mostrar postulaciones por usuario: " . $e->getMessage());
+        return [];
+    }
+}
+
 
 
 

@@ -9,17 +9,6 @@ require_once "../../../Models/Postulaciones/models-Postulaciones.php";
 $modelo = new crear_postulaciones();
 // Obtener los programas curriculares registrados
 $programas = $modelo->mostrar_postulaciones(); // Trae todos los programas activos
-
-// Verificar si existen mensajes en sesión y almacenarlos para mostrarlos al usuario
-if (isset($_SESSION['success'])) {
-    $mensaje = $_SESSION['success'];
-    unset($_SESSION['success']);
-}
-if (isset($_SESSION['error'])) {
-    $mensaje = $_SESSION['error'];
-    unset($_SESSION['error']);
-}
-
 ?>
 
 <html lang="es">
@@ -143,43 +132,37 @@ if (isset($_SESSION['error'])) {
                         </tr>
                     </thead>
                     <tbody>
-                        <!-- Mostrar las postulaciones filtradas o todas -->
-                        <?php
-                            $datosPostulaciones = $modelo->mostrar_postulaciones(); // Trae todas las postulaciones
+                     <!-- Mostrar las postulaciones -->
+<?php if (!empty($listaPostulaciones)): ?>
+    <?php foreach ($listaPostulaciones as $u): ?>
+        <tr>
+            <td><?= htmlspecialchars($u['Estudiante']) ?></td>
+            <td><?= htmlspecialchars($u['Identificacion']) ?></td>
+            <td><?= htmlspecialchars($u['Convocatoria']) ?></td>
+            <td><?= htmlspecialchars($u['Programa']) ?></td>
+            <td>
+                <span class="badge <?= $u['Estado'] == 'Aprobado' ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700' ?> border-0">
+                    <?= htmlspecialchars($u['Estado']) ?>
+                </span>
+            </td>
+            <td>
+                <div class="flex gap-2">
+                    <button type="button" class="btn btn-sm btn-outline btn-success">
+                        <i class="fi fi-rr-edit"></i>
+                    </button>
+                    <button type="button" class="btn btn-sm btn-outline btn-error">
+                        <i class="fi fi-rr-trash"></i>
+                    </button>
+                </div>
+            </td>
+        </tr>
+    <?php endforeach; ?>
+<?php else: ?>
+    <tr>
+        <td colspan="6" class="text-center py-4">No hay postulaciones registradas</td>
+    </tr>
+<?php endif; ?>
 
-                            if (is_array($datosPostulaciones) && count($datosPostulaciones) > 0): // Verifica si hay postulaciones para mostrar
-                                foreach ($datosPostulaciones as $postulacion):
-                        ?>
-                                <tr>
-                                    <td class="text-center"><?php echo $postulacion['estudiante']; ?></td>
-                                    <td class="text-center"><?php echo $postulacion['identificacion']; ?></td>
-                                    <td class="text-center"><?php echo $postulacion['convocatoria']; ?></td>
-                                    <td class="text-center"><?php echo $postulacion['programa']; ?></td>
-                                        <?php
-                                            if ($postulacion['estado'] == 'Aprobado'):
-                                                echo '<span class="text-success">Aprobado</span>';
-                                            elseif ($postulacion['estado'] == 'Reprobado'):
-                                                echo '<span class="text-error">Reprobado</span>';
-                                            endif;
-                                        ?>
-                                    </td>
-                                    <td class="text-center">    
-                                        <div class="flex justify-center gap-2">
-                                            <button class="btn btn-xs btn-primary"><i class="fi fi-rr-edit"></i></button>
-                                            <button class="btn btn-xs btn-error"><i class="fi fi-rr-trash"></i></button>
-                                        </div>
-                                    </td>
-                                </tr>
-                        <?php
-                                endforeach;
-                                // Si estás usando $_SESSION['resultados_filtrados'] para las postulaciones, puedes limpiarlo aquí también
-                                // unset($_SESSION['resultados_filtrados']);
-                            else:
-                        ?>
-                                <tr>
-                                    <td colspan="6" class="text-center py-4">No hay postulaciones registradas</td>
-                                </tr>
-                        <?php endif; ?>
                     </tbody>
                 </table>
             </div>
