@@ -31,8 +31,8 @@ try {
     $nombre_emergencia = filter_input(INPUT_POST, 'nombre_emergencia', FILTER_SANITIZE_STRING);
     $parentesco        = filter_input(INPUT_POST, 'parentesco', FILTER_SANITIZE_STRING);
     $telefono_emergencia = filter_input(INPUT_POST, 'telefono_emergencia', FILTER_SANITIZE_STRING);
-    $convocatoria      = filter_input(INPUT_POST, 'convocatoria', FILTER_SANITIZE_STRING);
-    $programa          = filter_input(INPUT_POST, 'programa', FILTER_SANITIZE_STRING);
+    $id_Universidad_Convenio  = filter_input(INPUT_POST, 'id_Universidad_Convenio', FILTER_SANITIZE_STRING);
+    $id_Programa_Curricular = filter_input(INPUT_POST, 'id_Programa_Curricular', FILTER_SANITIZE_STRING);
 
     // Validar que el correo sea válido
     if (!$correo) {
@@ -44,7 +44,7 @@ try {
         empty($nombre) || empty($tipo_id) || empty($numero_id) || empty($fecha_nac) ||
         empty($lugar_nac) || empty($genero) || empty($nacionalidad) || empty($direccion) ||
         empty($ciudad) || empty($departamento) || empty($correo) || empty($telefono) ||
-        empty($convocatoria) || empty($programa)
+        empty($id_Universidad_Convenio) || empty($id_Programa_Curricular)
     ) {
         throw new Exception('Todos los campos obligatorios deben estar completos.');
     }
@@ -74,8 +74,8 @@ try {
         $nombre_emergencia,
         $parentesco,
         $telefono_emergencia,
-        $convocatoria,
-        $programa
+        $id_Universidad_Convenio,
+        $id_Programa_Curricular
     );
 
     // Evaluar resultado

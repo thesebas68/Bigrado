@@ -8,7 +8,7 @@ require_once "../../../Models/Postulaciones/models-Postulaciones.php";
 // Instanciar el modelo
 $modelo = new crear_postulaciones();
 // Obtener los programas curriculares registrados
-$programas = $modelo->obtenerPostulaciones(); // Trae todos los programas activos
+$programas = $modelo->mostrar_postulaciones(); // Trae todos los programas activos
 
 // Verificar si existen mensajes en sesión y almacenarlos para mostrarlos al usuario
 if (isset($_SESSION['success'])) {
@@ -145,18 +145,25 @@ if (isset($_SESSION['error'])) {
                     <tbody>
                         <!-- Mostrar las postulaciones filtradas o todas -->
                         <?php
-                            $datosPostulaciones = $modelo->obtenerPostulaciones(); // Trae todas las postulaciones
+                            $datosPostulaciones = $modelo->mostrar_postulaciones(); // Trae todas las postulaciones
 
                             if (is_array($datosPostulaciones) && count($datosPostulaciones) > 0): // Verifica si hay postulaciones para mostrar
                                 foreach ($datosPostulaciones as $postulacion):
                         ?>
                                 <tr>
-                                    <td class="text-center"><?= htmlspecialchars($postulacion['Estudiante_Postulacion']) ?></td>
-                                    <td class="text-center"><?= htmlspecialchars($postulacion['Identificacion_Postulacion']) ?></td>
-                                    <td class="text-center"><?= htmlspecialchars($postulacion['Convocatoria_Postulacion']) ?></td>
-                                    <td class="text-center"><?= htmlspecialchars($postulacion['Programa_Curricular_Postulacion']) ?></td>
-                                    <td class="text-center"><?= htmlspecialchars($postulacion['Estado_Postulacion']) ?></td>
-                                    <td class="text-center">
+                                    <td class="text-center"><?php echo $postulacion['estudiante']; ?></td>
+                                    <td class="text-center"><?php echo $postulacion['identificacion']; ?></td>
+                                    <td class="text-center"><?php echo $postulacion['convocatoria']; ?></td>
+                                    <td class="text-center"><?php echo $postulacion['programa']; ?></td>
+                                        <?php
+                                            if ($postulacion['estado'] == 'Aprobado'):
+                                                echo '<span class="text-success">Aprobado</span>';
+                                            elseif ($postulacion['estado'] == 'Reprobado'):
+                                                echo '<span class="text-error">Reprobado</span>';
+                                            endif;
+                                        ?>
+                                    </td>
+                                    <td class="text-center">    
                                         <div class="flex justify-center gap-2">
                                             <button class="btn btn-xs btn-primary"><i class="fi fi-rr-edit"></i></button>
                                             <button class="btn btn-xs btn-error"><i class="fi fi-rr-trash"></i></button>
@@ -315,14 +322,14 @@ if (isset($_SESSION['error'])) {
                     <h2 class="mb-3 mt-3">Convocatoria / convenio</h2>
                     <div class="form-control mb-2">
                         <label class="label"><span class="label-text">Nombre de la convocatoria / convenio</span></label>
-                        <input type="text" class="input input-bordered w-full" name="convocatoria" required />
+                        <input type="text" class="input input-bordered w-full" name="id_Universidad_Convenio" required />
                     </div>
                     <!-- Al buscar por convocatoria o convenio, debería buscarme coincidencias y traer el programa o los programas curriculares relacionados.
                     Si solo hay un programa relacionado, se debe seleccionar automáticamente y el campo se convierte en disable readonly. 
                     Si el convenio cubre varios programas curriculares, debe mostrar un select para elegir el que corresponda. -->
                     <div class="form-control mb-2">
                         <label class="label"><span class="label-text">Programa curricular</span></label>
-                        <input type="text" class="input input-bordered w-full" name="programa" required />
+                        <input type="text" class="input input-bordered w-full" name="id_Programa_Curricular" required />
                     </div>
                     <!-- <div class="form-control mb-2">
                         <label class="label"><span class="label-text">Documentos para la postulación</span></label>
