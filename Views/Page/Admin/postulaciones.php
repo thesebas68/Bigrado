@@ -243,7 +243,7 @@ if (isset($_SESSION['error'])) {
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-2">
                         <div class="form-control">
                             <label class="label"><span class="label-text">Género</span></label>
-                            <select class="select select-bordered w-full" name="crear_genero" required>
+                            <select class="select select-bordered w-full" name="genero" required>
                                 <option value="" disabled selected>Selecciona</option>
                                 <option value="Masculino">Masculino</option>
                                 <option value="Femenino">Femenino</option>

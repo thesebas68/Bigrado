@@ -21,7 +21,7 @@ try {
     $numero_id         = filter_input(INPUT_POST, 'numero_id', FILTER_SANITIZE_STRING);
     $fecha_nac         = filter_input(INPUT_POST, 'fecha_nac', FILTER_SANITIZE_STRING);
     $lugar_nac         = filter_input(INPUT_POST, 'lugar_nac', FILTER_SANITIZE_STRING);
-    $genero            = filter_input(INPUT_POST, 'crear_genero', FILTER_SANITIZE_STRING); // CORREGIDO
+    $genero            = filter_input(INPUT_POST, 'genero', FILTER_SANITIZE_STRING); // CORREGIDO
     $nacionalidad      = filter_input(INPUT_POST, 'nacionalidad', FILTER_SANITIZE_STRING);
     $direccion         = filter_input(INPUT_POST, 'direccion', FILTER_SANITIZE_STRING);
     $ciudad            = filter_input(INPUT_POST, 'ciudad', FILTER_SANITIZE_STRING);
@@ -31,8 +31,8 @@ try {
     $nombre_emergencia = filter_input(INPUT_POST, 'nombre_emergencia', FILTER_SANITIZE_STRING);
     $parentesco        = filter_input(INPUT_POST, 'parentesco', FILTER_SANITIZE_STRING);
     $telefono_emergencia = filter_input(INPUT_POST, 'telefono_emergencia', FILTER_SANITIZE_STRING);
-    $convocatoria      = filter_input(INPUT_POST, 'convocatoria', FILTER_SANITIZE_NUMBER_INT);
-    $programa          = filter_input(INPUT_POST, 'programa', FILTER_SANITIZE_NUMBER_INT);
+    $convocatoria      = filter_input(INPUT_POST, 'convocatoria', FILTER_SANITIZE_STRING);
+    $programa          = filter_input(INPUT_POST, 'programa', FILTER_SANITIZE_STRING);
 
     // Validar que el correo sea válido
     if (!$correo) {
