@@ -51,15 +51,21 @@ class crear_postulaciones {
 
         // Consulta para obtener las postulaciones
         $sql = "
-            SELECT u.Nombres AS Estudiante,
-            u.Numero_Identificacion AS Identificacion,
+            SELECT 
+            u.Nombres AS Estudiante,
+            u.Tipo_Identificacion,
+            u.Numero_Identificacion,
+            CONCAT(u.Tipo_Identificacion, ' : ', u.Numero_Identificacion) AS Identificacion,
             c.Nombre_Convenio AS Convocatoria,
             p.Nombre_Programa_Curricular AS Programa_Curricular,
             i.Estado_Inscripcion
             FROM Inscripcion i
-            LEFT JOIN Usuario u ON i.id = u.id
-            LEFT JOIN Universidad_Convenio c ON i.id_universidad_convenio  = c.id_convenio
-            LEFT JOIN Programa_Curricular p ON i.id_Programa_Curricular = p.id_Programa_Curricular
+            LEFT JOIN Usuario u 
+                ON i.id_usuario = u.id
+            LEFT JOIN Universidad_Convenio c 
+                ON i.id_universidad_convenio = c.id_convenio
+            LEFT JOIN Programa_Curricular p 
+                ON i.id_programa_curricular = p.id_programa_curricular
             ORDER BY u.Nombres ASC;
         ";
 
