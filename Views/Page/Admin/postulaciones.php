@@ -9,6 +9,7 @@ require_once "../../../Models/Postulaciones/models-Postulaciones.php";
 $modelo = new crear_postulaciones();
 // Obtener los programas curriculares registrados
 $programas = $modelo->mostrar_postulaciones(); // Trae todos los programas activos
+
 ?>
 
 <html lang="es">
@@ -133,16 +134,16 @@ $programas = $modelo->mostrar_postulaciones(); // Trae todos los programas activ
                     </thead>
                     <tbody>
                      <!-- Mostrar las postulaciones -->
-<?php if (!empty($listaPostulaciones)): ?>
-    <?php foreach ($listaPostulaciones as $u): ?>
+<?php if (!empty($programas)): ?>
+    <?php foreach ($programas as $u): ?>
         <tr>
             <td><?= htmlspecialchars($u['Estudiante']) ?></td>
             <td><?= htmlspecialchars($u['Identificacion']) ?></td>
             <td><?= htmlspecialchars($u['Convocatoria']) ?></td>
-            <td><?= htmlspecialchars($u['Programa']) ?></td>
+            <td><?= htmlspecialchars($u['Programa_Curricular']) ?></td>
             <td>
-                <span class="badge <?= $u['Estado'] == 'Aprobado' ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700' ?> border-0">
-                    <?= htmlspecialchars($u['Estado']) ?>
+                <span class="badge <?= $u['Estado_Inscripcion'] == 'Aprobado' ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700' ?> border-0">
+                    <?= htmlspecialchars($u['Estado_Inscripcion']) ?>
                 </span>
             </td>
             <td>
