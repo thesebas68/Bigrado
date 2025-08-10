@@ -206,7 +206,7 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
                                             data-nombre="<?= htmlspecialchars($u['Nombre_Completo']) ?>"
                                             data-estado="<?= $u['Estado'] === 'Activo' ? 'Desactivar' : 'Activar' ?>"
                                             title="<?= $u['Estado'] === 'Activo' ? 'Desactivar usuario' : 'Activar usuario' ?>">
-                                            <i class="fi fi-rr-circle"></i>
+                                            <i class="fi fi-rr-ban"></i>
                                         </button>
 
                                         <!-- Botón Eliminar -->

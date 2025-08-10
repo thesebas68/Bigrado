@@ -147,7 +147,19 @@ $programas = $modelo->mostrar_postulaciones(); // Trae todos los programas activ
                 </span>
             </td>
             <td>
-                <div class="flex gap-2">
+                 <div class="flex gap-2">
+                    <button type="button" class="btn btn-sm btn-outline btn-success btn-consultar">
+                        <i class="fi fi-rr-search"></i>
+                    </button>
+                     <div class="flex gap-2">
+                    <button type="button" class="btn btn-sm btn-outline btn-info btn-editar">
+                        <i class="fi fi-rr-pencil"></i> 
+                    </button>
+                     <div class="flex gap-2">
+                    <button type="button" class="btn btn-sm btn-outline btn-warning">
+                        <i class="fi fi-rr-ban"></i>
+                    </button>
+                    <div class="flex gap-2">
                     <button type="button" class="btn btn-sm btn-outline btn-success">
                         <i class="fi fi-rr-edit"></i>
                     </button>
