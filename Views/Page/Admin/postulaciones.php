@@ -147,26 +147,63 @@ $programas = $modelo->mostrar_postulaciones(); // Trae todos los programas activ
                 </span>
             </td>
             <td>
-                 <div class="flex gap-2">
-                    <button type="button" class="btn btn-sm btn-outline btn-success btn-consultar">
-                        <i class="fi fi-rr-search"></i>
-                    </button>
-                     <div class="flex gap-2">
-                    <button type="button" class="btn btn-sm btn-outline btn-info btn-editar">
-                        <i class="fi fi-rr-pencil"></i> 
-                    </button>
-                     <div class="flex gap-2">
-                    <button type="button" class="btn btn-sm btn-outline btn-warning">
-                        <i class="fi fi-rr-ban"></i>
-                    </button>
-                    <div class="flex gap-2">
-                    <button type="button" class="btn btn-sm btn-outline btn-success">
-                        <i class="fi fi-rr-edit"></i>
-                    </button>
-                    <button type="button" class="btn btn-sm btn-outline btn-error">
-                        <i class="fi fi-rr-trash"></i>
-                    </button>
-                </div>
+                 <div class="flex gap-2 overflow-visible items-center">
+    <!-- Botón Consultar -->
+    <div class="tooltip" data-tip="Consultar Postulación">
+        <label for="detalle-usuario" 
+            class="btn btn-sm btn-outline btn-success btn-consultar"
+            data-id="<?= $u['id'] ?>"
+            data-nombre="<?= htmlspecialchars($u['Nombres']) ?>"
+            data-apellido="<?= htmlspecialchars($u['Apellidos']) ?>"
+            data-tipo-identificacion="<?= htmlspecialchars($u['Tipo_Identificacion'] ?? '') ?>"
+            data-numero-identificacion="<?= htmlspecialchars($u['Numero_Identificacion'] ?? '') ?>"
+            data-fecha-nac="<?= htmlspecialchars($u['Fecha_Nacimiento'] ?? '') ?>"
+            data-lugar-nac="<?= htmlspecialchars($u['Lugar_Nacimiento'] ?? '') ?>"
+            data-lugar-genero="<?= htmlspecialchars($u['Genero'] ?? '') ?>"
+            data-nacionalidad="<?= htmlspecialchars($u['Nacionalidad'] ?? '') ?>"
+            data-direccion="<?= htmlspecialchars($u['Direccion'] ?? '') ?>"
+            data-ciudad="<?= htmlspecialchars($u['Ciudad'] ?? '') ?>"
+            data-departamento="<?= htmlspecialchars($u['Departamento'] ?? '') ?>"
+            data-correo="<?= htmlspecialchars($u['Correo_Electronico']) ?>"
+            data-nombre-emergencia="<?= htmlspecialchars($u['Nombre_Emergencia'] ?? '') ?>" 
+            data-parentesco="<?= htmlspecialchars($u['Parentesco_Emergencia'] ?? '') ?>"
+            data-telefono="<?= htmlspecialchars($u['Telefono'] ?? '') ?>"
+            data-universidad-convenio="<?= htmlspecialchars($u['id_Universidad_Convenio'] ?? '') ?>"   
+            data-programa-curricular="<?= htmlspecialchars($u['id_Programa_Curricular'] ?? '') ?>"                  
+            data-documentos="<?= htmlspecialchars($u['Documentos_Postulacion'] ?? '') ?>">
+            <i class="fi fi-rr-search"></i>
+        </label>
+    </div>
+
+    <!-- Botón Editar -->
+    <div class="tooltip" data-tip="Editar registro">
+        <button type="button" class="btn btn-sm btn-outline btn-info btn-editar">
+            <i class="fi fi-rr-pencil"></i> 
+        </button>
+    </div>
+
+    <!-- Botón Desactivar -->
+    <div class="tooltip" data-tip="Desactivar postulación">
+        <button type="button" class="btn btn-sm btn-outline btn-warning">
+            <i class="fi fi-rr-ban"></i>
+        </button>
+    </div>
+
+    <!-- Botón Activar -->
+    <div class="tooltip" data-tip="Confirmar postulación">
+        <button type="button" class="btn btn-sm btn-outline btn-success">
+            <i class="fi fi-rr-edit"></i>
+        </button>
+    </div>
+
+    <!-- Botón Eliminar -->
+    <div class="tooltip" data-tip="Eliminar Postulación">
+        <button type="button" class="btn btn-sm btn-outline btn-error">
+            <i class="fi fi-rr-trash"></i>
+        </button>
+    </div>
+</div>
+
             </td>
         </tr>
     <?php endforeach; ?>
@@ -699,6 +736,7 @@ $programas = $modelo->mostrar_postulaciones(); // Trae todos los programas activ
 <?php endif; ?>
 
 <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<script src="../../Js/Admin-Postulaciones.js"></script>
 <script src="../../Js/filtrobusqueda.js"></script>
 <!-- SweetAlert2 CDN -->
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
