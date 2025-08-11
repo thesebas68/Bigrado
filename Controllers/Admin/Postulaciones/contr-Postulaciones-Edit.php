@@ -22,24 +22,24 @@ function limpiar_cadena($valor) {
 }
 
 // Recuperar y sanitizar datos del formulario
-$id_Postulacion     = filter_input(INPUT_POST, 'id_Postulacion', FILTER_VALIDATE_INT);
-$nombre             = limpiar_cadena($_POST['nombre'] ?? '');
-$tipo_id            = limpiar_cadena($_POST['tipo_id'] ?? '');
-$numero_id          = limpiar_cadena($_POST['numero_id'] ?? '');
-$fecha_nac          = limpiar_cadena($_POST['fecha_nac'] ?? '');
-$lugar_nac          = limpiar_cadena($_POST['lugar_nac'] ?? '');
-$genero             = limpiar_cadena($_POST['genero'] ?? '');
-$nacionalidad       = limpiar_cadena($_POST['nacionalidad'] ?? '');
-$direccion          = limpiar_cadena($_POST['direccion'] ?? '');
-$ciudad             = limpiar_cadena($_POST['ciudad'] ?? '');
-$departamento       = limpiar_cadena($_POST['departamento'] ?? '');
+$id_Usuario         = filter_input(INPUT_POST, 'id_Usuario', FILTER_VALIDATE_INT);
+$nombre             = filter_input(INPUT_POST, 'nombre', FILTER_SANITIZE_STRING);
+$tipo_id            = filter_input(INPUT_POST, 'tipo_id', FILTER_SANITIZE_STRING);
+$numero_id          = filter_input(INPUT_POST, 'numero_id', FILTER_SANITIZE_STRING);
+$fecha_nac          = filter_input(INPUT_POST, 'fecha_nac', FILTER_SANITIZE_STRING);
+$lugar_nac          = filter_input(INPUT_POST, 'lugar_nac', FILTER_SANITIZE_STRING);
+$genero             = filter_input(INPUT_POST, 'genero', FILTER_SANITIZE_STRING);
+$nacionalidad       = filter_input(INPUT_POST, 'nacionalidad', FILTER_SANITIZE_STRING);
+$direccion          = filter_input(INPUT_POST, 'direccion', FILTER_SANITIZE_STRING);
+$ciudad             = filter_input(INPUT_POST, 'ciudad', FILTER_SANITIZE_STRING);
+$departamento       = filter_input(INPUT_POST, 'departamento', FILTER_SANITIZE_STRING);
 $correo             = filter_input(INPUT_POST, 'correo', FILTER_VALIDATE_EMAIL);
-$telefono           = limpiar_cadena($_POST['telefono'] ?? '');
-$nombre_emergencia  = limpiar_cadena($_POST['nombre_emergencia'] ?? '');
-$parentesco         = limpiar_cadena($_POST['parentesco'] ?? '');
-$telefono_emergencia= limpiar_cadena($_POST['telefono_emergencia'] ?? '');
-$convocatoria       = limpiar_cadena($_POST['convocatoria'] ?? '');
-$programa           = limpiar_cadena($_POST['programa'] ?? '');
+$telefono           = filter_input(INPUT_POST, 'telefono', FILTER_SANITIZE_STRING);
+$nombre_emergencia  = filter_input(INPUT_POST, 'nombre_emergencia', FILTER_SANITIZE_STRING);
+$parentesco         = filter_input(INPUT_POST, 'parentesco', FILTER_SANITIZE_STRING);
+$telefono_emergencia= filter_input(INPUT_POST, 'telefono_emergencia', FILTER_SANITIZE_STRING);
+$convocatoria       = filter_input(INPUT_POST, 'convocatoria', FILTER_SANITIZE_STRING);
+$programa           = filter_input(INPUT_POST, 'programa', FILTER_SANITIZE_STRING);
 $usuario_actualizacion = $_SESSION['correo_usuario'] ?? 'sistema@autogenerado';
 
 //  Validar archivo (si se envió)
@@ -60,7 +60,7 @@ if (!empty($_FILES['documentos_postulacion']['name'])) {
 
 //  Verificar campos obligatorios
 if (
-    !$id_Postulacion || empty($nombre) || empty($tipo_id) || empty($numero_id) ||
+    !$id_Usuario || empty($nombre) || empty($tipo_id) || empty($numero_id) ||
     empty($fecha_nac) || empty($lugar_nac) || empty($genero) || empty($nacionalidad) ||
     empty($direccion) || empty($ciudad) || empty($departamento) || !$correo ||
     empty($telefono) || empty($nombre_emergencia) || empty($parentesco) || empty($telefono_emergencia) ||
@@ -80,8 +80,8 @@ try {
     $modelo = new crear_postulaciones();
 
     //  Llamar método para editar la postulación
-    $resultado = $modelo->editar_postulacion(
-        $id_Postulacion,
+    $resultado = $modelo->actualizar_postulacion(
+        $id_Usuario,
         $nombre,
         $tipo_id,
         $numero_id,
