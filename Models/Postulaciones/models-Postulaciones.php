@@ -52,21 +52,22 @@ class crear_postulaciones {
         // Consulta para obtener las postulaciones
         $sql = "
             SELECT 
-            u.Nombres AS Estudiante,
-            u.Tipo_Identificacion,
-            u.Numero_Identificacion,
-            CONCAT(u.Tipo_Identificacion, ' : ', u.Numero_Identificacion) AS Identificacion,
-            c.Nombre_Convenio AS Convocatoria,
-            p.Nombre_Programa_Curricular AS Programa_Curricular,
-            i.Estado_Inscripcion
-            FROM Inscripcion i
-            LEFT JOIN Usuario u 
-                ON i.id_usuario = u.id
-            LEFT JOIN Universidad_Convenio c 
-                ON i.id_universidad_convenio = c.id_convenio
-            LEFT JOIN Programa_Curricular p 
-                ON i.id_programa_curricular = p.id_programa_curricular
-            ORDER BY u.Nombres ASC;
+                u.id AS id_Usuario,
+                    u.Nombres AS Estudiante,
+                    u.Tipo_Identificacion,
+                    u.Numero_Identificacion,
+                    CONCAT(u.Tipo_Identificacion, ' : ', u.Numero_Identificacion) AS Identificacion,
+                    c.Nombre_Convenio AS Convocatoria,
+                    p.Nombre_Programa_Curricular AS Programa_Curricular,
+                    i.Estado_Inscripcion
+                FROM Inscripcion i
+                LEFT JOIN Usuario u 
+                    ON i.id_usuario = u.id
+                LEFT JOIN Universidad_Convenio c 
+                    ON i.id_universidad_convenio = c.id_convenio
+                LEFT JOIN Programa_Curricular p 
+                    ON i.id_programa_curricular = p.id_programa_curricular
+                ORDER BY u.Nombres ASC
         ";
 
         $stmt = $conecDB->query($sql);
@@ -114,35 +115,115 @@ public function mostrar_postulaciones_por_usuario($id_usuario) {
         return [];
     }
 }
-    // Metodo para editar postulaciones
-    public function editar_postulacion($id, $nombre, $tipo_id, $numero_id, $fecha_nac, $lugar_nac, $genero, $nacionalidad, $direccion, $ciudad, $departamento, $correo, $telefono, $nombre_emergencia, $parentesco, $telefono_emergencia, $id_Universidad_Convenio, $id_Programa_Curricular) {
-        try {
-            // Conexión a la BD
-            $conexion = new connexionDB();
-            $conecDB = $conexion->conecDB();
+    // Método para actualizar postulaciones
+public function actualizar_postulacion(
+    $id,
+    $nombre,
+    $tipo_id,
+    $numero_id,
+    $fecha_nac,
+    $lugar_nac,
+    $genero,
+    $nacionalidad,
+    $direccion,
+    $ciudad,
+    $departamento,
+    $correo,
+    $telefono,
+    $nombre_emergencia,
+    $parentesco,
+    $telefono_emergencia,
+    $id_Universidad_Convenio,
+    $id_Programa_Curricular,
+    $documentos_postulacion = null,
+) {
+    try {
+        // Conexión a la BD
+        $conexion = new connexionDB();
+        $conecDB = $conexion->conecDB();
 
-            // Iniciar transacción
-            $conecDB->beginTransaction();
-            // 1. Actualizar en tabla Usuario
-            $sql_usuario = "UPDATE Usuario SET Tipo_Identificacion = ?, Numero_Identificacion = ?, Nombres = ?, Fecha_Nacimiento = ?, Lugar_Nacimiento = ?, Nacionalidad = ?, Direccion = ?, Ciudad = ?, Departamento = ?, Correo_Electronico = ?, Telefono = ?, Genero = ? WHERE id_Usuario = ?";
-            $stmt_usuario = $conecDB->prepare($sql_usuario);
-            $stmt_usuario->execute([$tipo_id, $numero_id, $nombre, $fecha_nac, $lugar_nac, $nacionalidad, $direccion, $ciudad, $departamento, $correo, $telefono, $genero, $id]);
-            // 2. Actualizar en tabla Inscripcion
-            $sql_inscripcion = "UPDATE Inscripcion SET id_Universidad_Convenio = ?, id_Programa_Curricular = ?, Nombre_Persona_Emergencia = ?, Parentesco = ?, Telefono = ? WHERE id_Usuario = ?";
-            $stmt_inscripcion = $conecDB->prepare($sql_inscripcion);
-            $stmt_inscripcion->execute([$id_Universidad_Convenio, $id_Programa_Curricular, $nombre_emergencia, $parentesco, $telefono_emergencia, $id]);
-            // Confirmar transacción
-            $conecDB->commit();
-            return true;
-        } catch (PDOException $e) {
-            // Rollback en caso de error
-            if (isset($conecDB)) {
-                $conecDB->rollback();
-            }
-            error_log("Error al editar postulación: " . $e->getMessage());
-            return false;
+        // Iniciar transacción
+        $conecDB->beginTransaction();
+
+        // 1. Actualizar datos del usuario
+        $sql_usuario = "UPDATE Usuario 
+                        SET Tipo_Identificacion = ?, 
+                            Numero_Identificacion = ?, 
+                            Nombres = ?, 
+                            Fecha_Nacimiento = ?, 
+                            Lugar_Nacimiento = ?, 
+                            Nacionalidad = ?, 
+                            Direccion = ?, 
+                            Ciudad = ?, 
+                            Departamento = ?, 
+                            Correo_Electronico = ?, 
+                            Telefono = ?, 
+                            Genero = ?,
+                            Usuario_Actualizacion = ?,
+                            Fecha_Actualizacion = NOW()
+                        WHERE id_Usuario = ?";
+        $stmt_usuario = $conecDB->prepare($sql_usuario);
+        $stmt_usuario->execute([
+            $tipo_id,
+            $numero_id,
+            $nombre,
+            $fecha_nac,
+            $lugar_nac,
+            $nacionalidad,
+            $direccion,
+            $ciudad,
+            $departamento,
+            $correo,
+            $telefono,
+            $genero,
+            $id
+        ]);
+
+        // 2. Actualizar datos de inscripción
+        $sql_inscripcion = "UPDATE Inscripcion 
+                            SET id_Universidad_Convenio = ?, 
+                                id_Programa_Curricular = ?, 
+                                Nombre_Persona_Emergencia = ?, 
+                                Parentesco = ?, 
+                                Telefono = ?
+                            WHERE id_Usuario = ?";
+        $stmt_inscripcion = $conecDB->prepare($sql_inscripcion);
+        $stmt_inscripcion->execute([
+            $id_Universidad_Convenio,
+            $id_Programa_Curricular,
+            $nombre_emergencia,
+            $parentesco,
+            $telefono_emergencia,
+            $id
+        ]);
+
+        // 3. Si hay documento, actualizarlo en tabla Documentos_Postulacion
+        if (!empty($documentos_postulacion)) {
+            $sql_doc = "UPDATE Documentos_Postulacion 
+                        SET Ruta_Archivo = ?, 
+                            Fecha_Actualizacion = NOW()
+                        WHERE id_Usuario = ?";
+            $stmt_doc = $conecDB->prepare($sql_doc);
+            $stmt_doc->execute([
+                $documentos_postulacion,
+                $id
+            ]);
         }
+
+        // Confirmar cambios
+        $conecDB->commit();
+        return true;
+
+    } catch (PDOException $e) {
+        // Revertir cambios en caso de error
+        if (isset($conecDB)) {
+            $conecDB->rollback();
+        }
+        error_log("Error al editar postulación: " . $e->getMessage());
+        return false;
     }
+}
+
 
     // Método para desactivar un usuario
     public function cambiarEstadoPostulacion($id, $nuevoEstado) {
