@@ -152,75 +152,75 @@ document.addEventListener("DOMContentLoaded", function () {
 }); 
 
 // Confirmación para activar/desactivar usuarios
-    // function confirmarCambioEstado(button) {
-    //     const id = button.getAttribute('data-id');
-    //     const nombre = button.getAttribute('data-nombre');
-    //     const accion = button.getAttribute('data-estado');
+    function confirmarCambioEstado(button) {
+        const id = button.getAttribute('data-id');
+        const nombre = button.getAttribute('data-nombre');
+        const accion = button.getAttribute('data-estado');
         
-    //     Swal.fire({
-    //         title: `${accion} usuario`,
-    //         text: `¿Estás seguro que deseas ${accion.toLowerCase()} a ${nombre}?`,
-    //         icon: 'warning',
-    //         showCancelButton: true,
-    //         confirmButtonColor: '#3085d6',
-    //         cancelButtonColor: '#d33',
-    //         confirmButtonText: `Sí, ${accion.toLowerCase()}`,
-    //         cancelButtonText: 'Cancelar'
-    //     }).then((result) => {
-    //         if (result.isConfirmed) {
-    //             // Enviar formulario
-    //             const form = document.createElement('form');
-    //             form.method = 'POST';
-    //             form.action = `../../../Controllers/Admin/Usuarios/contr-usuarios-Desac.php`;
+        Swal.fire({
+            title: `${accion} usuario`,
+            text: `¿Estás seguro que deseas ${accion.toLowerCase()} a ${nombre}?`,
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#3085d6',
+            cancelButtonColor: '#d33',
+            confirmButtonText: `Sí, ${accion.toLowerCase()}`,
+            cancelButtonText: 'Cancelar'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                // Enviar formulario
+                const form = document.createElement('form');
+                form.method = 'POST';
+                form.action = `../../../Controllers/Admin/Usuarios/contr-usuarios-Desac.php`;
                 
-    //             const inputId = document.createElement('input');
-    //             inputId.type = 'hidden';
-    //             inputId.name = 'id';
-    //             inputId.value = id;
+                const inputId = document.createElement('input');
+                inputId.type = 'hidden';
+                inputId.name = 'id';
+                inputId.value = id;
                 
-    //             const inputAccion = document.createElement('input');
-    //             inputAccion.type = 'hidden';
-    //             inputAccion.name = 'accion';
-    //             inputAccion.value = accion.toLowerCase();
+                const inputAccion = document.createElement('input');
+                inputAccion.type = 'hidden';
+                inputAccion.name = 'accion';
+                inputAccion.value = accion.toLowerCase();
                 
-    //             form.appendChild(inputId);
-    //             form.appendChild(inputAccion);
-    //             document.body.appendChild(form);
-    //             form.submit();
-    //         }
-    //     });
-    // }
+                form.appendChild(inputId);
+                form.appendChild(inputAccion);
+                document.body.appendChild(form);
+                form.submit();
+            }
+        });
+    }
 
     // Confirmación para eliminar usuario
-    // function confirmarEliminacion(button) {
-    //     const id = button.getAttribute('data-id');
-    //     const nombre = button.getAttribute('data-nombre');
+    function confirmarEliminacion(button) {
+        const id = button.getAttribute('data-id');
+        const nombre = button.getAttribute('data-nombre');
         
-    //     Swal.fire({
-    //         title: 'Eliminar usuario',
-    //         text: `¿Estás seguro que deseas eliminar permanentemente a ${nombre}?`,
-    //         icon: 'warning',
-    //         showCancelButton: true,
-    //         confirmButtonColor: '#d33',
-    //         cancelButtonColor: '#3085d6',
-    //         confirmButtonText: 'Sí, eliminar',
-    //         cancelButtonText: 'Cancelar',
-    //         dangerMode: true
-    //     }).then((result) => {
-    //         if (result.isConfirmed) {
-    //             // Enviar formulario
-    //             const form = document.createElement('form');
-    //             form.method = 'POST';
-    //             form.action = `../../../Controllers/Admin/Usuarios/contr-usuarios-Elim.php`;
+        Swal.fire({
+            title: 'Eliminar usuario',
+            text: `¿Estás seguro que deseas eliminar permanentemente a ${nombre}?`,
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#d33',
+            cancelButtonColor: '#3085d6',
+            confirmButtonText: 'Sí, eliminar',
+            cancelButtonText: 'Cancelar',
+            dangerMode: true
+        }).then((result) => {
+            if (result.isConfirmed) {
+                // Enviar formulario
+                const form = document.createElement('form');
+                form.method = 'POST';
+                form.action = `../../../Controllers/Admin/Usuarios/contr-usuarios-Elim.php`;
                 
-    //             const input = document.createElement('input');
-    //             input.type = 'hidden';
-    //             input.name = 'id';
-    //             input.value = id;
+                const input = document.createElement('input');
+                input.type = 'hidden';
+                input.name = 'id';
+                input.value = id;
                 
-    //             form.appendChild(input);
-    //             document.body.appendChild(form);
-    //             form.submit();
-    //         }
-    //     });
-    // }
+                form.appendChild(input);
+                document.body.appendChild(form);
+                form.submit();
+            }
+        });
+    }

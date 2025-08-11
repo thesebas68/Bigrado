@@ -114,10 +114,6 @@ public function mostrar_postulaciones_por_usuario($id_usuario) {
         return [];
     }
 }
-
-
-
-
     // Metodo para editar postulaciones
     public function editar_postulacion($id, $nombre, $tipo_id, $numero_id, $fecha_nac, $lugar_nac, $genero, $nacionalidad, $direccion, $ciudad, $departamento, $correo, $telefono, $nombre_emergencia, $parentesco, $telefono_emergencia, $id_Universidad_Convenio, $id_Programa_Curricular) {
         try {
@@ -148,6 +144,95 @@ public function mostrar_postulaciones_por_usuario($id_usuario) {
         }
     }
 
+    // Método para desactivar un usuario
+    public function cambiarEstadoPostulacion($id, $nuevoEstado) {
+        try {
+            // Instanciar la conexión
+            $conexion = new connexionDB();
+            $conecDB = $conexion->conecDB();
+    
+            $consulta = $conecDB->prepare("UPDATE Usuario SET Estado = ? WHERE id_Usuario = ?");
+            $consulta->execute([$nuevoEstado, $id]);
+    
+            $conecDB = null;
+            return true;
+        } catch (Exception $e) {
+            return $e;
+        }
+    }
+    
+    // Método para eliminar una postulación
+    public function eliminar_postulacion($id) {
+        try {
+            // Conexión a la BD
+            $conexion = new connexionDB();
+            $conecDB = $conexion->conecDB();
+    
+            // Preparar y ejecutar consulta de eliminación
+            $consulta = $conecDB->prepare("DELETE FROM Inscripcion WHERE id_Usuario = ?");
+            $resultado = $consulta->execute([$id]);
+    
+            // Cerrar conexión
+            $conecDB = null;
+    
+            return $resultado;
+        } catch (Exception $e) {
+            return $e;
+        }
+    }
+
+    // Método para generar un reporte de postulaciones
+    public function generar_reporte_postulaciones() {
+        try {
+            $conexion = new connexionDB();
+            $conecDB = $conexion->conecDB();
+    
+            $consulta = $conecDB->query("SELECT * FROM Inscripcion");
+            $postulaciones = $consulta->fetchAll(PDO::FETCH_ASSOC);
+    
+            $conecDB = null;
+    
+            return $postulaciones;
+        } catch (Exception $e) {
+            return $e;
+        }
+    }
+
+    // Método para obtener los detalles de una postulación específica
+    public function obtener_detalles_postulacion($id) {
+        try {
+            $conexion = new connexionDB();
+            $conecDB = $conexion->conecDB();
+    
+            $consulta = $conecDB->prepare("SELECT * FROM Inscripcion WHERE id_Usuario = ?");
+            $consulta->execute([$id]);
+            $postulacion = $consulta->fetch(PDO::FETCH_ASSOC);
+    
+            $conecDB = null;
+    
+            return $postulacion;
+        } catch (Exception $e) {
+            return $e;
+        }
+    }
+
+    // metodo para generar un reporte de postulaciones por usuario
+    public function generar_reporte_postulaciones_por_usuario($id_usuario) {
+        try {
+            $conexion = new connexionDB();
+            $conecDB = $conexion->conecDB();
+    
+            $consulta = $conecDB->prepare("SELECT * FROM Inscripcion WHERE id_Usuario = ?");
+            $consulta->execute([$id_usuario]);
+            $postulaciones = $consulta->fetchAll(PDO::FETCH_ASSOC);
+    
+            $conecDB = null;
+    
+            return $postulaciones;
+        } catch (Exception $e) {
+            return $e;
+        }
+    }
 }
     
 
