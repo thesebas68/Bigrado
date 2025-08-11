@@ -53,7 +53,7 @@
                         
                         <div class="flex gap-2 w-4/12">
                             <select class="select select-bordered select-xs w-full max-w-xs" name="convenio">
-                                <option disabled selected>Convenio</option>
+                                <option disabled selected> </option>
                                 <option value=""></option>
                                 <option value=""></option>
                                 <option value=""></option>
@@ -76,7 +76,7 @@
                     </form>
                 </div>
             </div>
-
+            <!-- Tabla de convocatorias -->
             <div class="overflow-x-auto bg-base-100 rounded-box shadow-sm">
                 <table class="table">
                     <thead>
@@ -174,7 +174,7 @@
         <h3 class="font-bold text-lg mb-4">Crear nueva convocatoria</h3>
         <!-- Formulario de registro -->
         <div class="py-4">
-            <form class="space-y-4" method="POST" action="">
+            <form class="space-y-4" method="POST" action="../../../Controllers/Admin/Convocatorias/convocatoria-controller.php?action=registrar" enctype="multipart/form-data">
                 <div>
                     <h2 class="mb-3">Información general de la convocatoria</h2>
                     <div class="form-control mb-2">
@@ -186,23 +186,25 @@
                             <label class="label"><span class="label-text">Convenio universitario</span></label>
                             <select class="select select-bordered w-full" name="convenio" required>
                                 <option value="" disabled selected>Selecciona una opción</option>
-                                <option value=""></option>
-                                <option value=""></option>
-                                <option value=""></option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
                             </select>
                         </div>
                         <div class="form-control">
                             <label class="label"><span class="label-text">País</span></label>
-                            <input type="text" class="input input-bordered w-full" name="pais" disabled readonly /> <!-- El país se debe completar automáticamente según el convenio seleccionado -->
+                            <input type="text" class="input input-bordered w-full" name="pais"   /> <!-- El país se debe completar automáticamente según el convenio seleccionado -->
                         </div>
                     </div>
                     <div class="form-control mb-2">
                         <label class="label"><span class="label-text">Programa Curricular</span></label>
                         <select class="select select-bordered w-full" name="programa-curricular" required>
-                            <option value="" disabled selected>Seleccione un programa</option>
-                            <option value=""></option>
-                            <option value=""></option>
-                            <option value=""></option>
+                            <option value="" disabled selected>Selecciona una opción</option>
+                                <?php foreach ($convenios as $convenio): ?>
+                            <option value="<?= htmlspecialchars($convenio['id']) ?>">
+                                        <?= htmlspecialchars($convenio['nombre']) ?>
+                            </option>
+                                <?php endforeach; ?>
                         </select>
                     </div>
                     <div class="form-control mb-2">
