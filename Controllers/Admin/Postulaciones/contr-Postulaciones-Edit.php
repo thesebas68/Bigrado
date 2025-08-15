@@ -1,7 +1,6 @@
 <?php
 // Inicia la sesión para manejar mensajes y datos entre peticiones
 session_start();
-
 // Importa el modelo de Programa Curricular para acceder a sus métodos
 require_once "../../../Models/Postulaciones/models-Postulaciones.php";
 
@@ -14,11 +13,6 @@ if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     ];
     header("Location: ../../../Views/Page/Admin/postulaciones.php");
     exit();
-}
-
-//  Función para limpiar strings
-function limpiar_cadena($valor) {
-    return trim(filter_var($valor, FILTER_UNSAFE_RAW, FILTER_FLAG_STRIP_LOW | FILTER_FLAG_STRIP_HIGH));
 }
 
 // Recuperar y sanitizar datos del formulario
@@ -40,6 +34,9 @@ $parentesco         = filter_input(INPUT_POST, 'parentesco', FILTER_SANITIZE_STR
 $telefono_emergencia= filter_input(INPUT_POST, 'telefono_emergencia', FILTER_SANITIZE_STRING);
 $convocatoria       = filter_input(INPUT_POST, 'convocatoria', FILTER_SANITIZE_STRING);
 $programa           = filter_input(INPUT_POST, 'programa', FILTER_SANITIZE_STRING);
+
+// Recupera el usuario que realiza la actualización desde la sesión, o usa uno genérico si no está definido
+
 $usuario_actualizacion = $_SESSION['correo_usuario'] ?? 'sistema@autogenerado';
 
 //  Validar archivo (si se envió)
@@ -58,7 +55,7 @@ if (!empty($_FILES['documentos_postulacion']['name'])) {
     }
 }
 
-//  Verificar campos obligatorios
+// Validar que todos los campos requeridos estén presentes y sean válidos
 if (
     !$id_Usuario || empty($nombre) || empty($tipo_id) || empty($numero_id) ||
     empty($fecha_nac) || empty($lugar_nac) || empty($genero) || empty($nacionalidad) ||
@@ -66,6 +63,8 @@ if (
     empty($telefono) || empty($nombre_emergencia) || empty($parentesco) || empty($telefono_emergencia) ||
     empty($convocatoria) || empty($programa)
 ) {
+        // Si algún dato falta o es inválido, se guarda una alerta en sesión y se redirige
+
     $_SESSION['alerta'] = [
         'tipo' => 'warning',
         'titulo' => 'Campos incompletos',
@@ -102,6 +101,7 @@ try {
         $documentos_postulacion,
         $usuario_actualizacion
     );
+    // Verificar si la actualización fue exitosa
 
     if ($resultado) {
         $_SESSION['alerta'] = [
@@ -110,6 +110,7 @@ try {
             'mensaje' => 'La postulación ha sido actualizada correctamente.'
         ];
     } else {
+    // Si no fue exitoso, lanzar una excepción genérica
         $_SESSION['alerta'] = [
             'tipo' => 'error',
             'titulo' => 'Error al actualizar',
@@ -124,6 +125,8 @@ try {
     ];
 }
 
-//  Redirigir de vuelta
+// Redirige al usuario de vuelta a la página
 header("Location: ../../../Views/Page/Admin/postulaciones.php");
+// Finaliza el script para evitar ejecución adicional
+
 exit();
