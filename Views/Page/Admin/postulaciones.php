@@ -150,35 +150,35 @@ $programas = $modelo->mostrar_postulaciones(); // Trae todos los programas activ
                 <div class="flex gap-2">
                     <!-- Botón Consultar -->
                     <div class="tooltip" data-tip="Consultar Postulación">
-                        <label for="detalle-usuario-<?= htmlspecialchars($postulacion['id_Usuario'] ?? '') ?>"  class="btn btn-sm btn-outline btn-success">
+                        <label for="detalle-usuario-<?= $postulacion['id_Usuario'] ?>"  class="btn btn-sm btn-outline btn-success">
                             <i class="fi fi-rr-search"></i>
                         </label>
                     </div>
 
                     <!-- Botón Editar -->
                     <div class="tooltip" data-tip="Editar Postulación">
-                        <label for="editar-postulacion-<?= htmlspecialchars($postulacion['id_Usuario'] ?? '') ?>" class="btn btn-sm btn-outline btn-info">
+                        <label for="editar-postulacion-<?= $postulacion['id_Usuario'] ?>" class="btn btn-sm btn-outline btn-info">
                             <i class="fi fi-rr-pencil"></i> 
                         </label>
                     </div>
 
                     <!-- Botón Desactivar -->
                     <div class="tooltip" data-tip="Desactivar Postulación">
-                        <label for="desactivar-postulacion-<?= htmlspecialchars($postulacion['id_Usuario'] ?? '') ?>" class="btn btn-sm btn-outline btn-warning">
+                        <label for="desactivar-postulacion-<?= $postulacion['id_Usuario'] ?>" class="btn btn-sm btn-outline btn-warning">
                             <i class="fi fi-rr-ban"></i>
                         </label>
                     </div>
 
                     <!-- Botón Activar -->
                     <div class="tooltip" data-tip="Validar Postulación">
-                        <label for="activar-postulacion-<?= htmlspecialchars($postulacion['id_Usuario'] ?? '') ?>" class="btn btn-sm btn-outline btn-success">
+                        <label for="activar-postulacion-<?= $postulacion['id_Usuario'] ?>" class="btn btn-sm btn-outline btn-success">
                             <i class="fi fi-rr-edit"></i>
                         </label>
                     </div>
 
                     <!-- Botón Eliminar -->
                     <div class="tooltip" data-tip="Eliminar Postulación">
-                        <label for="eliminar-postulacion-<?= htmlspecialchars($postulacion['id_Usuario'] ?? '') ?>" class="btn btn-sm btn-outline btn-error">
+                        <label for="eliminar-postulacion-<?= $postulacion['id_Usuario'] ?>" class="btn btn-sm btn-outline btn-error">
                             <i class="fi fi-rr-trash"></i>
                         </label>
                     </div>
@@ -520,14 +520,14 @@ $programas = $modelo->mostrar_postulaciones(); // Trae todos los programas activ
 </div>
 
 <!-- Modal para editar postulación -->
-<?php if (isset($postulacionParaEditar) && is_array($postulacionParaEditar) && count($postulacionParaEditar) > 0): ?>
+<?php if (is_array($postulacionParaEditar) && count($postulacionParaEditar) > 0): ?>
     <?php foreach ($postulacionParaEditar as $postulacion): ?>
-        <input type="checkbox" id="editar-postulacion-<?php echo htmlentities($postulacion['id_Usuario'] ?? '') ?>" class="modal-toggle" />
+        <input type="checkbox" id="editar-postulacion-<?php echo $postulacion['id_Usuario'] ?? ''; ?>" class="modal-toggle" />
         <div class="modal">
             <div class="modal-box max-w-xl max-h-[85vh] overflow-y-auto">
                 <h3 class="font-bold text-lg mb-4">Editar postulación</h3>
                 <div class="py-4">
-                    <form class="space-y-4" method="POST" action="../../../Controllers/Admin/Postulaciones/contr-Postulaciones-Edit.php" enctype="multipart/form-data">
+                    <form class="space-y-4" method="POST" action="../../../Controllers/Admin/Postulaciones/contr-Postulaciones-Edit.php">
                         <input type="hidden" name="id" value="<?php echo $postulacion['id_Usuario'] ?? ''; ?>" />
 
                         <!-- Buscar estudiante -->
