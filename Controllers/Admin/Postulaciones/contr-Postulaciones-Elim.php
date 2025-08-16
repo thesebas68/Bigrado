@@ -1,24 +1,23 @@
 <?php
 session_start();
-
 require_once "../../../Models/Postulaciones/models-Postulaciones.php";
 
-// Asegurarse que el método es POST y que se ha enviado un ID
+// Validar que la petición sea POST y que llegue el id
 if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["id_Usuario"])) {
     $usuario = new crear_postulaciones();
 
-    $id = $_POST["id_Usuario"]; // Asegurarse de que el nombre del campo coincide con el formulario
+    $id = $_POST["id_Usuario"];
 
     try {
-        $resultado = $usuario->eliminar_postulacion($id); // Llamar al método correcto para eliminar la postulación
+        $resultado = $usuario->eliminar_postulacion($id);
 
-        if ($resultado === true) { // Verificar si la eliminación fue exitosa o no
+        if ($resultado === true) {
             $_SESSION['alerta'] = [
                 'tipo' => 'success',
                 'titulo' => 'Postulación eliminada',
                 'mensaje' => 'La postulación ha sido eliminada correctamente.'
             ];
-        } else { 
+        } else {
             $_SESSION['alerta'] = [
                 'tipo' => 'error',
                 'titulo' => 'Error al eliminar',
@@ -32,4 +31,17 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["id_Usuario"])) {
             'mensaje' => $e->getMessage()
         ];
     }
+
+    // Redirigir siempre de vuelta
+    header("Location: ../../../Views/Page/Admin/postulaciones.php");
+    exit();
+
+} else {
+    $_SESSION['alerta'] = [
+        'tipo' => 'warning',
+        'titulo' => 'Solicitud no válida',
+        'mensaje' => 'No se pudo procesar la solicitud.'
+    ];
+    header("Location: ../../../Views/Page/Admin/postulaciones.php");
+    exit();
 }

@@ -162,16 +162,16 @@ $programas = $modelo->mostrar_postulaciones(); // Trae todos los programas activ
                                                     </label>
                                                 </div>
 
-                                                <!-- Botón Desactivar -->
+                                                <!-- Botón Desactivar
                                                 <div class="tooltip" data-tip="Desactivar Postulación">
                                                     <label for="desactivar-postulacion-<?= $postulacion['id_Usuario'] ?>" class="btn btn-sm btn-outline btn-warning">
                                                         <i class="fi fi-rr-ban"></i>
                                                     </label>
-                                                </div>
+                                                </div> -->
 
-                                                <!-- Botón Activar -->
+                                                <!-- Botón Confirmar -->
                                                 <div class="tooltip" data-tip="Validar Postulación">
-                                                    <label for="activar-postulacion-<?= $postulacion['id_Usuario'] ?>" class="btn btn-sm btn-outline btn-success">
+                                                    <label for="confirmar-postulacion-<?= $postulacion['id_Usuario'] ?>" class="btn btn-sm btn-outline btn-warning">
                                                         <i class="fi fi-rr-edit"></i>
                                                     </label>
                                                 </div>
@@ -375,7 +375,7 @@ $programas = $modelo->mostrar_postulaciones(); // Trae todos los programas activ
                                 <p class="text-sm text-gray-500 mb-3">Puedes buscar al estudiante por nombre o número de identificación.</p>
                                 <div class="form-control mb-2">
                                     <label class="label"><span class="label-text">Nombre</span></label>
-                                    <input type="text" class="input input-bordered w-full" name="nombre" value="<?php echo htmlspecialchars($postulacion['id_Usuario']?? ''); ?>" readonly /> <!-- Al escribir, ya sea el nombre o el apellido del estudiante, debería buscarme coincidencias y traer la información que el estudiante ingresó al momento del registro -->
+                                    <input type="text" class="input input-bordered w-full" name="nombre" value="<?php echo htmlspecialchars($postulacion['id_Usuario']?? ''); ?>" disabled readonly /> <!-- Al escribir, ya sea el nombre o el apellido del estudiante, debería buscarme coincidencias y traer la información que el estudiante ingresó al momento del registro -->
                                 </div>
                                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-2">
                                     <div class="form-control">
@@ -670,28 +670,40 @@ $programas = $modelo->mostrar_postulaciones(); // Trae todos los programas activ
                 </div>
             </div>
 
-            <!-- Modal para aprobar/rechazar postulación -->
-            <input type="checkbox" id="aprobar-postulacion-<?php echo $postulacion['id_Postulacion'] ?? ''; ?>" class="modal-toggle"/>
-            <div class="modal">
-                <div class="modal-box rounded-xl">
-                    <h3 class="font-bold text-lg mb-4">Aprobar o rechazar postulación</h3>
-                    <form method="POST" action="../../../Controllers/Admin/Postulaciones/contr-postulaciones-Estado.php">
-                        <input type="hidden" name="id_Postulacion" value="<?php echo $postulacion['id_Postulacion'] ?? ''; ?>">
-                        <div class="py-4">
-                            <p>¿Confirmas aprobar o rechazar esta postulación?</p>
-                            <p class="text-sm text-warning mt-2">Añade tus comentarios para notificar al estudiante junto con la decisión.</p>
+           <!-- Modal para aprobar/rechazar postulación -->
+                    <input type="checkbox" id="confirmar-postulacion-<?php echo $postulacion['id_Usuario'] ?? ''; ?>" class="modal-toggle"/>
+                    <div class="modal">
+                        <div class="modal-box rounded-xl">
+                            <h3 class="font-bold text-lg mb-4">Aprobar o rechazar postulación</h3>
+                            <form method="POST" action="../../../Controllers/Admin/Postulaciones/contr-postulaciones-Estado.php">
+                                
+                                <!-- ID oculto de la postulación -->
+                                <input type="hidden" name="id" value="<?php echo $postulacion['id_Usuario'] ?? ''; ?>">
+
+                                <!-- Texto explicativo -->
+                                <div class="py-4">
+                                    <p>¿Confirmas aprobar o rechazar esta postulación?</p>
+                                    <p class="text-sm text-warning mt-2">
+                                        Añade tus comentarios para notificar al estudiante junto con la decisión.
+                                    </p>
+                                </div>
+
+                                <!-- Campo de observaciones -->
+                                <div class="form-control mb-2">
+                                    <label class="label"><span class="label-text">Observaciones y comentarios</span></label>
+                                    <textarea class="textarea w-full" name="observaciones" required></textarea>
+                                </div>
+
+                                <!-- Botones de acción -->
+                                <div class="flex justify-end gap-2 mt-4">
+                                    <button type="submit" name="accion" value="rechazar" class="btn btn-warning">Rechazar</button>
+                                    <button type="submit" name="accion" value="aprobar" class="btn btn-success">Aprobar</button>
+                                </div>
+                            </form>
                         </div>
-                        <div class="form-control mb-2">
-                            <label class="label"><span class="label-text">Observaciones y comentarios</span></label>
-                            <textarea class="textarea w-full" name="observaciones" required></textarea>
-                        </div>
-                        <div class="flex justify-end gap-2 mt-4">
-                            <button type="submit" name="accion" value="rechazar" class="btn btn-warning">Rechazar</button>
-                            <button type="submit" name="accion" value="aprobar" class="btn btn-success">Aprobar</button>
-                        </div>
-                    </form>
-                </div>
-            </div>
+                        <!-- Botón de cerrar modal -->
+                        <label class="modal-backdrop" for="aprobar-postulacion-<?php echo $postulacion['id_Usuario'] ?? ''; ?>">Cerrar</label>
+                    </div>
 
             <!-- Modal para eliminar postulación -->
             <input type="checkbox" id="eliminar-postulacion-<?php echo $postulacion['id_Usuario'] ?? ''; ?>" class="modal-toggle"/>

@@ -224,23 +224,22 @@ public function actualizar_postulacion(
     }
 }
 
-
-    // Método para desactivar un usuario
+    // Método para cambiar el estado de una postulación
     public function cambiarEstadoPostulacion($id, $nuevoEstado) {
-        try {
-            // Instanciar la conexión
-            $conexion = new connexionDB();
-            $conecDB = $conexion->conecDB();
-    
-            $consulta = $conecDB->prepare("UPDATE Usuario SET Estado = ? WHERE id_Usuario = ?");
-            $consulta->execute([$nuevoEstado, $id]);
-    
-            $conecDB = null;
-            return true;
-        } catch (Exception $e) {
-            return $e;
-        }
+    try {
+        $conexion = new connexionDB();
+        $conecDB = $conexion->conecDB();
+
+        $consulta = $conecDB->prepare("UPDATE Inscripcion SET estado_inscripcion = ? WHERE id_Postulacion = ?");
+        $consulta->execute([$nuevoEstado, $id]);
+
+        $conecDB = null;
+        return true;
+    } catch (Exception $e) {
+        return $e;
     }
+}
+
     
     // Método para eliminar una postulación
     public function eliminar_postulacion($id) {
