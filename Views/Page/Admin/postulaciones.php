@@ -563,17 +563,17 @@ $programas = $modelo->mostrar_postulaciones(); // Trae todos los programas activ
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-2">
                                 <div class="form-control">
                                     <label class="label"><span class="label-text">Fecha de nacimiento</span></label>
-                                    <input type="date" class="input input-bordered w-full" name="fecha_nac" value="<?php echo htmlspecialchars($postulacion['fecha_nac'] ?? ''); ?>" required />
+                                    <input type="date" class="input input-bordered w-full" name="fecha_nac" value="<?php echo htmlspecialchars($postulacion['fecha_nac'] ?? ''); ?>" />
                                 </div>
                                 <div class="form-control">
                                     <label class="label"><span class="label-text">Lugar de nacimiento</span></label>
-                                    <input type="text" class="input input-bordered w-full" name="lugar_nac" value="<?php echo htmlspecialchars($postulacion['lugar_nac'] ?? ''); ?>" required />
+                                    <input type="text" class="input input-bordered w-full" name="lugar_nac" value="<?php echo htmlspecialchars($postulacion['lugar_nac'] ?? ''); ?>" />
                                 </div>
                             </div>
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-2">
                                 <div class="form-control">
                                     <label class="label"><span class="label-text">Género</span></label>
-                                    <select class="select select-bordered w-full" name="genero" required>
+                                    <select class="select select-bordered w-full" name="genero">
                                         <option value="" disabled>Selecciona</option>
                                         <option value="Masculino" <?php echo ($postulacion['genero'] ?? '') == 'Masculino' ? 'selected' : ''; ?>>Masculino</option>
                                         <option value="Femenino" <?php echo ($postulacion['genero'] ?? '') == 'Femenino' ? 'selected' : ''; ?>>Femenino</option>
@@ -582,7 +582,7 @@ $programas = $modelo->mostrar_postulaciones(); // Trae todos los programas activ
                                 </div>
                                 <div class="form-control">
                                     <label class="label"><span class="label-text">Nacionalidad</span></label>
-                                    <input type="text" class="input input-bordered w-full" name="nacionalidad" value="<?php echo htmlspecialchars($postulacion['nacionalidad'] ?? ''); ?>" required />
+                                    <input type="text" class="input input-bordered w-full" name="nacionalidad" value="<?php echo htmlspecialchars($postulacion['nacionalidad'] ?? ''); ?>"/>
                                 </div>
                             </div>
                         </div>
@@ -594,26 +594,26 @@ $programas = $modelo->mostrar_postulaciones(); // Trae todos los programas activ
                             <h2 class="mb-3 mt-3">Información de contacto</h2>
                             <div class="form-control mb-2">
                                 <label class="label"><span class="label-text">Dirección</span></label>
-                                <input type="text" class="input input-bordered w-full" name="direccion" value="<?php echo htmlspecialchars($postulacion['direccion'] ?? ''); ?>" required />
+                                <input type="text" class="input input-bordered w-full" name="direccion" value="<?php echo htmlspecialchars($postulacion['direccion'] ?? ''); ?>" />
                             </div>
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-2">
                                 <div class="form-control">
                                     <label class="label"><span class="label-text">Ciudad</span></label>
-                                    <input type="text" class="input input-bordered w-full" name="ciudad" value="<?php echo htmlspecialchars($postulacion['ciudad'] ?? ''); ?>" required />
+                                    <input type="text" class="input input-bordered w-full" name="ciudad" value="<?php echo htmlspecialchars($postulacion['ciudad'] ?? ''); ?>" />
                                 </div>
                                 <div class="form-control">
                                     <label class="label"><span class="label-text">Departamento</span></label>
-                                    <input type="text" class="input input-bordered w-full" name="departamento" value="<?php echo htmlspecialchars($postulacion['departamento'] ?? ''); ?>" required />
+                                    <input type="text" class="input input-bordered w-full" name="departamento" value="<?php echo htmlspecialchars($postulacion['departamento'] ?? ''); ?>" />
                                 </div>
                             </div>
                             <div class="form-control mb-2">
                                 <label class="label"><span class="label-text">Correo electrónico</span></label>
-                                <input type="email" class="input input-bordered w-full" name="correo" value="<?php echo htmlspecialchars($postulacion['correo'] ?? ''); ?>" required />
+                                <input type="email" class="input input-bordered w-full" name="correo" value="<?php echo htmlspecialchars($postulacion['correo'] ?? ''); ?>" />
                             </div>
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-2">
                                 <div class="form-control">
                                     <label class="label"><span class="label-text">Teléfono</span></label>
-                                    <input type="text" class="input input-bordered w-full" name="telefono" value="<?php echo htmlspecialchars($postulacion['telefono'] ?? ''); ?>" required />
+                                    <input type="text" class="input input-bordered w-full" name="telefono" value="<?php echo htmlspecialchars($postulacion['telefono'] ?? ''); ?>" />
                                 </div>
                             </div>
                         </div>
