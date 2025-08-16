@@ -119,94 +119,94 @@ $programas = $modelo->mostrar_postulaciones(); // Trae todos los programas activ
                 </div>
             </div>
 
-            <!-- Tabla de postulaciones -->
-            <div class="overflow-x-auto bg-base-100 rounded-box shadow-sm">
-                <table class="table">
-                    <thead>
-                        <tr>
-                            <th class="w-[22%]">Estudiante</th>
-                            <th class="w-[11%]">Identificación</th>
-                            <th class="w-[20%]">Convocatoria</th>
-                            <th class="w-[20%]">Programa curricular</th>
-                            <th class="w-[14%]">Estado</th>
-                            <th class="w-[13%]">Acciones</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                     <!-- Mostrar las postulaciones -->
-<?php if (!empty($programas)): ?>
-    <?php foreach ($programas as $postulacion): ?>
+                <!-- Tabla de postulaciones -->
+                <div class="overflow-x-auto bg-base-100 rounded-box shadow-sm">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th class="w-[22%]">Estudiante</th>
+                                <th class="w-[11%]">Identificación</th>
+                                <th class="w-[20%]">Convocatoria</th>
+                                <th class="w-[20%]">Programa curricular</th>
+                                <th class="w-[14%]">Estado</th>
+                                <th class="w-[13%]">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        <!-- Mostrar las postulaciones -->
+    <?php if (!empty($programas)): ?>
+        <?php foreach ($programas as $postulacion): ?>
+            <tr>
+                <td><?= htmlspecialchars($postulacion['Estudiante']) ?></td>
+                <td><?= htmlspecialchars($postulacion['Identificacion']) ?></td>
+                <td><?= htmlspecialchars($postulacion['Convocatoria']) ?></td>
+                <td><?= htmlspecialchars($postulacion['Programa_Curricular']) ?></td>
+                <td>
+                    <span class="badge <?= $postulacion['Estado_Inscripcion'] == 'Aprobado' ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700' ?> border-0">
+                        <?= htmlspecialchars($postulacion['Estado_Inscripcion']) ?>
+                    </span>
+                </td>
+                <td>
+                    <div class="flex gap-2">
+                        <!-- Botón Consultar -->
+                        <div class="tooltip" data-tip="Consultar Postulación">
+                            <label for="detalle-usuario-<?= $postulacion['id_Usuario'] ?>"  class="btn btn-sm btn-outline btn-success">
+                                <i class="fi fi-rr-search"></i>
+                            </label>
+                        </div>
+
+                        <!-- Botón Editar -->
+                        <div class="tooltip" data-tip="Editar Postulación">
+                            <label for="editar-postulacion-<?= $postulacion['id_Usuario'] ?>" class="btn btn-sm btn-outline btn-info">
+                                <i class="fi fi-rr-pencil"></i> 
+                            </label>
+                        </div>
+
+                        <!-- Botón Desactivar -->
+                        <div class="tooltip" data-tip="Desactivar Postulación">
+                            <label for="desactivar-postulacion-<?= $postulacion['id_Usuario'] ?>" class="btn btn-sm btn-outline btn-warning">
+                                <i class="fi fi-rr-ban"></i>
+                            </label>
+                        </div>
+
+                        <!-- Botón Activar -->
+                        <div class="tooltip" data-tip="Validar Postulación">
+                            <label for="activar-postulacion-<?= $postulacion['id_Usuario'] ?>" class="btn btn-sm btn-outline btn-success">
+                                <i class="fi fi-rr-edit"></i>
+                            </label>
+                        </div>
+
+                        <!-- Botón Eliminar -->
+                        <div class="tooltip" data-tip="Eliminar Postulación">
+                            <label for="eliminar-postulacion-<?= $postulacion['id_Usuario'] ?>" class="btn btn-sm btn-outline btn-error">
+                                <i class="fi fi-rr-trash"></i>
+                            </label>
+                        </div>
+                    </div>
+                </td>
+            </tr>
+        <?php endforeach; ?>
+    <?php else: ?>
         <tr>
-            <td><?= htmlspecialchars($postulacion['Estudiante']) ?></td>
-            <td><?= htmlspecialchars($postulacion['Identificacion']) ?></td>
-            <td><?= htmlspecialchars($postulacion['Convocatoria']) ?></td>
-            <td><?= htmlspecialchars($postulacion['Programa_Curricular']) ?></td>
-            <td>
-                <span class="badge <?= $postulacion['Estado_Inscripcion'] == 'Aprobado' ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700' ?> border-0">
-                    <?= htmlspecialchars($postulacion['Estado_Inscripcion']) ?>
-                </span>
-            </td>
-            <td>
-                <div class="flex gap-2">
-                    <!-- Botón Consultar -->
-                    <div class="tooltip" data-tip="Consultar Postulación">
-                        <label for="detalle-usuario-<?= $postulacion['id_Usuario'] ?>"  class="btn btn-sm btn-outline btn-success">
-                            <i class="fi fi-rr-search"></i>
-                        </label>
-                    </div>
-
-                    <!-- Botón Editar -->
-                    <div class="tooltip" data-tip="Editar Postulación">
-                        <label for="editar-postulacion-<?= $postulacion['id_Usuario'] ?>" class="btn btn-sm btn-outline btn-info">
-                            <i class="fi fi-rr-pencil"></i> 
-                        </label>
-                    </div>
-
-                    <!-- Botón Desactivar -->
-                    <div class="tooltip" data-tip="Desactivar Postulación">
-                        <label for="desactivar-postulacion-<?= $postulacion['id_Usuario'] ?>" class="btn btn-sm btn-outline btn-warning">
-                            <i class="fi fi-rr-ban"></i>
-                        </label>
-                    </div>
-
-                    <!-- Botón Activar -->
-                    <div class="tooltip" data-tip="Validar Postulación">
-                        <label for="activar-postulacion-<?= $postulacion['id_Usuario'] ?>" class="btn btn-sm btn-outline btn-success">
-                            <i class="fi fi-rr-edit"></i>
-                        </label>
-                    </div>
-
-                    <!-- Botón Eliminar -->
-                    <div class="tooltip" data-tip="Eliminar Postulación">
-                        <label for="eliminar-postulacion-<?= $postulacion['id_Usuario'] ?>" class="btn btn-sm btn-outline btn-error">
-                            <i class="fi fi-rr-trash"></i>
-                        </label>
-                    </div>
-                </div>
-            </td>
+            <td colspan="6" class="text-center py-4">No hay postulaciones registradas</td>
         </tr>
-    <?php endforeach; ?>
-<?php else: ?>
-    <tr>
-        <td colspan="6" class="text-center py-4">No hay postulaciones registradas</td>
-    </tr>
-<?php endif; ?>
+    <?php endif; ?>
 
-            </table>
-        </div>
-            <!-- Paginación -->
-            <div class="flex justify-center">
-                <div class="join">
-                    <button class="join-item btn">«</button>
-                    <button class="join-item btn btn-active">1</button>
-                    <button class="join-item btn">2</button>
-                    <button class="join-item btn">3</button>
-                    <button class="join-item btn">»</button>
+                </table>
+            </div>
+                <!-- Paginación -->
+                <div class="flex justify-center">
+                    <div class="join">
+                        <button class="join-item btn">«</button>
+                        <button class="join-item btn btn-active">1</button>
+                        <button class="join-item btn">2</button>
+                        <button class="join-item btn">3</button>
+                        <button class="join-item btn">»</button>
+                    </div>
                 </div>
             </div>
-        </div>
-    </main>
-</div>
+        </main>
+    </div>
 
 <!-- SIDEBAR -->
 <?php include ("sidebar_admin.php") ?>
@@ -520,8 +520,8 @@ $programas = $modelo->mostrar_postulaciones(); // Trae todos los programas activ
 </div>
 
 <!-- Modal para editar postulación -->
-<?php if (is_array($postulacionParaEditar) && count($postulacionParaEditar) > 0): ?>
-    <?php foreach ($postulacionParaEditar as $postulacion): ?>
+<?php if (is_array($programas) && count($programas) > 0): ?>
+    <?php foreach ($programas as $postulacion): ?>
         <input type="checkbox" id="editar-postulacion-<?php echo $postulacion['id_Usuario'] ?? ''; ?>" class="modal-toggle" />
         <div class="modal">
             <div class="modal-box max-w-xl max-h-[85vh] overflow-y-auto">
@@ -661,7 +661,7 @@ $programas = $modelo->mostrar_postulaciones(); // Trae todos los programas activ
                         <!-- Botones -->
                         <div class="flex justify-end gap-2 mt-6">
                             <label for="editar-postulacion-<?php echo $postulacion['id_Usuario'] ?? ''; ?>" class="btn">Cancelar</label>
-                            <button type="submit" class="btn btn-primary">Editar postulación</button>
+                            <button type="submit" class="btn btn-primary">Guardar cambios</button>
                         </div>
                     </form>
                 </div>
