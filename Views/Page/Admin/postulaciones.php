@@ -361,7 +361,7 @@ $programas = $modelo->mostrar_postulaciones(); // Trae todos los programas activ
     <!-- Modal para mostrar los detalles de una postulacion -->
     <?php if (is_array($programas) && count($programas) > 0): ?>
         <?php foreach ($programas as $postulacion): ?>
-            <input type="checkbox" id="detalle-usuario-<?php echo $postulacion['id_usuario']; ?>" class="modal-toggle"/>
+            <input type="checkbox" id="detalle-usuario-<?php echo $postulacion['id_Usuario'] ?? ''; ?>" class="modal-toggle"/>
             <div class="modal">
                 <div class="modal-box max-w-xl max-h-[85vh] overflow-y-auto">
                     <h3 class="font-bold text-lg mb-4">Detalle de la postulación</h3>
@@ -516,7 +516,7 @@ $programas = $modelo->mostrar_postulaciones(); // Trae todos los programas activ
 
                             <!-- Botones del modal -->
                             <div class="flex justify-end gap-2 mt-6">
-                                <label for="consultar-postulacion" class="btn">Cerrar detalle</label>
+                                <label for="detalle-usuario-<?php echo $postulacion['id_Usuario'] ?? ''; ?>" class="btn">Cerrar detalle</label>
                             </div>
                         </form>
                     </div>
