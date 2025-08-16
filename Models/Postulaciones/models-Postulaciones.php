@@ -142,7 +142,7 @@ public function actualizar_postulacion(
         $conexion = new connexionDB();
         $conecDB = $conexion->conecDB();
 
-        // Iniciar transacción
+        // Iniciar transacción 
         $conecDB->beginTransaction();
 
         // 1. Actualizar datos del usuario
@@ -160,8 +160,8 @@ public function actualizar_postulacion(
                             Telefono = ?, 
                             Genero = ?,
                             Usuario_Actualizacion = ?,
-                            Fecha_Actualizacion = NOW()
-                        WHERE id_Usuario = ?";
+                            fecha_actualizacion = NOW()
+                        WHERE id = ?";
         $stmt_usuario = $conecDB->prepare($sql_usuario);
         $stmt_usuario->execute([
             $tipo_id,
