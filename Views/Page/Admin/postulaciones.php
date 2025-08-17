@@ -714,8 +714,8 @@ $programas = $modelo->mostrar_postulaciones(); // Trae todos los programas activ
                         <p>¿Deseas eliminar permanentemente esta postulación?</p>
                         <p class="text-sm text-error mt-2">Esta acción no se puede deshacer y todos los datos de la postulación serán eliminados.</p>
                     </div>
-                    <form method="POST" action="../../../Controllers/Admin/Postulaciones/contr-postulaciones-Elim.php">
-                        <input type="hidden" name="id" value="<?php echo $postulacion['id_Usuario'] ?? ''; ?>">
+                    <form method="POST" action="../../../Controllers/Admin/Postulaciones/contr-Postulaciones-Elim.php">
+                        <input type="hidden" name="id_Usuario" value="<?php echo $postulacion['id_Usuario'] ?? ''; ?>">
                         <div class="flex justify-end gap-2 mt-4">
                             <label for="eliminar-postulacion-<?php echo $postulacion['id_Usuario'] ?? ''; ?>" class="btn">Cancelar</label>
                             <button type="submit" class="btn btn-error">Eliminar postulación</button>

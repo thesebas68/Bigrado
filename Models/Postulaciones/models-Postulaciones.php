@@ -88,25 +88,46 @@ public function mostrar_postulaciones_por_usuario($id_usuario) {
 
         $sql = "
             SELECT 
-                u.Nombres AS Estudiante,
-                u.Numero_Identificacion AS Identificacion,
-                c.Nombre_Convenio AS Convocatoria,
-                p.Nombre_Programa AS Programa_Curricular,
-                i.Estado
-            FROM Inscripcion i
-            LEFT JOIN Usuario u 
-                ON i.id_Usuario = u.id_Usuario
-            LEFT JOIN Universidad_Convenio c 
-                ON i.id_Universidad_Convenio = c.id_Universidad_Convenio
-            LEFT JOIN Programa_Curricular p 
-                ON i.id_Programa_Curricular = p.id_Programa_Curricular
-            WHERE i.id_Usuario = :id_usuario
-            ORDER BY u.Nombres ASC
+                    u.id AS id_Usuario,
+                    u.Tipo_Identificacion AS tipo_id,
+                    u.Numero_Identificacion AS Identificacion,
+                    u.Nombres,
+                    u.Apellidos,
+                    u.Fecha_Nacimiento AS fecha_nac,
+                    u.Lugar_Nacimiento AS lugar_nac,
+                    u.Nacionalidad AS nacionalidad,
+                    u.Direccion AS direccion,
+                    u.Ciudad AS ciudad,
+                    u.Departamento AS departamento,
+                    u.Telefono AS telefono,
+                    u.Correo_Electronico AS correo,
+                    u.Genero AS genero,
+
+                    i.id AS id_Inscripcion,
+                    i.Nombre_Persona_Emergencia AS nombre_emergencia,
+                    i.Parentesco AS parentesco,
+                    i.Telefono AS telefono_emergencia,
+
+                    pc.Nombre_Programa_Curricular AS Programa_Curricular,
+                    uc.Nombre_Universidad AS Convocatoria
+
+                FROM Inscripcion i
+                INNER JOIN Usuario u 
+                    ON i.id_Usuario = u.id
+                INNER JOIN Programa_Curricular pc 
+                    ON i.id_Programa_Curricular = pc.id_Programa_Curricular
+                INNER JOIN Universidad_Convenio uc 
+                    ON i.id_Universidad_Convenio = uc.id_convenio
+                WHERE i.id_Usuario = :id_usuario
+                ORDER BY i.fecha_creacion DESC
         ";
+
         $stmt = $conecDB->prepare($sql);
         $stmt->bindParam(':id_usuario', $id_usuario, PDO::PARAM_INT);
         $stmt->execute();
+
         $resultado = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
         $conecDB = null;
         return $resultado;
 
@@ -115,8 +136,8 @@ public function mostrar_postulaciones_por_usuario($id_usuario) {
         return [];
     }
 }
-    // Método para actualizar postulaciones
-public function actualizar_postulacion(
+
+   public function actualizar_postulacion(
     $id,
     $nombre,
     $tipo_id,
@@ -136,13 +157,12 @@ public function actualizar_postulacion(
     $id_Universidad_Convenio,
     $id_Programa_Curricular,
     $documentos_postulacion = null,
+    $usuario_actualizacion = null ,
 ) {
     try {
-        // Conexión a la BD
         $conexion = new connexionDB();
         $conecDB = $conexion->conecDB();
 
-        // Iniciar transacción 
         $conecDB->beginTransaction();
 
         // 1. Actualizar datos del usuario
@@ -176,6 +196,7 @@ public function actualizar_postulacion(
             $correo,
             $telefono,
             $genero,
+            $usuario_actualizacion, // 👈 corregido
             $id
         ]);
 
@@ -210,12 +231,10 @@ public function actualizar_postulacion(
             ]);
         }
 
-        // Confirmar cambios
         $conecDB->commit();
         return true;
 
     } catch (PDOException $e) {
-        // Revertir cambios en caso de error
         if (isset($conecDB)) {
             $conecDB->rollback();
         }
@@ -223,6 +242,7 @@ public function actualizar_postulacion(
         return false;
     }
 }
+
 
     // Método para cambiar el estado de una postulación
     public function cambiarEstadoPostulacion($id, $nuevoEstado) {
