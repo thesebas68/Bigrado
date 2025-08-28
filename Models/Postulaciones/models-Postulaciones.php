@@ -43,31 +43,42 @@ class crear_postulaciones {
         }
     }
 
-    // Metodo para mostrar postulaciones creadas
     public function mostrar_postulaciones() {
     try {
         $conexion = new connexionDB();
         $conecDB = $conexion->conecDB();
 
-        // Consulta para obtener las postulaciones
         $sql = "
             SELECT 
                 u.id AS id_Usuario,
-                    u.Nombres AS Estudiante,
-                    u.Tipo_Identificacion,
-                    u.Numero_Identificacion,
-                    CONCAT(u.Tipo_Identificacion, ' : ', u.Numero_Identificacion) AS Identificacion,
-                    c.Nombre_Convenio AS Convocatoria,
-                    p.Nombre_Programa_Curricular AS Programa_Curricular,
-                    i.Estado_Inscripcion
-                FROM Inscripcion i
-                LEFT JOIN Usuario u 
-                    ON i.id_usuario = u.id
-                LEFT JOIN Universidad_Convenio c 
-                    ON i.id_universidad_convenio = c.id_convenio
-                LEFT JOIN Programa_Curricular p 
-                    ON i.id_programa_curricular = p.id_programa_curricular
-                ORDER BY u.Nombres ASC
+                u.Nombres AS Estudiante,
+                u.Tipo_Identificacion AS tipo_id,
+                u.Numero_Identificacion AS Identificacion,                
+                u.Fecha_Nacimiento AS fecha_nac,
+                u.Lugar_Nacimiento AS lugar_nac,
+                u.Nacionalidad AS nacionalidad,
+                u.Direccion AS direccion,
+                u.Ciudad AS ciudad,
+                u.Departamento AS departamento,
+                u.Correo_Electronico AS correo,
+                u.Telefono AS telefono,
+                u.Genero AS genero,
+
+                i.Nombre_Persona_Emergencia AS nombre_emergencia,
+                i.Parentesco AS parentesco,
+                i.Telefono AS telefono_emergencia,
+
+                c.Nombre_Convenio AS Convocatoria,
+                p.Nombre_Programa_Curricular AS Programa_Curricular,
+                i.Estado_Inscripcion
+            FROM Inscripcion i
+            LEFT JOIN Usuario u 
+                ON i.id_usuario = u.id
+            LEFT JOIN Universidad_Convenio c 
+                ON i.id_universidad_convenio = c.id_convenio
+            LEFT JOIN Programa_Curricular p 
+                ON i.id_programa_curricular = p.id_programa_curricular
+            ORDER BY u.Nombres ASC
         ";
 
         $stmt = $conecDB->query($sql);
@@ -156,8 +167,7 @@ public function mostrar_postulaciones_por_usuario($id_usuario) {
     $telefono_emergencia,
     $id_Universidad_Convenio,
     $id_Programa_Curricular,
-    $documentos_postulacion = null,
-    $usuario_actualizacion = null ,
+    $usuario_actualizacion = null
 ) {
     try {
         $conexion = new connexionDB();
@@ -196,7 +206,7 @@ public function mostrar_postulaciones_por_usuario($id_usuario) {
             $correo,
             $telefono,
             $genero,
-            $usuario_actualizacion, // 👈 corregido
+            $usuario_actualizacion,
             $id
         ]);
 
@@ -218,7 +228,8 @@ public function mostrar_postulaciones_por_usuario($id_usuario) {
             $id
         ]);
 
-        // 3. Si hay documento, actualizarlo en tabla Documentos_Postulacion
+        // Documentos comentados por ahora
+        /*
         if (!empty($documentos_postulacion)) {
             $sql_doc = "UPDATE Documentos_Postulacion 
                         SET Ruta_Archivo = ?, 
@@ -230,6 +241,7 @@ public function mostrar_postulaciones_por_usuario($id_usuario) {
                 $id
             ]);
         }
+        */
 
         $conecDB->commit();
         return true;

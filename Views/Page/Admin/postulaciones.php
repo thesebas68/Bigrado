@@ -125,6 +125,7 @@ $programas = $modelo->mostrar_postulaciones(); // Trae todos los programas activ
                         <thead>
                             <tr>
                                 <th class="w-[22%]">Estudiante</th>
+                                <th class="w-[22%]">Tipo de documento</th>
                                 <th class="w-[11%]">Identificación</th>
                                 <th class="w-[20%]">Convocatoria</th>
                                 <th class="w-[20%]">Programa curricular</th>
@@ -138,6 +139,7 @@ $programas = $modelo->mostrar_postulaciones(); // Trae todos los programas activ
                                 <?php foreach ($programas as $postulacion): ?>
                                     <tr>
                                         <td><?= htmlspecialchars($postulacion['Estudiante']) ?></td>
+                                        <td><?= htmlspecialchars($postulacion['tipo_id']) ?></td>
                                         <td><?= htmlspecialchars($postulacion['Identificacion']) ?></td>
                                         <td><?= htmlspecialchars($postulacion['Convocatoria']) ?></td>
                                         <td><?= htmlspecialchars($postulacion['Programa_Curricular']) ?></td>
@@ -231,9 +233,9 @@ $programas = $modelo->mostrar_postulaciones(); // Trae todos los programas activ
                                 <label class="label"><span class="label-text">Tipo de identificación</span></label>
                                 <select class="select select-bordered w-full" name="tipo_id" required>
                                     <option value="" disabled selected>Selecciona una opción</option>
-                                    <option value="CC">Cédula de ciudadanía</option>
-                                    <option value="TI">Tarjeta de identidad</option>
-                                    <option value="CE">Cédula extranjera</option>
+                                    <option value="Cedula de ciudadania">Cédula de ciudadanía</option>
+                                    <option value="Tarjeta de identidad">Tarjeta de identidad</option>
+                                    <option value="Cedula extranjera">Cédula extranjera</option>
                                 </select>
                             </div>
                             <div class="form-control">
@@ -375,7 +377,7 @@ $programas = $modelo->mostrar_postulaciones(); // Trae todos los programas activ
                                 <p class="text-sm text-gray-500 mb-3">Puedes buscar al estudiante por nombre o número de identificación.</p>
                                 <div class="form-control mb-2">
                                     <label class="label"><span class="label-text">Nombre</span></label>
-                                    <input type="text" class="input input-bordered w-full" name="nombre" value="<?php echo htmlspecialchars($postulacion['id_Usuario']?? ''); ?>" disabled readonly /> <!-- Al escribir, ya sea el nombre o el apellido del estudiante, debería buscarme coincidencias y traer la información que el estudiante ingresó al momento del registro -->
+                                    <input type="text" class="input input-bordered w-full" name="nombre" value="<?php echo htmlspecialchars($postulacion['Estudiante']?? ''); ?>" disabled readonly /> <!-- Al escribir, ya sea el nombre o el apellido del estudiante, debería buscarme coincidencias y traer la información que el estudiante ingresó al momento del registro -->
                                 </div>
                                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-2">
                                     <div class="form-control">
@@ -530,7 +532,7 @@ $programas = $modelo->mostrar_postulaciones(); // Trae todos los programas activ
                     <h3 class="font-bold text-lg mb-4">Editar postulación</h3>
                     <div class="py-4">
                         <form class="space-y-4" method="POST" action="../../../Controllers/Admin/Postulaciones/contr-Postulaciones-Edit.php">
-                            <input type="hidden" name="id" value="<?php echo $postulacion['id_Usuario'] ?? ''; ?>" />
+                            <input type="hidden" name="id_Usuario" value="<?php echo $postulacion['id_Usuario'] ?? ''; ?>" />
 
                             <!-- Buscar estudiante -->
                             <div>
@@ -654,10 +656,10 @@ $programas = $modelo->mostrar_postulaciones(); // Trae todos los programas activ
                                     <label class="label"><span class="label-text">Programa curricular</span></label>
                                     <input type="text" class="input input-bordered w-full" name="id_Programa_Curricular" value="<?php echo htmlspecialchars($postulacion['Programa_Curricular'] ?? ''); ?>" required />
                                 </div>
-                                <div class="form-control mb-2">
+                                <!-- <div class="form-control mb-2">
                                     <label class="label"><span class="label-text">Documentos para la postulación</span></label>
                                     <input type="file" class="file-input file-input-sm" name="documentos_postulacion" />
-                                </div>
+                                </div> -->
                             </div>
 
                             <!-- Botones -->
