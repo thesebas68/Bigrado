@@ -677,10 +677,10 @@ $programas = $modelo->mostrar_postulaciones(); // Trae todos los programas activ
                     <div class="modal">
                         <div class="modal-box rounded-xl">
                             <h3 class="font-bold text-lg mb-4">Aprobar o rechazar postulación</h3>
-                            <form method="POST" action="../../../Controllers/Admin/Postulaciones/contr-postulaciones-Estado.php">
+                            <form method="POST" action="../../../Controllers/Admin/Postulaciones/contr-Postulaciones-Estado.php">
                                 
                                 <!-- ID oculto de la postulación -->
-                                <input type="hidden" name="id" value="<?php echo $postulacion['id_Usuario'] ?? ''; ?>">
+                                <input type="hidden" name="id_Usuario" value="<?php echo $postulacion['id_Usuario'] ?? ''; ?>">
 
                                 <!-- Texto explicativo -->
                                 <div class="py-4">

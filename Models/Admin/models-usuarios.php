@@ -145,6 +145,7 @@ class crear_usuario {
         }
     }
 
+
     // Método para obtener los datos de un usuario por su ID
     // public function ObtenerDatosUsuario($id_usuario) {
     //     try {

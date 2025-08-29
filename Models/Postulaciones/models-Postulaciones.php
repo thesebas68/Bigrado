@@ -255,22 +255,31 @@ public function mostrar_postulaciones_por_usuario($id_usuario) {
     }
 }
 
-
     // Método para cambiar el estado de una postulación
-    public function cambiarEstadoPostulacion($id, $nuevoEstado) {
-    try {
-        $conexion = new connexionDB();
-        $conecDB = $conexion->conecDB();
+    public function cambiarEstadoPostulacion($id, $nuevoEstado, $observaciones = null, $conecDB = null) {
+        try {
+            // Si no se proporciona una conexión, crear una nueva
+            $conexionCreada = false;
+            if ($conecDB === null) {
+                $conexion = new connexionDB();
+                $conecDB = $conexion->conecDB();
+                $conexionCreada = true;
+            }
 
-        $consulta = $conecDB->prepare("UPDATE Inscripcion SET estado_inscripcion = ? WHERE id_Postulacion = ?");
-        $consulta->execute([$nuevoEstado, $id]);
+            // Preparar y ejecutar la consulta de actualización
+            $consulta = $conecDB->prepare("UPDATE Inscripcion SET estado_inscripcion = ?, observaciones = ? WHERE id_Usuario = ?");
+            $resultado = $consulta->execute([$nuevoEstado, $observaciones, $id]);
 
-        $conecDB = null;
-        return true;
-    } catch (Exception $e) {
-        return $e;
+            // Cerrar la conexión si fue creada en este método
+            if ($conexionCreada) {
+                $conecDB = null;
+            }
+
+            return $resultado;
+        } catch (Exception $e) {
+            return $e;
+        }
     }
-}
 
     
     // Método para eliminar una postulación
