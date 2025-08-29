@@ -35,7 +35,7 @@ $id_Programa_Curricular   = filter_input(INPUT_POST, 'id_Programa_Curricular', F
 
 $usuario_actualizacion    = $_SESSION['correo_usuario'] ?? 'sistema@autogenerado';
 
-// 👉 Solo validamos los campos OBLIGATORIOS para actualizar
+// Solo validamos los campos OBLIGATORIOS para actualizar
 if (!$id_Usuario || !$id_Universidad_Convenio || !$id_Programa_Curricular) {
     $_SESSION['alerta'] = [
         'tipo'   => 'warning',

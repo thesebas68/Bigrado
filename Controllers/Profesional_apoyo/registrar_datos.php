@@ -2,7 +2,7 @@
 // Iniciar sesión AL PRINCIPIO
 session_start();
 
-include_once '../../Models/Profesional/profesional.php';
+include_once '../../../Models/Profesional/profesional.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Validar campos obligatorios
@@ -22,7 +22,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'titulo' => 'Campos incompletos',
             'mensaje' => 'Los siguientes campos son requeridos: ' . implode(', ', $faltantes)
         ];
-        header('Location: ../../Views/Page/Profesional/usuarios_profesional.php');
+        header('Location: ../../../Views/Page/Profesional/inicio_profesional.php');
         exit();
     }
 
@@ -51,7 +51,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'titulo' => 'Contraseña no coincide',
             'mensaje' => 'Las contraseñas ingresadas no coinciden.'
         ];
-        header('Location: ../../Views/Page/Profesional/usuarios_profesional.php');
+        header('Location: ../../../Views/Page/Profesional/inicio_profesional.php');
         exit();
     }
 
@@ -70,7 +70,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'titulo' => 'Rol no válido',
             'mensaje' => 'Seleccione un rol válido para continuar.'
         ];
-        header('Location: ../../Views/Page/Profesional/usuarios_profesional.php');
+        header('Location: ../../../Views/Page/Profesional/inicio_profesional.php');
         exit();
     }
 
@@ -96,7 +96,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'titulo' => 'Error al subir imagen',
                 'mensaje' => 'No se pudo guardar la foto de perfil.'
             ];
-            header('Location: ../../Views/Page/Profesional/usuarios_profesional.php');
+        header('Location: ../../../Views/Page/Profesional/inicio_profesional.php');
             exit();
         }
     }
@@ -152,6 +152,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     // Redirección final (asegúrate que esta ruta sea correcta)
-    header('Location: ../../Views/Page/Profesional/usuarios_profesional.php');
+        header('Location: ../../../Views/Page/Profesional/inicio_profesional.php');
     exit();
 }
