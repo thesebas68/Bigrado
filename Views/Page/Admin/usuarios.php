@@ -88,8 +88,9 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
                     <thead>
                         <tr>
                             <th class="w-[4%]">ID</th>
-                            <th class="w-[36%]">Nombre</th>                            
-                            <th class="w-[15%]">Identificación</th>
+                            <th class="w-[36%]">Nombre</th>
+                            <th class="w-[10%]">Tipo de Identificación</th>                            
+                            <th class="w-[15%]">Número de identificación</th>
                             <th class="w-[15%]">Rol</th>
                             <th class="w-[13%]">Estado</th>
                             <th class="w-[17%]">Acciones</th>
@@ -136,9 +137,12 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
                                             <div class="text-sm opacity-50"><?= htmlspecialchars($u['Correo_Electronico']) ?></div>
                                         </div>
                                     </div>
+                                </td>
+                                <td>
+                                    <span><?= htmlspecialchars($u['Tipo_Identificacion'] ?? '') ?></span>
                                 </td>                                
                                 <td>
-                                    <strong><?= htmlspecialchars($u['Identificacion'] ?? '') ?>
+                                    <span><?= htmlspecialchars($u['Numero_Identificacion'] ?? '') ?></span>
                                 </td>
                                 <td><span class="badge <?= 
                                     $u['Rol'] == 'Administrador' ? 'bg-indigo-100 text-indigo-700' : 
@@ -554,7 +558,7 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
                 <div class="form-control">
                     <h2 class="mb-3">Tipo de usuario</h2>
                     <label class="label"><span class="label-text">Rol</span></label>
-                    <select class="select select-bordered w-full" name="rol" id="rol" required>
+                    <select class="select select-bordered w-full" name="rol" id="rol" >
                         <option disabled value="">Seleccione un rol</option>
                         <option value="Administrador">Administrador</option>
                         <option value="Profesional">Profesional</option>
@@ -579,17 +583,17 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-2">
                         <div class="form-control">
                             <label class="label"><span class="label-text">Nombre</span></label>
-                            <input type="text" name="nombre" id="nombre" class="input input-bordered w-full" required />
+                            <input type="text" name="nombre" id="nombre" class="input input-bordered w-full"  />
                         </div>
                         <div class="form-control">
                             <label class="label"><span class="label-text">Apellido</span></label>
-                            <input type="text" name="apellido" id="apellido" class="input input-bordered w-full" required />
+                            <input type="text" name="apellido" id="apellido" class="input input-bordered w-full"  />
                         </div>
                     </div>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-2">
                         <div class="form-control">
                             <label class="label"><span class="label-text">Tipo de identificación</span></label>
-                            <select class="select select-bordered w-full" name="tipo_id" id="tipo_id" required>
+                            <select class="select select-bordered w-full" name="tipo_id" id="tipo_id" >
                                 <option value="" disabled selected>Selecciona una opción</option>
                                 <option value="CC">Cédula</option>
                                 <option value="TI">Tarjeta de identidad</option>
@@ -598,23 +602,23 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
                         </div>
                         <div class="form-control">
                             <label class="label"><span class="label-text">Número de identificación</span></label>
-                            <input type="text" name="numero_id" id="numero_id" class="input input-bordered w-full" required />
+                            <input type="text" name="numero_id" id="numero_id" class="input input-bordered w-full"  />
                         </div>
                     </div>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-2">
                         <div class="form-control">
                             <label class="label"><span class="label-text">Fecha de nacimiento</span></label>
-                            <input type="date" name="fecha_nac" id="fecha_nac" class="input input-bordered w-full" required />
+                            <input type="date" name="fecha_nac" id="fecha_nac" class="input input-bordered w-full"  />
                         </div>
                         <div class="form-control">
                             <label class="label"><span class="label-text">Lugar de nacimiento</span></label>
-                            <input type="text" name="lugar_nac" id="lugar_nac" class="input input-bordered w-full" required />
+                            <input type="text" name="lugar_nac" id="lugar_nac" class="input input-bordered w-full"  />
                         </div>
                     </div>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-2">
                         <div class="form-control">
                             <label class="label"><span class="label-text">Género</span></label>
-                            <select class="select select-bordered w-full" name="genero" id="genero" required>
+                            <select class="select select-bordered w-full" name="genero" id="genero" >
                                 <option value="" disabled selected>Selecciona</option>
                                 <option value="M">Masculino</option>
                                 <option value="F">Femenino</option>
@@ -623,7 +627,7 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
                         </div>
                         <div class="form-control">
                             <label class="label"><span class="label-text">Nacionalidad</span></label>
-                            <input type="text" name="nacionalidad" id="nacionalidad" class="input input-bordered w-full" required />
+                            <input type="text" name="nacionalidad" id="nacionalidad" class="input input-bordered w-full"  />
                         </div>
                     </div>
                 </div>
@@ -635,26 +639,26 @@ $listaUsuarios = $usuario->obtenerTodosLosUsuarios();
                     <h2 class="mb-3 mt-3">Información de contacto</h2>
                     <div class="form-control mb-2">
                         <label class="label"><span class="label-text">Dirección</span></label>
-                        <input type="text" name="direccion" id="direccion" class="input input-bordered w-full" required/>
+                        <input type="text" name="direccion" id="direccion" class="input input-bordered w-full" />
                     </div>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-2">                        
                         <div class="form-control">
                             <label class="label"><span class="label-text">Ciudad</span></label>
-                            <input type="text" name="ciudad" id="ciudad" class="input input-bordered w-full" required/>
+                            <input type="text" name="ciudad" id="ciudad" class="input input-bordered w-full" />
                         </div>
                         <div class="form-control">
                             <label class="label"><span class="label-text">Departamento</span></label>
-                            <input type="text" name="departamento" id="departamento" class="input input-bordered w-full" required/>
+                            <input type="text" name="departamento" id="departamento" class="input input-bordered w-full" />
                         </div>
                     </div>
                     <div class="form-control mb-2">
                         <label class="label"><span class="label-text">Correo electrónico</span></label>
-                        <input type="email" name="correo" id="correo" class="input input-bordered w-full" required/>
+                        <input type="email" name="correo" id="correo" class="input input-bordered w-full" />
                     </div>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-2">
                         <div class="form-control">
                             <label class="label"><span class="label-text">Teléfono</span></label>
-                            <input type="text" name="telefono" id="telefono" class="input input-bordered w-full" required/>
+                            <input type="text" name="telefono" id="telefono" class="input input-bordered w-full" />
                         </div>                        
                     </div>
                 </div>   
