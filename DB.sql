@@ -209,7 +209,7 @@ CREATE TABLE Inscripcion (
     Duracion_Meses INT,                                  -- Duración en meses
     Documentos_Doble_Titulacion BLOB,                    -- Documentos para doble titulación
     estado_inscripcion ENUM('Pendiente', 'Aprobada', 'Rechazada', 'Finalizada') DEFAULT 'Pendiente',  -- Estado de la aplicación
-    observaciones varchar 255,
+    observaciones VARCHAR (255),
     fecha_creacion DATETIME DEFAULT CURRENT_TIMESTAMP,   -- Fecha de creación del registro
     fecha_actualizacion DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,  -- Fecha de última actualización
     usuario_creacion VARCHAR(100),                       -- Usuario que creó el registro
