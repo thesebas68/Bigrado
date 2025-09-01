@@ -145,30 +145,6 @@ class crear_usuario {
         }
     }
 
-
-    // Método para obtener los datos de un usuario por su ID
-    // public function ObtenerDatosUsuario($id_usuario) {
-    //     try {
-    //         // Instanciar la conexión
-    //         $conexion = new connexionDB();
-    //         $conecDB = $conexion->conecDB();
-
-    //         // Preparar y ejecutar consulta
-    //         $consulta = $conecDB->prepare("SELECT * FROM Usuario WHERE id = ?");
-    //         $consulta->execute([$id_usuario]);
-
-    //         // Obtener los datos
-    //         $datos = $consulta->fetch(PDO::FETCH_ASSOC);
-
-    //         // Cerrar conexión
-    //         $conecDB = null;
-
-    //         return $datos;
-    //     } catch (Exception $e) {
-    //         return $e;
-    //     }
-    // }
-
     // Método para obtener todos los usuarios
     public function obtenerTodosLosUsuarios() {
         try {
@@ -186,7 +162,7 @@ class crear_usuario {
                 u.Tipo_Identificacion,
                 u.Numero_Identificacion,
                 CONCAT(u.Nombres, ' ', u.Apellidos) AS Nombre_Completo,
-                CONCAT(u.Tipo_Identificacion, ' : ', u.Numero_Identificacion) AS Identificacion,
+                
                 r.Nombre_Rol AS Rol,
                 u.Foto_Perfil,
                 u.Correo_Electronico,
