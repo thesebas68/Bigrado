@@ -1,10 +1,17 @@
 <?php
 require_once "../../../../Models/Admin/models-usuarios.php";
-$usuario = new crear_usuario();
+
 
 session_start();
+// Verificar si hay una sesión activa y permisos
+// if (!isset($_SESSION['usuario'])) {
+//     header('Location: ../../../../Views/Page/Login/login.php');
+//     exit();
+// }
+
 $filtros = $_SESSION['reporte_usuarios'] ?? [];
 
+$usuario = new crear_usuario();
 $respuesta = $usuario->consul_usuarios(
     $filtros['rol'] ?? null,
     $filtros['genero'] ?? null,
@@ -56,8 +63,8 @@ foreach($respuesta as $fila){
             <td>".$fila["Telefono"]."</td>
             <td>".$fila["Correo_Electronico"]."</td>
             <td>".$fila["Genero"]."</td>
-            <td>".$fila["Estado_usuario"]."</td>
-            <td>".$fila["Rol_usuario"]."</td>
+            <td>".$fila["Estado"]."</td>
+            <td>".$fila["Rol"]."</td>
         </tr>";
 }
 echo "</table>";
