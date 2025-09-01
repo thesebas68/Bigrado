@@ -1,7 +1,14 @@
 <?php
+ob_start(); // Iniciar buffer de salida
+
 require_once '../../../lib/fpdf/fpdf.php';
 require_once "../../../../Models/Admin/models-usuarios.php";
 session_start();
+// Verificar si hay una sesión activa y permisos
+// if (!isset($_SESSION['usuario'])) {
+//     header('Location: ../../../../Views/Page/Login/login.php');
+//     exit();
+// }
 $filtros = $_SESSION['reporte_usuarios'] ?? [];
 // Recibir parámetros de filtro
 $rol = $filtros['rol'] ?? null;
@@ -19,7 +26,7 @@ class PDF extends FPDF
     function Header()
     {
         $this->SetFont('Arial', 'B', 14);
-        $this->Cell(0, 10, 'Reporte de Programas Curriculares', 0, 1, 'C');
+        $this->Cell(0, 10, 'Reporte de Usuarios', 0, 1, 'C');
         $this->Ln(5);
 
         $this->SetFont('Arial', 'B', 10);
@@ -41,6 +48,8 @@ class PDF extends FPDF
         $this->Cell(0, 10, 'Pagina ' . $this->PageNo(), 0, 0, 'C');
     }
 }
+// Limpiar cualquier salida previa
+ob_end_clean();
 
 $pdf = new PDF();
 $pdf->AddPage();
@@ -53,10 +62,11 @@ foreach($respuesta as $fila){
     $pdf->Cell(30, 8, utf8_decode($fila["Apellidos"]), 1);
     $pdf->Cell(25, 8, utf8_decode($fila["Telefono"]), 1);
     $pdf->Cell(50, 8, utf8_decode($fila["Correo_Electronico"]), 1);;
-    $pdf->Cell(15, 8, utf8_decode($fila["Estado_usuario"]), 1);
-    $pdf->Cell(8, 8, utf8_decode($fila["Rol_usuario"]), 1);
+    $pdf->Cell(15, 8, utf8_decode($fila["Estado"]), 1);
+    $pdf->Cell(8, 8, utf8_decode($fila["Rol"]), 1);
     $pdf->Ln();
 }
 
 $pdf->Output('D', 'usuarios.pdf');
+exit(); // Asegurar que no hay más salida después del PDF
 ?>
