@@ -207,55 +207,74 @@ class crear_usuario {
     // Método para generar un reporte de usuarios con filtros
     public function consul_usuarios($rol = null, $genero = null, $ciudad = null, $estado = null) {
         try {
-            require_once __DIR__ . "/../Db/conexioDB.php";
-            
-            $sql = "SELECT 
-                    Tipo_Identificacion,
-                    Numero_Identificacion,
-                    Nombres,
-                    Apellidos,
-                    Fecha_Nacimiento,
-                    Lugar_Nacimiento,
-                    Nacionalidad,
-                    Direccion,
-                    Ciudad,
-                    Departamento,
-                    Telefono,
-                    Correo_Electronico,
-                    Genero,
-                    Estado_usuario,
-                    Rol_usuario
-                    FROM Usuario WHERE 1=1";
-            
-            $params = [];
-            
-            if (!empty($rol)) {
-                $sql .= " AND Rol_usuario = ?";
-                $params[] = $rol;
-            }
-            
-            if (!empty($genero)) {
-                $sql .= " AND Genero = ?";
-                $params[] = $Genero;
-            }
-            
-            if (!empty($ciudad)) {
-                $sql .= " AND Ciudad = ?";
-                $params[] = $ciudad;
-            }
+            // Instanciar la conexión
+        $conexion = new connexionDB();
+        $conecDB = $conexion->conecDB();
+        
+        $sql = "SELECT 
+                u.Tipo_Identificacion,
+                u.Numero_Identificacion,
+                u.Nombres,
+                u.Apellidos,
+                u.Fecha_Nacimiento,
+                u.Lugar_Nacimiento,
+                u.Nacionalidad,
+                u.Direccion,
+                u.Ciudad,
+                u.Departamento,
+                u.Telefono,
+                u.Correo_Electronico,
+                u.Genero,
+                CASE 
+                    WHEN u.Estado_usuario = 'A' THEN 'Activo'
+                    WHEN u.Estado_usuario = 'I' THEN 'Inactivo'
+                    ELSE u.Estado_usuario
+                END AS Estado,
+                CASE 
+                    WHEN u.Rol_usuario = '1' THEN 'Administrador'
+                    WHEN u.Rol_usuario = '2' THEN 'Profesional de apoyo'
+                    WHEN u.Rol_usuario = '3' THEN 'Estudiante'
+                    ELSE u.Rol_usuario
+                END AS Rol
+                FROM Usuario u WHERE 1=1";
+        
+        $params = [];
+        
+        if (!empty($rol)) {
+            $sql .= " AND u.Rol_usuario = ?";
+            $params[] = $rol;
+        }
+        
+        if (!empty($genero)) {
+            $sql .= " AND u.Genero = ?";
+            $params[] = $genero;
+        }
+        
+        if (!empty($ciudad)) {
+            $sql .= " AND u.Ciudad = ?";
+            $params[] = $ciudad;
+        }
 
-            if (!empty($estado)) {
-                $sql .= " AND Estado_usuario = ?";
-                $params[] = $estado;
-            }
-            
-            $sql .= " ORDER BY Estado_usuario ASC";
-            
-            $consultar = $conecDB->prepare($sql);
-            $consultar->execute($params);
-            $conecDB = null;
-            
-            return $consultar->fetchAll(PDO::FETCH_ASSOC);
+        if (!empty($estado)) {
+            $sql .= " AND u.Estado_usuario = ?";
+            $params[] = $estado;
+        }
+        
+        $sql .= " ORDER BY u.Estado_usuario ASC";
+        
+        // Verificar si la conexión existe
+        if (!isset($conecDB)) {
+            throw new Exception("Error: No se pudo establecer conexión con la base de datos");
+        }
+        
+        $consultar = $conecDB->prepare($sql);
+        $consultar->execute($params);
+        $resultados = $consultar->fetchAll(PDO::FETCH_ASSOC);
+        
+        // Cerrar la conexión
+        $conecDB = null;
+        
+        return $resultados;
             
         } catch (Exception $e) {
                 return $e;
@@ -263,5 +282,5 @@ class crear_usuario {
             
         }
     
-}
+    }
 ?>
