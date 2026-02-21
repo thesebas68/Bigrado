@@ -2,6 +2,7 @@
 ob_start();
 session_start();
 require_once "../../Models/Login/models-login_Usuario.php";
+require_once '../contr-config.php';
 
 header('Content-Type: application/json'); // Establecer el tipo de contenido como JSON
 
@@ -57,11 +58,11 @@ try {
 
         // Determinar la redirección
         if ($_SESSION["Rol_usuario"] == 1 && $_SESSION["Estado_usuario"] == "A") {
-            $response['redirect'] = '/bigrado/Views/Page/Admin/inicio.php';
+            $response['redirect'] = BASE_PATH . '/Views/Page/Admin/inicio.php';
         } elseif ($_SESSION["Rol_usuario"] == 2 && $_SESSION["Estado_usuario"] == "A") {
-            $response['redirect'] = '/bigrado/Page/Profesional/inicio_profesional.php';
+            $response['redirect'] = BASE_PATH . '/Views/Page/Profesional/inicio_profesional.php';
         } else {
-            $response['redirect'] = '/bigrado/Views/Page/estudiante/estudiante.html';
+            $response['redirect'] = BASE_PATH . '/Views/Page/estudiante/estudiante.html';
         }
         
         $response['success'] = true;
