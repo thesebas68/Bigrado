@@ -43,7 +43,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $token = bin2hex(random_bytes(32));
         if ($usuarioModel->guardarTokenRecuperacion($email, $token)) {
             // 3. Usar HTTPS en el enlace
-            $link = "https://".$_SERVER['HTTP_HOST']."/Bigrado/Views/Page/Login/Restablecer-pass.php?token=$token";
+            $link = BASE_URL . BASE_PATH . "/Views/Page/Login/Restablecer-pass.php?token=$token";
             $logo_url = LOGO_URL; // Definido en config.php
             $mail = new PHPMailer(true);
             try {

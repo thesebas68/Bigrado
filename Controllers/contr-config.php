@@ -15,8 +15,20 @@ define('RECOVERY_TIMEOUT', 3600); // 1 hora en segundos
 
 // Otras configuraciones
 define('BASE_URL', 'https://'.$_SERVER['HTTP_HOST']);
+
+// Ruta base de la aplicación calculada dinámicamente según el directorio raíz del servidor
+// Esto permite que la aplicación funcione sin importar en qué subdirectorio esté instalada
+$_appRoot = realpath(dirname(__DIR__));
+$_docRoot = realpath($_SERVER['DOCUMENT_ROOT'] ?? '');
+if (!empty($_docRoot) && strpos($_appRoot, $_docRoot) === 0) {
+    $_basePath = str_replace(DIRECTORY_SEPARATOR, '/', substr($_appRoot, strlen($_docRoot)));
+} else {
+    $_basePath = '';
+}
+define('BASE_PATH', rtrim($_basePath, '/'));
+
 // URL del logo
-define('LOGO_URL', '/bigrado/Views/Img/lOGO-BIGRADO_AZUL.png'); 
+define('LOGO_URL', BASE_URL . BASE_PATH . '/Views/Img/lOGO-BIGRADO_AZUL.png'); 
 
 // Configuración de la API de países
 // Reemplaza con tu clave de API real
